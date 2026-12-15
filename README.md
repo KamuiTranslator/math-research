@@ -23,7 +23,7 @@ The formal proofs use three [explicit literature inputs](papers/antisymmetric-su
 
 [Verification log](papers/antisymmetric-subspace/evidence/Paper92.log) · [Reproduction guide](papers/antisymmetric-subspace/README.md#reproduction) · [Manuscript source](papers/antisymmetric-subspace/antisymmetric-subspace.tex) · [Checksums](papers/antisymmetric-subspace/SHA256SUMS)
 
-Manuscript S92-R1 · Archive S92-R1.1 · 15 December 2026
+Manuscript S92-R2 · Archive S92-R2.1 · 15 December 2026
 
 ### Paper 002
 
