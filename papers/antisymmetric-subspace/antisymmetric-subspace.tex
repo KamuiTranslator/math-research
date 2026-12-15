@@ -82,7 +82,7 @@ For a Hermitian matrix $W$, write $W^\Gamma$ for the partial transpose on the fi
 Every indecomposable block-positive $W$ on $\HH\otimes\HH$ with $\tr W=1$ satisfies $\mathcal N(W)<(m-1)/2$.
 \end{theorem}
 
-Song and Chen pose the two questions in \cite[pp.~7--8]{SC}. The link between them is the reflection $I-2P$ associated with the projection $P$ onto $S$. It attains equality in a quadratic trace bound. We study that equality before turning to perturbations of $P$.
+Song and Chen pose the two questions on pages~7--8 of~\cite{SC}. The link between them is the reflection $I-2P$ associated with the projection $P$ onto $S$. It attains equality in a quadratic trace bound. We study that equality before turning to perturbations of $P$.
 
 \subsection{A local stability constant}
 For $U\in\mathrm U(m)$ put $P_U=(I\otimes U)\as(I\otimes U)^*$ and $\OO=\{P_U:U\in\mathrm U(m)\}$. Since $F$ commutes with $V\otimes V$, this is the full local unitary orbit of $\as$. For a rank-$\binom m2$ orthogonal projection $P$ set
@@ -113,7 +113,7 @@ Write $G(M)=(\tr M)^2-\tr(M^2)$. For $M\ge0$, this equals $2\sum_{i<j}\lambda_i(
 If $W$ is block-positive, then $G(W)\ge0$. If $G(W)=0$, then either $W\ge0$ or $W=(vv^*)^\Gamma$ for some $v\in\HH\otimes\HH$.
 \end{proposition}
 
-The inequality follows by duality from the separable ball of Gurvits and Barnum \cite[Theorem~1]{GB}. Indeed, for $W\ne0$ one can pair $W$ with $I-W/\hs W$. Sommers \cite[eqs.~(2)--(3)]{So} gives a blockwise proof. Equality in his argument forces the diagonal blocks in every basis to have rank at most one. We give a finite averaging identity that exhibits this rank condition on the two tensor factors at once.
+Theorem~1 of Gurvits and Barnum~\cite{GB} gives the separable ball from which the inequality follows by duality. Indeed, for $W\ne0$ one can pair $W$ with $I-W/\hs W$. Sommers gives a blockwise proof in equations~(2)--(3) of~\cite{So}. Equality in his argument forces the diagonal blocks in every basis to have rank at most one. We give a finite averaging identity that exhibits this rank condition on the two tensor factors at once.
 
 \subsection{Two compression averages}
 Let $\Tr_j$ denote the partial trace over factor $j$. For $x,y\in\HH$ put
@@ -157,7 +157,7 @@ Both averages in Lemma~\ref{lem:cancel} are nonnegative. If $G(W)=0$, then in pa
   \rank X_x\le1\qquad(x\in\HH).
 \end{equation}
 
-Let $\Phi$ be the complex-linear map on $m\times m$ matrices defined on the matrix units by $\Phi(E_{ij})=W_{ij}$. Since $\Phi(zz^*)=X_{\bar z}$, the spectral decomposition of a positive semidefinite matrix shows that $\Phi$ is positive. By~\eqref{eq:rank} it takes rank-one orthogonal projections to matrices of rank at most one. By Marciniak's theorem \cite[Theorem~2.2]{M}, the map $\Phi$ has one of the three forms
+Let $\Phi$ be the complex-linear map on $m\times m$ matrices defined on the matrix units by $\Phi(E_{ij})=W_{ij}$. Since $\Phi(zz^*)=X_{\bar z}$, the spectral decomposition of a positive semidefinite matrix shows that $\Phi$ is positive. By~\eqref{eq:rank} it takes rank-one orthogonal projections to matrices of rank at most one. By Marciniak's Theorem~2.2~\cite{M}, the map $\Phi$ has one of the three forms
 \[
  \Phi(A)=\omega(A)Q,\qquad \Phi(A)=BAB^*,\qquad
  \Phi(A)=BA^{\mathsf T}B^*.
@@ -172,7 +172,7 @@ Both alternatives in Proposition~\ref{prop:rig} are decomposable. Thus $\tr(W^2)
   1+2\mathcal N(W)=\sum_j|\lambda_j(W)|
   \le m\sqrt{\tr(W^2)}<m .
 \]
-This proves the strict inequality in every dimension. The case $m=3$ was proved in \cite[Theorem~11(viii)]{SC}.
+This proves the strict inequality in every dimension. Song and Chen proved the case $m=3$ in Theorem~11(viii) of~\cite{SC}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{th:skew}]
@@ -227,7 +227,7 @@ If $x,y$ are orthogonal unit vectors, then $\q Dxy\le\eps(P)/2$ by~\eqref{eq:bas
 \end{proof}
 
 \subsection{A moment identity on the normal space}
-For unit $x$ let $Q_x=I-xx^*$, $X_x=(x^*\otimes I)T(x\otimes I)$ and $B_x=Q_x X_x Q_x$. We take $\E_x$ over a weighted complex projective $3$-design, using any unit representatives. Such finite designs exist by \cite[Corollary~3.2]{RS}. For $s=2,3$ the moment identity is
+For unit $x$ let $Q_x=I-xx^*$, $X_x=(x^*\otimes I)T(x\otimes I)$ and $B_x=Q_x X_x Q_x$. We take $\E_x$ over a weighted complex projective $3$-design, using any unit representatives. Such finite designs exist by Corollary~3.2 of~\cite{RS}. For $s=2,3$ the moment identity is
 \begin{equation}\label{eq:design}
  \E_x (xx^*)^{\otimes s}
   =\frac{\sum_{\pi\in\mathfrak S_s}V_\pi}{m(m+1)\cdots(m+s-1)},
@@ -340,7 +340,7 @@ We use a Hilbert space case of the multilinear Kahane--Salem--Zygmund inequality
  \left|\sum_{i,j,k,l=1}^m X_{ij,kl}\,u_i v_j w_k z_l\right|
  \le C\sqrt m .
 \end{equation}
-In \cite[Proposition~2.3]{AR}, take four complex Euclidean factors of dimension $m$. The product of dimension powers there is one, and the remaining factor is $\sqrt{4m}$. Thus $C=16\sqrt{24\log 17}$ suffices.
+In Proposition~2.3 of~\cite{AR}, take four complex Euclidean factors of dimension $m$. The product of dimension powers there is one, and the remaining factor is $\sqrt{4m}$. Thus $C=16\sqrt{24\log 17}$ suffices.
 
 \begin{proof}[Lower bound in Theorem~\ref{th:local}]
 Choose pairwise disjoint coordinate sets $I_1,I_2,I_3,I_4$ of size $n=\lfloor m/4\rfloor$. Regard $X$ as a matrix with row index $(i,j)$ and column index $(k,l)$. Retain only the entries with $i\in I_1$, $j\in I_2$, $k\in I_3$, $l\in I_4$, putting zero elsewhere. Denote the resulting matrix by $Y$ and set
@@ -380,7 +380,7 @@ The accompanying Lean development checks Theorems~\ref{th:skew}, \ref{th:neg} an
 
 \smallskip
 \noindent\textit{Rigidity.}
-The declarations \texttt{conjecture13} and \texttt{conjecture12} assume \texttt{Marciniak}, the finite-dimensional positive-map classification in \cite[Theorem~2.2]{M}. The first uses the homogeneous product-overlap characterization of the Schmidt bound and identifies the range of the projection by skew symmetry after a unitary change of basis. The second uses the negative parts of the eigenvalues with multiplicities.
+The declarations \texttt{conjecture13} and \texttt{conjecture12} assume \texttt{Marciniak}, the finite-dimensional positive-map classification in Theorem~2.2 of~\cite{M}. The first uses the homogeneous product-overlap characterization of the Schmidt bound and identifies the range of the projection by skew symmetry after a unitary change of basis. The second uses the negative parts of the eigenvalues with multiplicities.
 
 \smallskip
 \noindent\textit{Local stability.}

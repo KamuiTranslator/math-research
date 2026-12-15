@@ -1,8 +1,8 @@
 # Rigidity and local stability of the antisymmetric subspace
 
-Kamui Translator · S92-R1 · Archive S92-R1.1 · 15 December 2026
+Kamui Translator · S92-R2 · Archive S92-R2.1 · 15 December 2026
 
-The PDF and its LaTeX source accompany 33 Lean modules. The article presents proofs of [Song and Chen, Conjectures 12 and 13](https://arxiv.org/pdf/2508.11308v2#page=7) and a sharp dimension exponent for the local stability constant. This release records a verification of the formal statements. External peer review and publication priority have not been established.
+The PDF and its LaTeX source accompany 33 Lean modules. The article presents proofs of Conjectures 12 and 13 of [Song and Chen](https://arxiv.org/pdf/2508.11308v2#page=7) and a sharp dimension exponent for the local stability constant. This release records a verification of the formal statements. External peer review and publication priority have not been established.
 
 ## Proof guide
 
@@ -20,9 +20,9 @@ The statements quantify over arbitrary dimensions. The Lean proofs do not use nu
 
 ## Literature inputs
 
-* Marc92.lean defines Marciniak. Theorems 1 and 2 use [Marciniak, Theorem 2.2](https://arxiv.org/pdf/0812.2311v3#page=9) on positive linear maps sending rank-one projections to operators of rank at most one.
-* Wick92.lean defines Wick. The upper bound in Theorem 3 uses the order-two and order-three moments realized by a finite weighted complex projective design. See [Roy and Scott, Corollary 3.2](https://arxiv.org/pdf/quant-ph/0703025v2#page=6). Fixing a unit representative of each line defines a finite average on every function.
-* KSZ92.lean defines KSZ. The lower bound uses [Albuquerque and Rezende, Proposition 2.3](https://arxiv.org/pdf/1710.09711v6#page=4) with four complex Euclidean factors. The specialization C = 16√(24 log 17) is given in the paper.
+* Marc92.lean defines Marciniak. Theorems 1 and 2 use Theorem 2.2 of [Marciniak](https://arxiv.org/pdf/0812.2311v3#page=9) on positive linear maps sending rank-one projections to operators of rank at most one.
+* Wick92.lean defines Wick. The upper bound in Theorem 3 uses the order-two and order-three moments realized by a finite weighted complex projective design. See Corollary 3.2 of [Roy and Scott](https://arxiv.org/pdf/quant-ph/0703025v2#page=6). Fixing a unit representative of each line defines a finite average on every function.
+* KSZ92.lean defines KSZ. The lower bound uses Proposition 2.3 of [Albuquerque and Rezende](https://arxiv.org/pdf/1710.09711v6#page=4) with four complex Euclidean factors. The specialization C = 16√(24 log 17) is given in the paper.
 
 These inputs remain explicit arguments. Lean checks all three main conclusions from the displayed hypotheses. The axioms report for the four declarations printed in Paper92.lean lists only propext, Classical.choice and Quot.sound. It does not prove the input theorems. The interpretation of standard mathematical definitions in the manuscript and the citations are checked by reading.
 
