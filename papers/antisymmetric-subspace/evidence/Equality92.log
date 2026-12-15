@@ -1,0 +1,36 @@
+SC92.conjecture13 {A : Type} [Fintype A] [DecidableEq A] (mc : Marciniak A) (hm : 2 ≤ Fintype.card A) (P : Op A)
+  (hh : Matrix.IsHermitian P) (hi : P * P = P) (hr : Matrix.rank P = Fintype.card A * (Fintype.card A - 1) / 2)
+  (hs : schmidtBound P) : rotatedSkew P
+SC92.conjecture12 {A : Type} [Fintype A] [DecidableEq A] (mc : Marciniak A) (W : Op A) (h : bp W)
+  (tr : Matrix.trace W = 1) (nd : ¬decomposable W) : negativity W ⋯ < (↑(Fintype.card A) - 1) / 2
+'SC92.conjecture13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC92.conjecture12' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SC92.Marciniak : (A : Type) → [Fintype A] → [DecidableEq A] → Prop :=
+fun A [Fintype A] [DecidableEq A] =>
+  ∀ (Φ : Matrix A A ℂ →ₗ[ℂ] Matrix A A ℂ),
+    (∀ (X : Matrix A A ℂ), X.PosSemidef → (Φ X).PosSemidef) →
+      (∀ (z : A → ℂ), (Φ (Matrix.vecMulVec z (star z))).rank ≤ 1) →
+        (∃ ω Q,
+            (∀ (X : Matrix A A ℂ), X.PosSemidef → 0 ≤ ω X) ∧
+              Q.IsHermitian ∧ Q * Q = Q ∧ Q.rank = 1 ∧ ∀ (X : Matrix A A ℂ), Φ X = ω X • Q) ∨
+          (∃ B, ∀ (X : Matrix A A ℂ), Φ X = B * X * B.conjTranspose) ∨
+            ∃ C, ∀ (X : Matrix A A ℂ), Φ X = C * X.transpose * C.conjTranspose
+def SC92.schmidtBound : {A : Type} → [Fintype A] → Op A → Prop :=
+fun {A} [Fintype A] P =>
+  ∀ (z : A × A → ℂ),
+    Matrix.mulVec P z = z →
+      ∀ (x y : A → ℂ),
+        have v := fun i => x i.1 * y i.2;
+        2 * ‖star v ⬝ᵥ z‖ ^ 2 ≤ (∑ i, ‖z i‖ ^ 2) * ∑ i, ‖v i‖ ^ 2
+def SC92.rotatedSkew : {A : Type} → [Fintype A] → [DecidableEq A] → Op A → Prop :=
+fun {A} [Fintype A] [DecidableEq A] P =>
+  ∃ U,
+    U.conjTranspose * U = 1 ∧
+      U * U.conjTranspose = 1 ∧
+        ∀ (z : A × A → ℂ), Matrix.mulVec P z = z ↔ ∀ (i j : A), unrotate U z i j = -unrotate U z j i
+def SC92.bp : {A : Type} → [Fintype A] → Op A → Prop :=
+fun {A} [Fintype A] W => Matrix.IsHermitian W ∧ ∀ (x y : A → ℂ), 0 ≤ SC89.q W fun i => x i.1 * y i.2
+def SC92.decomposable : {A : Type} → Op A → Prop :=
+fun {A} W => ∃ X Y, Matrix.PosSemidef X ∧ Matrix.PosSemidef Y ∧ W = X + pt Y
+def SC92.negativity : {A : Type} → [Fintype A] → [DecidableEq A] → (W : Op A) → Matrix.IsHermitian W → ℝ :=
+fun {A} [Fintype A] [DecidableEq A] W hw => ∑ i, max 0 (-hw.eigenvalues i)

@@ -1,0 +1,8 @@
+Inject92.lean:59:37: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mask, cut, hi, hj, hk, hl, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'SC92.mask_small' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+Nearest92.lean:131:12: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, Ne.symm e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'SC92.nearest_normal' depends on axioms: [propext, Classical.choice, Quot.sound]

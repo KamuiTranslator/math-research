@@ -1,0 +1,393 @@
+[
+  {
+    "module": "Phase89",
+    "sha256": "003e5793f54a5cc16e7bbb1269c16edc1bfab765021a7f2209f48ad3b1879413",
+    "deps": [
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.Basic.Complex.Basic",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.LinearAlgebra.Matrix.Trace",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+    ],
+    "sha256_object": "115b346e11b88d093a319cc0f71aab589209ee1999eac94da181e145115da7cc",
+    "sha256_log": "f4346418f17f1c90cb742c25267d8489e0f1848e69082e12c3c36e3fc4e432ec",
+    "ncp_start": "2026-12-15T21:36:47+09:00",
+    "ncp_finish": "2026-12-15T21:36:49+09:00"
+  },
+  {
+    "module": "Cancel89",
+    "sha256": "56849fe5d4569563c29d28a19eaf30a8a42209c4aa4fbe258be82a84ad2b047d",
+    "deps": [
+      "Phase89"
+    ],
+    "sha256_object": "cd2972509f68a517905808878f2172bd300c023fa0b96a48c3e3bdaeda3752bd",
+    "sha256_log": "2682d1425e6a775165f276deb9228f98de87ab0427566461f8e396219505935a",
+    "ncp_start": "2026-12-15T21:36:49+09:00",
+    "ncp_finish": "2026-12-15T21:36:51+09:00"
+  },
+  {
+    "module": "Rank89",
+    "sha256": "6bdc3b66cbd6f031d6e4d2b4f05bb7b2eb5dfe90ec6148e8615d92f4ce27dabc",
+    "deps": [
+      "Cancel89",
+      "Mathlib.Analysis.Matrix.Order"
+    ],
+    "sha256_object": "7249ac52a5ec1109be3513fc0db457b6735470eeb87b24f35a81bd1bd00a62cc",
+    "sha256_log": "70c5d7f7fd0994ab94b828b3e30b707408dd15e09db1a23b27b2396ebb157db5",
+    "ncp_start": "2026-12-15T21:36:51+09:00",
+    "ncp_finish": "2026-12-15T21:36:54+09:00"
+  },
+  {
+    "module": "Rotate89",
+    "sha256": "3c7548bf6dbe5b33c410acb944ac05a4c8ef49ecb1cea1a5912b2a02310a66c5",
+    "deps": [
+      "Rank89"
+    ],
+    "sha256_object": "44a19a44f66b6635bd4db6c260ff81e957c76fe753e877c7a440278755c736a7",
+    "sha256_log": "c80ef3e9122cb1da0cdb9097befacb66aae958309cbc00c85fa45ece65dc4de0",
+    "ncp_start": "2026-12-15T21:36:54+09:00",
+    "ncp_finish": "2026-12-15T21:37:02+09:00"
+  },
+  {
+    "module": "Reflect89",
+    "sha256": "fa46d4afb82115bf5e8b4c3d2f64a77752ef135f566474629f69af8edba48005",
+    "deps": [
+      "Rotate89"
+    ],
+    "sha256_object": "79f762feff1a2044c0d28710298fac953f7864690e2b849f42250d38e073c8dc",
+    "sha256_log": "bb3163a3fdabd05cbd9e0c23cb856fbcf08ac68e4dbb5fcba09d476738714bef",
+    "ncp_start": "2026-12-15T21:37:02+09:00",
+    "ncp_finish": "2026-12-15T21:37:04+09:00"
+  },
+  {
+    "module": "QLib92",
+    "sha256": "6e015a9ace8f742598f28edec6dc34a9a026e5a51e599455dbe14906b726aeac",
+    "deps": [
+      "Reflect89"
+    ],
+    "sha256_object": "0b129ef963aee194427e86260272caee77d548a5936933ccaf72bedf595839f9",
+    "sha256_log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ncp_start": "2026-12-15T21:37:04+09:00",
+    "ncp_finish": "2026-12-15T21:37:06+09:00"
+  },
+  {
+    "module": "Radius89",
+    "sha256": "4542290e8ccc1728356f3bc6c1fb182c11b7b130918394ab04069311a73c284f",
+    "deps": [
+      "Reflect89"
+    ],
+    "sha256_object": "87624b407929325ac7420d019c01e64985355691dfe889d30e57941c7af2e71e",
+    "sha256_log": "3d7e4969ca4b51db4dd7547f9500620da44c04ac9f3772d78153776413721249",
+    "ncp_start": "2026-12-15T21:37:19+09:00",
+    "ncp_finish": "2026-12-15T21:37:22+09:00"
+  },
+  {
+    "module": "SLib92",
+    "sha256": "6774a4acab3d4c96b83fe0d938da54e855bc7a7fc06c45ae903d3b786cd54a17",
+    "deps": [
+      "QLib92",
+      "Radius89"
+    ],
+    "sha256_object": "5bf89482bb489d640d0a404fac061de47a3b7fe8df8c9cf99aaebc1d05f15781",
+    "sha256_log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ncp_start": "2026-12-15T21:37:22+09:00",
+    "ncp_finish": "2026-12-15T21:37:24+09:00"
+  },
+  {
+    "module": "Nearest92",
+    "sha256": "090d754bbfd458d06c009705355a84f673aa917e65ca07b69f188779bfc5d3f1",
+    "deps": [
+      "SLib92"
+    ],
+    "sha256_object": "40929eabdd1275fb6ee02418d546f797dcef903c41013b01df235884783ff10a",
+    "sha256_log": "fef5e96c869c477ae605da456a603a3ace04a3f24198f240e388df8fca8df208",
+    "ncp_start": "2026-12-15T21:37:24+09:00",
+    "ncp_finish": "2026-12-15T21:37:28+09:00"
+  },
+  {
+    "module": "HS92",
+    "sha256": "a062a0915ae530ed043ca32e862a45776ca86d6b0e83663cf66e891a5901131b",
+    "deps": [
+      "SLib92"
+    ],
+    "sha256_object": "0b6ec1ce9d0833f229b454de9b34e2757da8a379a805e310b23766d50a0f9a45",
+    "sha256_log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ncp_start": "2026-12-15T21:37:28+09:00",
+    "ncp_finish": "2026-12-15T21:37:30+09:00"
+  },
+  {
+    "module": "Off92",
+    "sha256": "c9eab0c0052993dd609fe73877d9d7108ece7790f5152dbbbf3f0815c9e7235d",
+    "deps": [
+      "SLib92",
+      "HS92"
+    ],
+    "sha256_object": "904fac44ced2ad30cb753f3575773dca73cb799c61332d69789a212fce66dfd9",
+    "sha256_log": "8ee24f23b86b59e965bdb165829d257ff1415f887c5572599c2cca2833042f8e",
+    "ncp_start": "2026-12-15T21:37:30+09:00",
+    "ncp_finish": "2026-12-15T21:37:33+09:00"
+  },
+  {
+    "module": "Wick92",
+    "sha256": "59918cd2f5626567407132bcc5b6ae5bf43e3c562c370c0770f1cd61bdce0f8b",
+    "deps": [
+      "SLib92"
+    ],
+    "sha256_object": "c115b981f27779537320f30a5ed2f504566daa1a12f71471765bd946fc8a0642",
+    "sha256_log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ncp_start": "2026-12-15T21:37:33+09:00",
+    "ncp_finish": "2026-12-15T21:37:35+09:00"
+  },
+  {
+    "module": "Orth92",
+    "sha256": "ff11baa2f53eb97f9d875a5a207b3fa126e2a5bd6757202cd26fb7e60bd39cd9",
+    "deps": [
+      "Wick92"
+    ],
+    "sha256_object": "0d1c7795aa0db03fc33ebc1b65f0aedf2eb66b5a842016132efe098bdeed54a9",
+    "sha256_log": "d62c3c4067e5fb2d996a5d521e03af0359293db3071e3e9aa299194610d1f5e4",
+    "ncp_start": "2026-12-15T21:37:35+09:00",
+    "ncp_finish": "2026-12-15T21:37:37+09:00"
+  },
+  {
+    "module": "Comp92",
+    "sha256": "5744b756e4ac4d7f497b74f8b6ee5603a27beb17f293dc06a7da005dc55e51a6",
+    "deps": [
+      "Wick92"
+    ],
+    "sha256_object": "284df6b83a937b4561bf77d881d1177862dba285f8aa9e28474a86c7aed09c5b",
+    "sha256_log": "85d659f03a53d24dd99d0d5bc3e4e8baeb280b4699923a404b21edb0a51d40a8",
+    "ncp_start": "2026-12-15T21:37:37+09:00",
+    "ncp_finish": "2026-12-15T21:37:40+09:00"
+  },
+  {
+    "module": "SymIn92",
+    "sha256": "b1ea9e22992761060e4eb0bde6fa52c3804222c0b13eaf103c93de566ba82fb3",
+    "deps": [
+      "Wick92"
+    ],
+    "sha256_object": "4603b87f964137be2e46065f784364a264705ffae6f5bec18c56ba998ce62c4d",
+    "sha256_log": "a50219bca852b3c59f7be0f3d837454dfb161b9da690f094062dda269ae55d8c",
+    "ncp_start": "2026-12-15T21:37:40+09:00",
+    "ncp_finish": "2026-12-15T21:37:42+09:00"
+  },
+  {
+    "module": "Four92",
+    "sha256": "cb6a8d16efa2012d30bf26d262ce64baa481806fb9c298e8e046cb53ebcc04c4",
+    "deps": [
+      "Wick92"
+    ],
+    "sha256_object": "ca4be3ad3f5d1355ac1b8852b1c9325fd678691fc1ca94069adc9bcd347f1afa",
+    "sha256_log": "867c83161c95f5b9198c101a739ae06ba2f93c74ee7d63de15aae1550258c100",
+    "ncp_start": "2026-12-15T21:37:42+09:00",
+    "ncp_finish": "2026-12-15T21:37:45+09:00"
+  },
+  {
+    "module": "Six92",
+    "sha256": "107b03427b31b04e6ea24635dc361cbfda3ad879850b8f4081fb190e4b0f45b4",
+    "deps": [
+      "Wick92"
+    ],
+    "sha256_object": "395a66bf28b3742750e45fe006f6109e6ae3fc03825d9625b10302048a54dfa5",
+    "sha256_log": "726a123cb12ab39e40d16cd69e98aa97689d16de4dfdc553f800bb5d2689b518",
+    "ncp_start": "2026-12-15T21:37:45+09:00",
+    "ncp_finish": "2026-12-15T21:37:52+09:00"
+  },
+  {
+    "module": "Upper92",
+    "sha256": "1c3fcf0a08a1841513fedc836af664a3ca8d92fa4b7862047f2c2ea4178aaeb0",
+    "deps": [
+      "Nearest92",
+      "Off92",
+      "Orth92",
+      "Comp92",
+      "SymIn92",
+      "Four92",
+      "Six92"
+    ],
+    "sha256_object": "4a1156dd4869c99f99b911804b9c75b07a34d5c031605405b28584d31384850e",
+    "sha256_log": "cf880c0a07feba5eac9eb832e7db110c689336146550391ae72d23a195d1cc3b",
+    "ncp_start": "2026-12-15T21:37:52+09:00",
+    "ncp_finish": "2026-12-15T21:37:54+09:00"
+  },
+  {
+    "module": "Recenter92",
+    "sha256": "62a8322c9a9dcc230a56f983dda5d516504fe60e3c73de3d550759afb76bbb41",
+    "deps": [
+      "HS92"
+    ],
+    "sha256_object": "b32ffb7df7d665d3e1673152964e9da0ca44b0b37fef95e57ddb96efd2ee3e9c",
+    "sha256_log": "37622afed49015ae5798eaf263eaf8d5a0f5f0641a9f280f231b19f9bd7a74af",
+    "ncp_start": "2026-12-15T21:40:42+09:00",
+    "ncp_finish": "2026-12-15T21:40:45+09:00"
+  },
+  {
+    "module": "Curve92",
+    "sha256": "83670810a457aee99ea770b7f070fff677e133877d5883ffb0abaa2509cdf202",
+    "deps": [
+      "HS92"
+    ],
+    "sha256_object": "13a4520ad06d167c438f581f16bf9b96a7ffd2c6991f01b3e34bcb116fd4cb20",
+    "sha256_log": "2e6f3a5de11ca5ad50d15b9d27097d0da54de75e69471f4ae0b205686297883b",
+    "ncp_start": "2026-12-15T21:40:45+09:00",
+    "ncp_finish": "2026-12-15T21:40:48+09:00"
+  },
+  {
+    "module": "Orbit92",
+    "sha256": "1af2cd2489f2c011c99383d9e03501058866140eb7abe466576b07ed63be6184",
+    "deps": [
+      "HS92"
+    ],
+    "sha256_object": "09ca406241c18a42ba465a90b3610e993eb5b2e6c6023bb0613a7e2fe1dbe3e7",
+    "sha256_log": "08e8e8ec72fe4e503e73d63dddd13a7b0085a972d7c7714f62a2b33515c90172",
+    "ncp_start": "2026-12-15T21:38:02+09:00",
+    "ncp_finish": "2026-12-15T21:38:05+09:00"
+  },
+  {
+    "module": "Depart92",
+    "sha256": "96621ae3c3f90bd1fb807d9f4e5cda24554cdc43b0fb085346056e4f4afd57cb",
+    "deps": [
+      "HS92"
+    ],
+    "sha256_object": "de0d378bf03faa975ad129d082108902610a66aaba3d244e6d5355758a822d79",
+    "sha256_log": "11770646f1a6494cdb8741f5925a50887fa16b9cece48166804f69639b1039a4",
+    "ncp_start": "2026-12-15T21:38:05+09:00",
+    "ncp_finish": "2026-12-15T21:38:07+09:00"
+  },
+  {
+    "module": "Perturb92",
+    "sha256": "6e6f89f626e62a5c54d124785a99c0a51d01506db2414931dd0cf639a7d1c340",
+    "deps": [
+      "Off92"
+    ],
+    "sha256_object": "be2313a932095fc425a9a01a70e954fb547a65005656225bf68cd03b7e403ccc",
+    "sha256_log": "2001ebd3732610632c333ba46e93e6766996b06603ef77d094c7b6167e55546c",
+    "ncp_start": "2026-12-15T21:38:07+09:00",
+    "ncp_finish": "2026-12-15T21:38:09+09:00"
+  },
+  {
+    "module": "KSZ92",
+    "sha256": "2056722fbe44e12abdd1e8a5459c3a03b37647eb619ad45654adfdd927cc0d04",
+    "deps": [
+      "SLib92"
+    ],
+    "sha256_object": "a2adb2f965835821f85d397e9a4ca123b6d76100b29e1f0fae10ff47e781afa7",
+    "sha256_log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ncp_start": "2026-12-15T21:37:54+09:00",
+    "ncp_finish": "2026-12-15T21:37:56+09:00"
+  },
+  {
+    "module": "Inject92",
+    "sha256": "3a21394f08426198860fa29aebbd76122f6953248423b1907887813000b6fc3b",
+    "deps": [
+      "KSZ92"
+    ],
+    "sha256_object": "2267b0360e6465f50d110eaa081ec094159f89076d4ed03d312a85ce621cfc1d",
+    "sha256_log": "6abfdd25482b490575185f040278d116d0fbaa2fee0f905fe39b59d650d4f5dc",
+    "ncp_start": "2026-12-15T21:37:56+09:00",
+    "ncp_finish": "2026-12-15T21:37:59+09:00"
+  },
+  {
+    "module": "Mask92",
+    "sha256": "28cc13b9b01687f7970f18e9f8a52680c9e9129dfae0dda9bd613563d418679e",
+    "deps": [
+      "KSZ92"
+    ],
+    "sha256_object": "a8856aaa95c62edf3755f9f6c4f0687cdf1b2fd147f394de9d115892cb2880c5",
+    "sha256_log": "10260d803216e1fc8e30b4025f059612a904736cb3bcc395f008829d625394e9",
+    "ncp_start": "2026-12-15T21:37:59+09:00",
+    "ncp_finish": "2026-12-15T21:38:02+09:00"
+  },
+  {
+    "module": "Lower92",
+    "sha256": "a17a5d204ca6af9d67f256b992b5eeb80f5a6bd0261d9ac0028d45456eb18088",
+    "deps": [
+      "Recenter92",
+      "Curve92",
+      "Orbit92",
+      "Depart92",
+      "Perturb92",
+      "Inject92",
+      "Mask92"
+    ],
+    "sha256_object": "b57c628b9974257e66007d07745fc6d065ce2b5120d43bc07d979c99628af5f3",
+    "sha256_log": "30e53623dbbc8b88af5477d6eb660b0d968f132dd17fcc451bbaa41a7f9ed728",
+    "ncp_start": "2026-12-15T21:40:48+09:00",
+    "ncp_finish": "2026-12-15T21:40:50+09:00"
+  },
+  {
+    "module": "Schmidt92",
+    "sha256": "3576c39a4f613b32529b7b4fd9925626145719f008ecb2e6bce09a069fb05ec8",
+    "deps": [
+      "QLib92"
+    ],
+    "sha256_object": "c438a15cd288c666d209e6d7f6ec2d253c2cdb22a4909e0a449f4d8e52ebbffc",
+    "sha256_log": "20078da10b0e0d4330a1a40bb4e370a904fc9aebf163ffdc5c5687ec200d1b7a",
+    "ncp_start": "2026-12-15T21:37:06+09:00",
+    "ncp_finish": "2026-12-15T21:37:09+09:00"
+  },
+  {
+    "module": "Thirteen92",
+    "sha256": "afced6cb083ba5354707148eadb6cc09f449ac50cc3bf7627702ccfef5590812",
+    "deps": [
+      "QLib92"
+    ],
+    "sha256_object": "17158017252912d07ca3cdacf8283c9a809311ddc068c2c729467e7214621543",
+    "sha256_log": "493152c542075cb5481652b7a8710dc345f1f0f5672128b20243d2475f2a5702",
+    "ncp_start": "2026-12-15T21:37:09+09:00",
+    "ncp_finish": "2026-12-15T21:37:12+09:00"
+  },
+  {
+    "module": "Twelve92",
+    "sha256": "d1bacc6ff8478911b5d0ecc295cff7e1208e3596a16f49ed9f3580febe1aafdf",
+    "deps": [
+      "QLib92"
+    ],
+    "sha256_object": "c7f95b8f72138560a46a8e8d13258b5f17b234af93e297864e052a34872bebce",
+    "sha256_log": "62d0432f8a14540974da2f96c144a566a2bb0bc880a7bf1e68ccbdc9e4c26ee2",
+    "ncp_start": "2026-12-15T21:37:12+09:00",
+    "ncp_finish": "2026-12-15T21:37:14+09:00"
+  },
+  {
+    "module": "Marc92",
+    "sha256": "57e2497a1a335c904ce0748ef2b67a3c54812d1b4638fd26185d5a4c9753f5bd",
+    "deps": [
+      "QLib92"
+    ],
+    "sha256_object": "ddad87418691aa3d20834aa362cb19ff5ecabd0fe216df77e2493b78f8f410a9",
+    "sha256_log": "cb6f8e845b6dc066d4c50ac7515e8299c5635389abc76a86ea4b05f0931f629f",
+    "ncp_start": "2026-12-15T21:37:14+09:00",
+    "ncp_finish": "2026-12-15T21:37:17+09:00"
+  },
+  {
+    "module": "Equality92",
+    "sha256": "31062596094ee166bfda338efcb408fca2ebf1cb8eef73f8b52f1c2d024ea735",
+    "deps": [
+      "Schmidt92",
+      "Thirteen92",
+      "Twelve92",
+      "Marc92"
+    ],
+    "sha256_object": "08605e2730490813509f4e5a356c831ef431916aab683ad0bd9fac10d6faac48",
+    "sha256_log": "c248455ae595ebd9eb504294008ef89957d25d5296a4178b42e91a29ff9d15b7",
+    "ncp_start": "2026-12-15T21:37:17+09:00",
+    "ncp_finish": "2026-12-15T21:37:19+09:00"
+  },
+  {
+    "module": "Paper92",
+    "sha256": "87b20286cb49521711119189e741216d2f0283a61deed8d9ce2e2ccb8d8027a2",
+    "deps": [
+      "Upper92",
+      "Lower92",
+      "Equality92"
+    ],
+    "sha256_object": "b891b3c61fe03982150be47d053238bc989cf86d6e9148ff148415f447033649",
+    "sha256_log": "a3d3d611680ecedd76c02a4f96ff7d2798991e16d154ab79cf68a745c7729c0e",
+    "ncp_start": "2026-12-15T21:40:50+09:00",
+    "ncp_finish": "2026-12-15T21:40:52+09:00"
+  }
+]

@@ -1,0 +1,2 @@
+'SC89.rankCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC89.two_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'SC89.sandwich_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC89.quadratic_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC89.anti_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC89.anti_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

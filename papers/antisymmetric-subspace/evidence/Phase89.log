@@ -1,0 +1,1 @@
+'SC89.four_avg' depends on axioms: [propext, Classical.choice, Quot.sound]

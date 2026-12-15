@@ -1,0 +1,3 @@
+'SC92.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC92.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC92.upper' depends on axioms: [propext, Classical.choice, Quot.sound]

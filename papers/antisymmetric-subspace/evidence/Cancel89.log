@@ -1,0 +1,3 @@
+'SC89.bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC89.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC89.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,62 @@
+SC92.conjecture12 {A : Type} [Fintype A] [DecidableEq A] (mc : Marciniak A) (W : Op A) (h : bp W) (tr : trace W = 1)
+  (nd : ¬decomposable W) : negativity W ⋯ < (↑(Fintype.card A) - 1) / 2
+SC92.conjecture13 {A : Type} [Fintype A] [DecidableEq A] (mc : Marciniak A) (hm : 2 ≤ Fintype.card A) (P : Op A)
+  (hh : IsHermitian P) (hi : P * P = P) (hr : rank P = Fintype.card A * (Fintype.card A - 1) / 2)
+  (hs : schmidtBound P) : rotatedSkew P
+SC92.moment {A : Type} [Fintype A] [DecidableEq A] (w : Wick A) (hm : 2 ≤ Fintype.card A) {M : Op A} (h : normal M) :
+  (↑(Fintype.card A) + 1) * (↑(Fintype.card A) + 2) * w.E (cost M) = normM M + normM (ptr M)
+SC92.stability {m : ℕ} (hm : 8 ≤ m) (w : Wick (Fin m)) {C : ℝ} (cp : 0 < C) (k : KSZ C) :
+  ↑m * √↑m / (2048 * C) ≤ localConstant m ∧ localConstant m ≤ 2 * ↑m * √↑m
+'SC92.conjecture12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC92.conjecture13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC92.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC92.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SC92.valid : (A : Type) → [Fintype A] → [DecidableEq A] → ℝ → Prop :=
+fun A [Fintype A] [DecidableEq A] L =>
+  0 ≤ L ∧ ∃ r, 0 < r ∧ ∀ (P : Op A), proj P → distance P < r → ∀ (e : ℝ), excess P e → distance P ≤ L * e
+def SC92.distance : {A : Type} → [Fintype A] → [DecidableEq A] → Op A → ℝ :=
+fun {A} [Fintype A] [DecidableEq A] P => sInf {d | ∃ U, unit U ∧ d = hs (P - orbit U)}
+def SC92.excess : {A : Type} → [Fintype A] → Op A → ℝ → Prop :=
+fun {A} [Fintype A] P e => 0 ≤ e ∧ ∀ (x y : A → ℂ), vsq x = 1 → vsq y = 1 → 2 * prodQ P x y ≤ 1 + e
+def SC92.localConstant : ℕ → ℝ :=
+fun m => sInf {L | valid (Fin m) L}
+def SC92.KSZ : ℝ → Prop :=
+fun C =>
+  ∀ (m : ℕ),
+    1 ≤ m →
+      ∃ X,
+        (∀ (i j : Fin m × Fin m), Complex.normSq (X i j) = 1) ∧
+          ∀ (a b c d : Fin m → ℂ), vsq a ≤ 1 → vsq b ≤ 1 → vsq c ≤ 1 → vsq d ≤ 1 → ‖form4 X a b c d‖ ≤ C * √↑m
+structure SC92.Wick (A : Type) [Fintype A] [DecidableEq A] : Type
+number of parameters: 3
+fields:
+  SC92.Wick.E : ((A → ℂ) → ℂ) →ₗ[ℂ] ℂ
+  SC92.Wick.bounded : ∀ (f : (A → ℂ) → ℂ) (r : ℝ), (∀ (x : A → ℂ), vsq x = 1 → (f x).re ≤ r) → (self.E f).re ≤ r
+  SC92.Wick.four : ∀ (i j k l : A),
+      (↑(Fintype.card A) * (↑(Fintype.card A) + 1) *
+          self.E fun x => (starRingEnd ℂ) (x i) * x j * ((starRingEnd ℂ) (x k) * x l)) =
+        δ i j * δ k l + δ i l * δ k j
+  SC92.Wick.six : ∀ (i j k l s t : A),
+      (↑(Fintype.card A) * (↑(Fintype.card A) + 1) * (↑(Fintype.card A) + 2) *
+          self.E fun x => (starRingEnd ℂ) (x i) * x j * x k * (x l * (starRingEnd ℂ) (x s) * (starRingEnd ℂ) (x t))) =
+        δ i l * δ j s * δ k t + δ i l * δ j t * δ k s + δ i j * δ k s * δ l t + δ i j * δ k t * δ l s +
+            δ i k * δ j s * δ l t +
+          δ i k * δ j t * δ l s
+constructor:
+  SC92.Wick.mk {A : Type} [Fintype A] [DecidableEq A] (E : ((A → ℂ) → ℂ) →ₗ[ℂ] ℂ)
+    (bounded : ∀ (f : (A → ℂ) → ℂ) (r : ℝ), (∀ (x : A → ℂ), vsq x = 1 → (f x).re ≤ r) → (E f).re ≤ r)
+    (four :
+      ∀ (i j k l : A),
+        (↑(Fintype.card A) * (↑(Fintype.card A) + 1) *
+            E fun x => (starRingEnd ℂ) (x i) * x j * ((starRingEnd ℂ) (x k) * x l)) =
+          δ i j * δ k l + δ i l * δ k j)
+    (six :
+      ∀ (i j k l s t : A),
+        (↑(Fintype.card A) * (↑(Fintype.card A) + 1) * (↑(Fintype.card A) + 2) *
+            E fun x => (starRingEnd ℂ) (x i) * x j * x k * (x l * (starRingEnd ℂ) (x s) * (starRingEnd ℂ) (x t))) =
+          δ i l * δ j s * δ k t + δ i l * δ j t * δ k s + δ i j * δ k s * δ l t + δ i j * δ k t * δ l s +
+              δ i k * δ j s * δ l t +
+            δ i k * δ j t * δ l s) :
+    Wick A
+def SC92.normal : {A : Type} → [Fintype A] → [DecidableEq A] → Op A → Prop :=
+fun {A} [Fintype A] [DecidableEq A] T => IsHermitian T ∧ SC89.flipW T = -T ∧ SC89.part (SC89.flipW (T * F A)) = 0

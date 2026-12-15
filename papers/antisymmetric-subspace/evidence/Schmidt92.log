@@ -1,0 +1,10 @@
+Schmidt92.lean:118:45: warning: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.succ_sub_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'SC92.prodBound_of_schmidt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC92.rotatedSkew_of_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SC92.proj_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

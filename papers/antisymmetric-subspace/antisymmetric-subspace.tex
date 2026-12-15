@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[width=156mm,height=236mm,top=30mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Rigidity and local stability of the antisymmetric subspace},
+pdfauthor={Kamui Translator},pdfsubject={Quantum information theory and matrix analysis},
+pdfborder={0 0 0}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\itshape Rigidity and local stability of the antisymmetric subspace}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{I}
+\newcommand{\as}{P_-}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\hs}[1]{\lVert #1\rVert_{2}}
+\newcommand{\op}[1]{\lVert #1\rVert_{\mathrm{op}}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\q}[3]{q_{#1}(#2,#3)}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Rea}{Re}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Rigidity and local stability of the\\[3pt] antisymmetric subspace\par}
+\vspace{12pt}
+{\large Kamui Translator\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+We prove that a subspace of $\C^m\otimes\C^m$ of dimension $\binom m2$ whose unit vectors have largest Schmidt coefficient at most $1/\sqrt2$ is locally unitarily equivalent to the antisymmetric subspace. We also prove that every trace-one indecomposable entanglement witness on $\C^m\otimes\C^m$ has negativity strictly less than $(m-1)/2$. These conclusions settle two conjectures of Song and Chen. Both follow from an equality condition for block-positive operators. We then determine the dimension dependence of local stability. The optimal local constant bounding Hilbert--Schmidt distance to the unitary orbit by the excess in twice the maximal squared product overlap has order $m^{3/2}$. A sixth-moment identity gives the upper bound. A four-linear form supported on disjoint coordinate blocks gives the matching lower bound.
+\end{abstract}
+
+\section{Main results}
+Let $\HH=\C^m$, $m\ge2$, and let $F(x\otimes y)=y\otimes x$ on $\HH\otimes\HH$. Write
+\[
+  \as=\tfrac12(I-F),\qquad
+  \bigwedge\nolimits^2\HH=\ran\as,\qquad
+  \q{M}{x}{y}=\ip{x\otimes y}{M(x\otimes y)}.
+\]
+Inner products are linear in the second variable. On matrices, $\hs{M}^2=\tr(M^*M)$ with the ordinary, unnormalized trace. For unit $x,y$ we have
+\begin{equation}\label{eq:base}
+  \q{\as}{x}{y}=\tfrac12(1-|\ip{x}{y}|^2).
+\end{equation}
+Thus the largest squared overlap of an antisymmetric unit vector with a product vector is at most $1/2$. Orthogonal pairs give equality after projecting the product vector and normalizing it. Does this bound characterize the subspace at its given dimension?
+
+\begin{theorem}[Song--Chen, Conjecture 13]\label{th:skew}
+Suppose $S\subset\HH\otimes\HH$ has dimension $\binom m2$. If the largest Schmidt coefficient of every unit vector in $S$ is at most $1/\sqrt2$, then
+\[
+ S=(I\otimes U)\bigwedge\nolimits^2\HH
+ \qquad\text{for some unitary }U\text{ on }\HH .
+\]
+\end{theorem}
+
+For a Hermitian matrix $W$, write $W^\Gamma$ for the partial transpose on the first factor in the standard basis. We call $W$ \emph{block-positive} if $\q Wxy\ge0$ for all $x,y$, and \emph{decomposable} if $W=A+B^\Gamma$ with $A,B\ge0$. A block-positive matrix with a negative eigenvalue is an entanglement witness. Its negativity is $\mathcal N(W)=\sum_j\max\{0,-\lambda_j(W)\}$.
+
+\begin{theorem}[Song--Chen, Conjecture 12]\label{th:neg}
+Every indecomposable block-positive $W$ on $\HH\otimes\HH$ with $\tr W=1$ satisfies $\mathcal N(W)<(m-1)/2$.
+\end{theorem}
+
+Song and Chen pose the two questions in \cite[pp.~7--8]{SC}. The link between them is the reflection $I-2P$ associated with the projection $P$ onto $S$. It attains equality in a quadratic trace bound. We study that equality before turning to perturbations of $P$.
+
+\subsection{A local stability constant}
+For $U\in\mathrm U(m)$ put $P_U=(I\otimes U)\as(I\otimes U)^*$ and $\OO=\{P_U:U\in\mathrm U(m)\}$. Since $F$ commutes with $V\otimes V$, this is the full local unitary orbit of $\as$. For a rank-$\binom m2$ orthogonal projection $P$ set
+\begin{equation}\label{eq:quant}
+ d(P)=\min_U\hs{P-P_U},\qquad
+ \eps(P)=\max\left\{0,\ 2\max_{\|x\|=\|y\|=1}\q Pxy-1\right\}.
+\end{equation}
+Compactness gives both extrema. Define $L_m$ as the infimum of those $L\ge0$ for which some $r>0$ satisfies
+\begin{equation}\label{eq:local}
+ d(P)<r\quad\Longrightarrow\quad d(P)\le L\eps(P)
+\end{equation}
+for every such $P$. The radius may depend on $m$ and $L$.
+
+\begin{theorem}[Sharp order of local stability]\label{th:local}
+For $m\ge8$,
+\begin{equation}\label{eq:rate}
+ \frac{m^{3/2}}{2048\,C}\le L_m\le 2m^{3/2},
+\end{equation}
+where $C$ is any positive constant satisfying the four-linear estimate~\eqref{eq:ksz} in every dimension. One may take $C=16\sqrt{24\log 17}$.
+\end{theorem}
+
+The upper bound uses only product vectors $x\otimes y$ with $x\perp y$ after choosing a nearest point of $\OO$. These are exactly the pairs at equality in~\eqref{eq:base}. The lower bound constructs a direction with small expectation on \emph{all} product vectors and large Hilbert--Schmidt norm. The exponent in~\eqref{eq:rate} concerns the metric in~\eqref{eq:quant}. We leave the optimal numerical constants open.
+
+\section{Equality for block-positive operators}
+Write $G(M)=(\tr M)^2-\tr(M^2)$. For $M\ge0$, this equals $2\sum_{i<j}\lambda_i(M)\lambda_j(M)$. Hence $G(M)\ge0$, with equality exactly when $\rank M\le1$.
+
+\begin{proposition}\label{prop:rig}
+If $W$ is block-positive, then $G(W)\ge0$. If $G(W)=0$, then either $W\ge0$ or $W=(vv^*)^\Gamma$ for some $v\in\HH\otimes\HH$.
+\end{proposition}
+
+The inequality follows by duality from the separable ball of Gurvits and Barnum \cite[Theorem~1]{GB}. Indeed, for $W\ne0$ one can pair $W$ with $I-W/\hs W$. Sommers \cite[eqs.~(2)--(3)]{So} gives a blockwise proof. Equality in his argument forces the diagonal blocks in every basis to have rank at most one. We give a finite averaging identity that exhibits this rank condition on the two tensor factors at once.
+
+\subsection{Two compression averages}
+Let $\Tr_j$ denote the partial trace over factor $j$. For $x,y\in\HH$ put
+\[
+ X_x=(x^*\otimes I)W(x\otimes I),\qquad
+ Y_y=(I\otimes y^*)W(I\otimes y).
+\]
+Both are positive semidefinite when $W$ is block-positive. Let $e_i$ be the coordinate vectors and let $\zeta$ have independent entries uniform on the fourth roots of unity. For functions on $\HH$ define
+\[
+ \DD(f)=\sum_{i=1}^m f(e_i)+\E f(\zeta).
+\]
+Coordinate independence gives
+\begin{equation}\label{eq:pair}
+ \DD(\overline{x_i}x_j\overline{x_k}x_l)
+   =\delta_{ij}\delta_{kl}+\delta_{il}\delta_{kj}.
+\end{equation}
+Indeed the phase average equals one when the multisets $\{i,k\}$ and $\{j,l\}$ agree and vanishes otherwise. The basis sum supplies the second copy when all indices coincide.
+
+\begin{lemma}\label{lem:cancel}
+For every Hermitian $W$,
+\[
+ \DD_x G(X_x)+\DD_y G(Y_y)=2G(W).
+\]
+\end{lemma}
+\begin{proof}
+Write $W=(W_{ij})_{i,j=1}^m$ in blocks on the second factor. Inserting $X_x=\sum_{ij}\overline{x_i}x_jW_{ij}$ into~\eqref{eq:pair} gives
+\begin{align*}
+ \DD_x[(\tr X_x)^2]
+  &=\left(\sum_i\tr W_{ii}\right)^2+\sum_{ij}\tr W_{ij}\,\tr W_{ji}
+    =(\tr W)^2+\tr((\Tr_2W)^2),\\
+ \DD_x\tr(X_x^2)
+  &=\tr\left(\left(\sum_i W_{ii}\right)^2\right)+\sum_{ij}\tr(W_{ij}W_{ji})
+    =\tr((\Tr_1W)^2)+\tr(W^2).
+\end{align*}
+Subtract and repeat with the factors exchanged. The two partial-trace terms cancel.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rig}]
+Both averages in Lemma~\ref{lem:cancel} are nonnegative. If $G(W)=0$, then in particular $G(X_{e_i})=0$ for each $i$. Conjugating $W$ by $V\otimes I$ for a unitary $V$ preserves block positivity and $G(W)$. Choosing $Ve_1$ to be any prescribed unit vector and using homogeneity gives
+\begin{equation}\label{eq:rank}
+  \rank X_x\le1\qquad(x\in\HH).
+\end{equation}
+
+Let $\Phi$ be the complex-linear map on $m\times m$ matrices defined on the matrix units by $\Phi(E_{ij})=W_{ij}$. Since $\Phi(zz^*)=X_{\bar z}$, the spectral decomposition of a positive semidefinite matrix shows that $\Phi$ is positive. By~\eqref{eq:rank} it takes rank-one orthogonal projections to matrices of rank at most one. By Marciniak's theorem \cite[Theorem~2.2]{M}, the map $\Phi$ has one of the three forms
+\[
+ \Phi(A)=\omega(A)Q,\qquad \Phi(A)=BAB^*,\qquad
+ \Phi(A)=BA^{\mathsf T}B^*.
+\]
+Here $\omega$ is a positive linear functional, $Q$ a rank-one orthogonal projection, and $B$ a matrix in either of the last two cases. In the first case write $\omega(A)=\tr(HA)$ with $H\ge0$. Then $W=H^{\mathsf T}\otimes Q\ge0$. In the other two cases let $v=\sum_i e_i\otimes Be_i$. The $(i,j)$ block of $vv^*$ is $BE_{ij}B^*$, so $W=vv^*$ or $W=(vv^*)^\Gamma$, respectively.
+\end{proof}
+
+\subsection{Proofs of the two conjectures}
+\begin{proof}[Proof of Theorem~\ref{th:neg}]
+Both alternatives in Proposition~\ref{prop:rig} are decomposable. Thus $\tr(W^2)<1$ under the hypotheses of the theorem. For the $m^2$ eigenvalues of $W$, Cauchy--Schwarz gives
+\[
+  1+2\mathcal N(W)=\sum_j|\lambda_j(W)|
+  \le m\sqrt{\tr(W^2)}<m .
+\]
+This proves the strict inequality in every dimension. The case $m=3$ was proved in \cite[Theorem~11(viii)]{SC}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:skew}]
+Let $P$ be the orthogonal projection onto $S$. The largest Schmidt coefficient of a unit vector $z$ equals $\max_{\|x\|=\|y\|=1}|\ip{x\otimes y}{z}|$, by the singular value decomposition of its coefficient matrix. For a fixed unit product vector $u$, the maximum of $|\ip u z|$ over unit $z\in S$ is $\|Pu\|$. Consequently $W=I-2P$ is block-positive. Moreover,
+\[
+  W^2=I,\qquad \tr W=m^2-2\binom m2=m,\qquad G(W)=0.
+\]
+Since $W$ has eigenvalue $-1$ on the nonzero subspace $S$, Proposition~\ref{prop:rig} gives $W=(vv^*)^\Gamma$.
+
+Write $v=\sum_i e_i\otimes Ue_i$. For any matrix $U$ define
+\[
+  J(U)=(I\otimes U)F(I\otimes U^*).
+\]
+The entries of $W$ satisfy $W_{ib,jd}=U_{bj}\overline{U_{di}}$, so $W=J(U)$. Squaring and taking the trace of the original identity give
+\[
+  (U^*U)\otimes(UU^*)=I,\qquad \tr(U^*U)=\tr W=m.
+\]
+Tracing out each factor shows $U^*U=UU^*=I$. Hence $P=P_U$ and the claim follows.
+\end{proof}
+
+\section{The upper bound from orthogonal products}
+We first remove changes of local coordinates. The remaining first-order displacement can be measured using only the pairs at equality in~\eqref{eq:base}. For Hermitian $T$ define
+\[
+ b_\perp(T)=\max_{\substack{\|x\|=\|y\|=1\\x\perp y}}
+           |\q Txy|,\qquad
+ \TT=\{T:T=T^*,\ FTF=-T,\ \Tr_1(TF)=0\}.
+\]
+The condition $FTF=-T$ means that $T$ interchanges the symmetric and antisymmetric spaces. The last condition removes motion along the local unitary orbit.
+
+\begin{lemma}\label{lem:normal}
+After a unitary change of the second factor we may assume $d=d(P)=\hs{P-\as}$. In these coordinates, let $D=P-\as$ and $T=(D-FDF)/2$. Then
+\[
+ T\in\TT,\qquad \hs{D-T}\le d^2,\qquad
+ b_\perp(T)\le\tfrac12\eps(P)+d^2 .
+\]
+\end{lemma}
+\begin{proof}
+Choose a minimizing $U$ in~\eqref{eq:quant} and conjugate $P$ by $I\otimes U^*$. Both $d(P)$ and $\eps(P)$ are invariant under this change. The matrix $T$ is Hermitian and $FTF=-T$. Since $(F-2D)^2=(I-2P)^2=I$, we have $FD+DF=2D^2$ and hence
+\begin{equation}\label{eq:quad}
+ D-T=\tfrac12(D+FDF)=FD^2.
+\end{equation}
+This gives the norm bound by submultiplicativity.
+
+For a skew-Hermitian $K$ on $\HH$ put $A=I\otimes K$. The squared distance to $e^{tA}\as e^{-tA}$ has a minimum at zero. Its derivative there gives
+\[
+ 0=\tr(D[A,\as])=\tr([\as,D]A)
+  =\tr(TF A)=\tr\bigl(\Tr_1(TF)K\bigr).
+\]
+Here $[\as,D]=(DF-FD)/2=TF$. The partial trace of $TF$ is skew-Hermitian. Taking $K$ equal to the adjoint of this partial trace proves $\Tr_1(TF)=0$.
+
+If $x,y$ are orthogonal unit vectors, then $\q Dxy\le\eps(P)/2$ by~\eqref{eq:base}. The contribution of $D-T$ has absolute value at most $d^2$. Exchanging $x$ and $y$ changes the sign of $\q Txy$ and gives the other inequality.
+\end{proof}
+
+\subsection{A moment identity on the normal space}
+For unit $x$ let $Q_x=I-xx^*$, $X_x=(x^*\otimes I)T(x\otimes I)$ and $B_x=Q_x X_x Q_x$. We take $\E_x$ over a weighted complex projective $3$-design, using any unit representatives. Such finite designs exist by \cite[Corollary~3.2]{RS}. For $s=2,3$ the moment identity is
+\begin{equation}\label{eq:design}
+ \E_x (xx^*)^{\otimes s}
+  =\frac{\sum_{\pi\in\mathfrak S_s}V_\pi}{m(m+1)\cdots(m+s-1)},
+\end{equation}
+where $V_\pi$ permutes the tensor factors. Indeed, the design average at $s=3$ is the normalized projection onto symmetric tensors. Tracing out one factor gives the formula at $s=2$.
+
+\begin{lemma}\label{lem:moment}
+For every $T\in\TT$,
+\begin{equation}\label{eq:moment}
+ (m+1)(m+2)\,\E_x\hs{B_x}^2
+    =\hs T^2+\hs{\Tr_1 T}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The vector $x\otimes x$ is symmetric, so $x^*X_xx=0$. The decomposition $\HH=\C x\oplus x^\perp$ gives
+\begin{equation}\label{eq:cost}
+ \hs{B_x}^2=\hs{X_x}^2-2\|X_xx\|^2 .
+\end{equation}
+The two permutations for $s=2$ in~\eqref{eq:design} yield
+\begin{equation}\label{eq:four}
+ m(m+1)\,\E_x\hs{X_x}^2
+   =\hs T^2+\hs{\Tr_1T}^2.
+\end{equation}
+In fact, in $(X_x)_{bd}=\sum_{ij}\overline{x_i}x_j T_{ib,jd}$, pairing the two coordinates within each copy gives the partial-trace term. Pairing across the copies gives the first term.
+
+Set $R=T(I+F)/2$. Then $R_{ib,jk}=R_{ib,kj}$ and
+\[
+ (X_xx)_b=\sum_{ijk}\overline{x_i}x_jx_k R_{ib,jk}.
+\]
+In the squared modulus, denote the indices of the conjugate copy by $i',j',k'$. The six pairings match $(i,j',k')$ with $(i',j,k)$. In two of them $i$ pairs with $i'$, giving $\hs R^2$ each. In the other four, input symmetry reduces the sum to
+\[
+ \sum_{b,k}\sum_{i,i'}R_{ib,ik}\,\overline{R_{i'b,i'k}}
+    =\hs{\Tr_1R}^2.
+\]
+It follows that
+\begin{equation}\label{eq:six}
+ m(m+1)(m+2)\,\E_x\|X_xx\|^2
+    =2\hs R^2+4\hs{\Tr_1R}^2 .
+\end{equation}
+Since $T$ is Hermitian and interchanges the two eigenspaces of $F$, its off-diagonal blocks are adjoints of each other. Thus $\hs R^2=\hs T^2/2$. Also $\Tr_1 R=(\Tr_1 T)/2$ by $\Tr_1(TF)=0$. The right sides of~\eqref{eq:four} and~\eqref{eq:six} therefore coincide. Substitution into~\eqref{eq:cost} proves~\eqref{eq:moment}.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{th:local}]
+The restriction of $B_x$ to $x^\perp$ has operator norm at most $b_\perp(T)$, and $B_xx=0$. Consequently $\hs{B_x}^2\le m b_\perp(T)^2$. By Lemma~\ref{lem:moment},
+\[
+ \hs T\le \sqrt{m(m+1)(m+2)}\, b_\perp(T)\le c_m b_\perp(T),
+ \qquad c_m=2m^{3/2}.
+\]
+Apply Lemma~\ref{lem:normal} to get
+\[
+ d\le\hs T+d^2\le\tfrac12c_m\eps(P)+(c_m+1)d^2.
+\]
+When $d<1/(2(c_m+1))$, the last term is at most $d/2$. Thus $d\le c_m\eps(P)$, as required.
+\end{proof}
+
+\section{A matching obstruction to stability}
+To obtain a lower bound, we need directions with small product expectations that move a projection away from the orbit. We first bound the component of an orbit chord along $T\in\TT$. We then realize $T$ by a curve of projections.
+
+\begin{lemma}\label{lem:orbit}
+For every $T\in\TT$ and unitary $U$,
+\begin{equation}\label{eq:orbit}
+ \abs{\Rea\tr(T^*(P_U-\as))}
+ \le \hs T\,\hs{P_U-\as}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $a=\tr U/m$ and $Z=U-aI$. Using $F(A\otimes B)F=B\otimes A$ gives $\tr(FJ(U))=|\tr U|^2$. Therefore
+\begin{equation}\label{eq:chord}
+ \hs{P_U-\as}^2=\tfrac12(m^2-|\tr U|^2)=\tfrac m2\hs Z^2 .
+\end{equation}
+In the expansion of $J(aI+Z)$, the constant and linear terms lie in the span of $F(I\otimes B)$ and their adjoints. They pair to zero with $T$ because $\tr(TF(I\otimes B))=\tr((\Tr_1(TF))B)=0$ for every $B$. Thus
+\[
+ \tr(T^*(P_U-\as))=-\tfrac12\tr(T^*J(Z)).
+\]
+Since $J(Z)=(Z^*\otimes Z)F$, its Hilbert--Schmidt norm is $\hs Z^2$. Cauchy--Schwarz and~\eqref{eq:chord} give~\eqref{eq:orbit}.
+\end{proof}
+
+\begin{lemma}\label{lem:test}
+Let $T\in\TT$, $s=\hs T>0$, and suppose $|\q Txy|\le b$ for all unit $x,y$, with $b>0$. Then every $L$ satisfying~\eqref{eq:local} for some $r>0$ obeys $s\le 8Lb$.
+\end{lemma}
+\begin{proof}
+The matrix $K=FT$ is skew-Hermitian and $[K,\as]=T$. For small $t>0$ define
+\[
+ M=I-tK/2,\quad N=I+tK/2,\quad V=M^{-1}N,\quad P(t)=V\as V^* .
+\]
+The commuting matrices $M,N$ are adjoints, so $V$ is unitary. Multiplication on the left by $M$ and on the right by $N$ gives the exact identity
+\[
+ M(P(t)-\as)N=N\as M-M\as N=tT .
+\]
+Continuity of inversion at $I$ implies that for arbitrarily small $t>0$ we have
+\begin{equation}\label{eq:error}
+ P(t)=\as+tT+E_t,\qquad \hs{E_t}\le t\min\{b,s/4\}.
+\end{equation}
+Choose such a $t$ with $ts\le1/16$ and $2ts<r$. By~\eqref{eq:base} and~\eqref{eq:error},
+\begin{equation}\label{eq:bounds}
+ \eps(P(t))\le4tb,\qquad d(P(t))\le\hs{P(t)-\as}\le 5ts/4<r .
+\end{equation}
+
+We claim that $d(P(t))\ge ts/2$. Otherwise some $P_U$ satisfies $\hs{P(t)-P_U}<ts/2$, hence $\hs{P_U-\as}<2ts$. Pair $tT=(P(t)-P_U)+(P_U-\as)-E_t$ with $T$ and take real parts. By Cauchy--Schwarz and~\eqref{eq:orbit},
+\[
+ ts^2<s\left(\frac{ts}{2}+(2ts)^2+\frac{ts}{4}\right)\le ts^2,
+\]
+a contradiction. Combining the claim with~\eqref{eq:local} and~\eqref{eq:bounds} gives $ts/2\le4Ltb$, which proves the lemma.
+\end{proof}
+
+\subsection{A four-linear form on disjoint blocks}
+We use a Hilbert space case of the multilinear Kahane--Salem--Zygmund inequality. In every dimension $m$ there are coefficients $X_{ij,kl}$ of modulus one such that
+\begin{equation}\label{eq:ksz}
+ \sup_{\|u\|,\|v\|,\|w\|,\|z\|\le1}
+ \left|\sum_{i,j,k,l=1}^m X_{ij,kl}\,u_i v_j w_k z_l\right|
+ \le C\sqrt m .
+\end{equation}
+In \cite[Proposition~2.3]{AR}, take four complex Euclidean factors of dimension $m$. The product of dimension powers there is one, and the remaining factor is $\sqrt{4m}$. Thus $C=16\sqrt{24\log 17}$ suffices.
+
+\begin{proof}[Lower bound in Theorem~\ref{th:local}]
+Choose pairwise disjoint coordinate sets $I_1,I_2,I_3,I_4$ of size $n=\lfloor m/4\rfloor$. Regard $X$ as a matrix with row index $(i,j)$ and column index $(k,l)$. Retain only the entries with $i\in I_1$, $j\in I_2$, $k\in I_3$, $l\in I_4$, putting zero elsewhere. Denote the resulting matrix by $Y$ and set
+\begin{equation}\label{eq:block}
+ T=Y+Y^*-FYF-FY^*F .
+\end{equation}
+We have $T=T^*$ and $FTF=-T$. In $(\Tr_1(TF))_{bd}=\sum_i T_{ib,di}$ the first and fourth coordinates coincide. Each summand therefore vanishes in each of the four blocks. This proves $T\in\TT$.
+
+To see why the norm survives the two subtractions in~\eqref{eq:block}, label each entry by the four sets containing its indices, in order. The four terms have respective labels
+\[
+ (1,2,3,4),\qquad (3,4,1,2),\qquad (2,1,4,3),\qquad (4,3,2,1).
+\]
+Their supports are therefore disjoint. Keeping only the $n^4$ entries of $Y$ in the sum defining $\hs T^2$ gives
+\[
+  \hs T\ge n^2\ge m^2/64,
+\]
+where the last step uses $\lfloor m/4\rfloor\ge m/8$ for $m\ge8$.
+
+For the product test write $x^{(j)}$ for $x$ restricted to $I_j$ and extended by zero. If $\mathcal A$ is the four-linear form in~\eqref{eq:ksz}, then
+\[
+  \q Yxy=\mathcal A\bigl(\overline{x^{(1)}},\overline{y^{(2)}},x^{(3)},y^{(4)}\bigr).
+\]
+Each argument has norm at most one for unit $x,y$. Taking the adjoint conjugates the value, and conjugating by $F$ exchanges $x,y$. It follows that
+\[
+ |\q Txy|\le 2|\q Yxy|+2|\q Yyx|\le4C\sqrt m.
+\]
+The restriction to four blocks thus preserves a norm of order $m^2$ while keeping the product expectations of order at most $\sqrt m$. Lemma~\ref{lem:test} now yields
+\[
+ \frac{m^2}{64}\le\hs T\le 32LC\sqrt m
+\]
+for every admissible $L$. The admissible set is nonempty by the upper bound, so taking its infimum proves~\eqref{eq:rate}.
+\end{proof}
+
+\clearpage
+\section*{Formal verification}
+The accompanying Lean development checks Theorems~\ref{th:skew}, \ref{th:neg} and~\ref{th:local} relative to three explicit inputs from the literature. See \texttt{Paper92.lean} for all three declarations in \texttt{SC92}.
+
+\smallskip
+\noindent\textit{Rigidity.}
+The declarations \texttt{conjecture13} and \texttt{conjecture12} assume \texttt{Marciniak}, the finite-dimensional positive-map classification in \cite[Theorem~2.2]{M}. The first uses the homogeneous product-overlap characterization of the Schmidt bound and identifies the range of the projection by skew symmetry after a unitary change of basis. The second uses the negative parts of the eigenvalues with multiplicities.
+
+\smallskip
+\noindent\textit{Local stability.}
+The declaration \texttt{stability} assumes \texttt{Wick}, a linear average with the unit-sphere bound and the two moments in~\eqref{eq:design}, and \texttt{KSZ}, the estimate~\eqref{eq:ksz} for some $C>0$. The finite design in \cite{RS} supplies the first input on all functions by a finite weighted sum. The second is the specialization of \cite{AR} given above. The formal statement quantifies over all $C>0$ with this property. It uses all nonnegative upper bounds for $\eps(P)$, which gives the same condition as~\eqref{eq:local} since $L\ge0$.
+
+\smallskip
+The three literature inputs are parameters of the Lean theorems. Their proofs are outside the formalization. The checked steps include the rank reduction, the moment calculation and both bounds on the infimum defining $L_m$. For the stationarity step of Lemma~\ref{lem:normal}, the formal proof uses rationally parametrized phase rotations and polarization in place of differentiation.
+
+\medskip
+\noindent\textit{Disclosure.} Kamui Translator used AI assistance in the mathematical research, Lean formalization and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{5pt}
+\bibitem{AR}
+N.~G. Albuquerque and L. Rezende,
+\emph{Asymptotic estimates for unimodular multilinear forms with small norms on sequence spaces},
+\href{https://doi.org/10.1007/s00574-019-00189-2}{Bull. Braz. Math. Soc. (N.S.) \textbf{52} (2021), 23--39}. \ax{1710.09711v6}.
+
+\bibitem{GB}
+L. Gurvits and H. Barnum,
+\emph{Largest separable balls around the maximally mixed bipartite quantum state},
+\href{https://doi.org/10.1103/PhysRevA.66.062311}{Phys. Rev. A \textbf{66} (2002), 062311}. \ax{quant-ph/0204159v2}.
+
+\bibitem{M}
+M. Marciniak,
+\emph{On extremal positive maps acting between type I factors},
+\href{https://doi.org/10.4064/bc89-0-12}{Banach Center Publ. \textbf{89} (2010), 201--221}. \ax{0812.2311v3}.
+
+\bibitem{RS}
+A. Roy and A.~J. Scott,
+\emph{Weighted complex projective 2-designs from bases: optimal state determination by orthogonal measurements},
+\href{https://doi.org/10.1063/1.2748617}{J. Math. Phys. \textbf{48} (2007), 072110}. \ax{quant-ph/0703025v2}.
+
+\bibitem{So}
+H.-J. Sommers,
+\emph{Contribution to discussion: On conditions for block positivity},
+in \emph{Mini-Workshop: Geometry of Quantum Entanglement},
+\href{https://doi.org/10.4171/OWR/2009/56}{Oberwolfach Rep. \textbf{6} (2009), no.~4, 3014--3015}.
+
+\bibitem{SC}
+Z. Song and L. Chen,
+\emph{Spectral characterizations of entanglement witnesses},
+\href{https://doi.org/10.1063/5.0302887}{J. Math. Phys. \textbf{67} (2026), 072204}. \ax{2508.11308v2}.
+\end{thebibliography}
+\end{document}
+
