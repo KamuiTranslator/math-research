@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "papers": [
+    {
+      "number": "001",
+      "slug": "antisymmetric-subspace",
+      "title": "Rigidity and local stability of the antisymmetric subspace",
+      "author": "Kamui Translator",
+      "field": "Quantum information theory",
+      "date": "2026-12-15",
+      "manuscript": "S92-R1",
+      "archive": "S92-R1.1",
+      "source_commit": "1bda42da6fe13bdf218df3aa4660b7d24a354d22",
+      "directory": "papers/antisymmetric-subspace",
+      "package": "archives/antisymmetric-subspace-with-lean.zip",
+      "visibility": "private",
+      "peer_review": "unconfirmed",
+      "priority": "unconfirmed",
+      "verification": {
+        "tool": "Lean 4.35.0",
+        "modules": 33,
+        "source_lines": 3204,
+        "entry": "Paper92.lean",
+        "explicit_inputs": [
+          "SC92.Marciniak",
+          "SC92.Wick",
+          "SC92.KSZ"
+        ],
+        "declarations": [
+          "SC92.conjecture13",
+          "SC92.conjecture12",
+          "SC92.stability"
+        ],
+        "module_replay": "passed",
+        "fresh_entry_replay": "passed"
+      },
+      "sha256": {
+        "archives/antisymmetric-subspace-with-lean.zip": "fd81437923a25550804872c742e49c1357d0863a3d52a7352e17900f8ec84143",
+        "papers/antisymmetric-subspace/README.md": "8a6e5944b5414f02ba23ef8a60c9fb73198fa11cfdf70b4a2b2b6a34e35401bb",
+        "papers/antisymmetric-subspace/SHA256SUMS": "a144176c7d04468051a811138a6764b5021c5f182aefd5e02103b7da8a89143e",
+        "papers/antisymmetric-subspace/antisymmetric-subspace.pdf": "a7b76344f0d3ac873f0697ab1000ffc7434c1f374951e044c507af262c415993",
+        "papers/antisymmetric-subspace/antisymmetric-subspace.tex": "a363130892f883d0bba45a05a14a134f2eb5b40a8efe0444f9c0da78c935d69c"
+      }
+    }
+  ]
+}

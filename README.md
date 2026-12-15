@@ -1,19 +1,29 @@
 # Kamui Translator · Mathematics
 
-Private collection of manuscripts and reproducible Lean proofs.
+This private archive groups research by manuscript. Each paper has a permanent number, a folder, and a downloadable package. Revisions keep the same number. Results within a paper share one record.
 
-## Rigidity and local stability of the antisymmetric subspace
+## Papers
 
-[Read the paper](papers/antisymmetric-subspace/antisymmetric-subspace.pdf) · [Proof guide and literature inputs](papers/antisymmetric-subspace/README.md) · [Download the complete package](archives/antisymmetric-subspace-with-lean.zip)
+| No. | Manuscript | Field | PDF | Lean | Package |
+| --- | --- | --- | --- | --- | --- |
+| 001 | [Rigidity and local stability of the antisymmetric subspace](papers/antisymmetric-subspace/) | Quantum information | [8 pages](papers/antisymmetric-subspace/antisymmetric-subspace.pdf) | [33 modules](papers/antisymmetric-subspace/order.txt) | [ZIP](archives/antisymmetric-subspace-with-lean.zip) |
 
-The paper treats Song and Chen’s Conjectures 12 and 13 on entanglement witnesses and antisymmetric subspaces. It also determines the order of the optimal local stability constant in unnormalized Hilbert–Schmidt distance.
+### Paper 001
 
-| Result | Formal statement |
+Song and Chen’s Conjectures 12 and 13 follow from a common equality argument. The paper also determines how the local stability constant grows with the dimension.
+
+| Result within the paper | Formal statement |
 | --- | --- |
 | Theorem 1 · Conjecture 13 | [SC92.conjecture13](papers/antisymmetric-subspace/Equality92.lean#L10) |
 | Theorem 2 · Conjecture 12 | [SC92.conjecture12](papers/antisymmetric-subspace/Equality92.lean#L17) |
 | Theorem 3 · Local stability | [SC92.stability](papers/antisymmetric-subspace/Paper92.lean#L44) |
 
-All 33 modules passed Lean 4.35.0 checks. The formal proofs take three cited results as explicit inputs. See the [final declarations and axiom reports](papers/antisymmetric-subspace/evidence/Paper92.log) and the [verification guide](papers/antisymmetric-subspace/README.md#reproduction).
+The formal proofs use three [explicit literature inputs](papers/antisymmetric-subspace/README.md#literature-inputs). All 33 modules passed Lean 4.35.0 checks. External peer review and priority remain unconfirmed.
 
-Manuscript and Lean sources S92-R1 · Archive S92-R1.1 · 15 December 2026
+[Verification log](papers/antisymmetric-subspace/evidence/Paper92.log) · [Reproduction guide](papers/antisymmetric-subspace/README.md#reproduction) · [Manuscript source](papers/antisymmetric-subspace/antisymmetric-subspace.tex) · [Checksums](papers/antisymmetric-subspace/SHA256SUMS)
+
+Manuscript S92-R1 · Archive S92-R1.1 · 15 December 2026
+
+## Archive conventions
+
+Keep each paper’s manuscript, proof sources, dependencies, and verification evidence together under `papers/<slug>/`. The matching `archives/<slug>-with-lean.zip` contains that folder. Record the manuscript version, archive version, verification scope, and release status in the [paper catalogue](papers/index.json). Research notes and prospective projects stay outside the paper count.
