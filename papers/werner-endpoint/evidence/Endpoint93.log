@@ -1,0 +1,15 @@
+W93.rankTwoEndpoint {A I D : Type} [DecidableEq D] [Fintype I] [Fintype A] [Fintype D] [DecidableEq I]
+  (x : A → Word I D) (hx : separated x) (C : Matrix A (Word I D) ℂ) (hc : C.rank ≤ 2) : 0 ≤ form x C
+'W93.rankTwoEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+def W93.separated : {A I D : Type} → (A → Word I D) → Prop :=
+fun {A I D} x =>
+  Function.Injective x ∧ ∀ (i j k : A), i ≠ j → i ≠ k → j ≠ k → ∃ a, x i a ≠ x j a ∧ x i a ≠ x k a ∧ x j a ≠ x k a
+def W93.form : {A I D : Type} →
+  [DecidableEq D] →
+    [Fintype I] → [Fintype A] → [Fintype D] → [DecidableEq I] → (A → Word I D) → Matrix A (Word I D) ℂ → ℝ :=
+fun {A I D} [DecidableEq D] [Fintype I] [Fintype A] [Fintype D] [DecidableEq I] x C =>
+  ∑ p, ∑ q, kernel x p q * ((starRingEnd ℂ) (C p.1 p.2) * C q.1 q.2).re
+def W93.kernel : {A I D : Type} → [DecidableEq D] → [Fintype I] → (A → Word I D) → Pair A I D → Pair A I D → ℝ :=
+fun {A I D} [DecidableEq D] [Fintype I] x p q => ∏ k, localEntry (x p.1 k) (p.2 k) (x q.1 k) (q.2 k)
+def W93.localEntry : {D : Type} → [DecidableEq D] → D → D → D → D → ℝ :=
+fun {D} [DecidableEq D] a b c d => (if a = c ∧ b = d then 2 else 0) - if a = b ∧ c = d then 1 else 0

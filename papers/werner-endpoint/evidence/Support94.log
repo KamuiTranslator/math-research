@@ -1,0 +1,3 @@
+'W93.rowSupportEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.transposeForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.columnSupportEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

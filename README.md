@@ -7,6 +7,7 @@ This private archive groups research by manuscript. Each paper has a permanent n
 | No. | Manuscript | Field | PDF | Lean | Package |
 | --- | --- | --- | --- | --- | --- |
 | 001 | [Rigidity and local stability of the antisymmetric subspace](papers/antisymmetric-subspace/) | Quantum information | [8 pages](papers/antisymmetric-subspace/antisymmetric-subspace.pdf) | [33 modules](papers/antisymmetric-subspace/order.txt) | [ZIP](archives/antisymmetric-subspace-with-lean.zip) |
+| 002 | [A Hamming distance criterion for rank-two positivity at the Werner endpoint](papers/werner-endpoint/) | Quantum information | [5 pages](papers/werner-endpoint/werner-endpoint.pdf) | [16 modules](papers/werner-endpoint/order.txt) | [ZIP](archives/werner-endpoint-with-lean.zip) |
 
 ### Paper 001
 
@@ -23,6 +24,14 @@ The formal proofs use three [explicit literature inputs](papers/antisymmetric-su
 [Verification log](papers/antisymmetric-subspace/evidence/Paper92.log) · [Reproduction guide](papers/antisymmetric-subspace/README.md#reproduction) · [Manuscript source](papers/antisymmetric-subspace/antisymmetric-subspace.tex) · [Checksums](papers/antisymmetric-subspace/SHA256SUMS)
 
 Manuscript S92-R1 · Archive S92-R1.1 · 15 December 2026
+
+### Paper 002
+
+The paper proves a sufficient condition for rank-two positivity at the Werner endpoint for arbitrary tensor powers. The six-word example exhibits two indefinite blocks sharing a diagonal entry. The unrestricted endpoint remains open in this work.
+
+[Proof guide](papers/werner-endpoint/README.md) · [Main statement](papers/werner-endpoint/Weighted94.lean) · [Verification log](papers/werner-endpoint/evidence/Paper94.log) · [Rank-three witnesses](papers/werner-endpoint/Witness94.lean) · [Manuscript source](papers/werner-endpoint/werner-endpoint.tex)
+
+Manuscript W2-R1 · Archive W2-R1.1 · 15 December 2026
 
 ## Archive conventions
 

@@ -41,6 +41,47 @@
         "papers/antisymmetric-subspace/antisymmetric-subspace.pdf": "a7b76344f0d3ac873f0697ab1000ffc7434c1f374951e044c507af262c415993",
         "papers/antisymmetric-subspace/antisymmetric-subspace.tex": "a363130892f883d0bba45a05a14a134f2eb5b40a8efe0444f9c0da78c935d69c"
       }
+    },
+    {
+      "number": "002",
+      "slug": "werner-endpoint",
+      "title": "A Hamming distance criterion for rank-two positivity at the Werner endpoint",
+      "author": "Kamui Translator",
+      "field": "Quantum information theory",
+      "date": "2026-12-15",
+      "manuscript": "W2-R1",
+      "archive": "W2-R1.1",
+      "directory": "papers/werner-endpoint",
+      "package": "archives/werner-endpoint-with-lean.zip",
+      "visibility": "private",
+      "peer_review": "unconfirmed",
+      "priority": "unconfirmed",
+      "verification": {
+        "tool": "Lean 4.35.0",
+        "modules": 16,
+        "source_lines": 1196,
+        "entry": "Paper94.lean",
+        "additional_module": "Witness94.lean",
+        "explicit_inputs": [],
+        "declarations": [
+          "W93.weightedEndpoint",
+          "W93.rowSupportEndpoint",
+          "W93.columnSupportEndpoint",
+          "W93.six_endpoint",
+          "W93.Examples.six_rank_three"
+        ],
+        "module_replay": "passed",
+        "fresh_entry_replay": "passed",
+        "fresh_entry": "Paper94",
+        "scope": "Coordinate form under the frameproof and weighted support hypotheses. The physical interpretation and unrestricted endpoint are outside the formal claims."
+      },
+      "sha256": {
+        "archives/werner-endpoint-with-lean.zip": "3ee095b3914f4382661cf5130fdfdb31cb2b2d8f79522e6b3987f1e74b07d1e1",
+        "papers/werner-endpoint/README.md": "5aa0fecc4f831d760c4025ce1b57f421df7215489d5787bf03ad9c55033bd868",
+        "papers/werner-endpoint/SHA256SUMS": "8568bb412c05864819b5ec4dc3c5d1846ea3be6515b1cdbe8a1f9df09000fb96",
+        "papers/werner-endpoint/werner-endpoint.pdf": "213d5e56c4c2e3a8fff0034458f90d0e4a71d5bbc5ee205fbea5048e2788a32f",
+        "papers/werner-endpoint/werner-endpoint.tex": "b51d164e1893fe9ac6cb15862134c6b23bb70b49ca9a57c0b66ec325a449c782"
+      }
     }
   ]
 }

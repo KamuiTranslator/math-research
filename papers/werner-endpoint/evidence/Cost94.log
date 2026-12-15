@@ -1,0 +1,2 @@
+'W93.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.cross_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

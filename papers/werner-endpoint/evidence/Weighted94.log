@@ -1,0 +1,13 @@
+W93.weightedEndpoint {A I D : Type} [DecidableEq D] [Fintype I] [Fintype A] [Fintype D] [DecidableEq I]
+  (x : A → Word I D) (hx : frame x) (hcap : capacity x) (C : Matrix A (Word I D) ℂ) (hc : C.rank ≤ 2) : 0 ≤ form x C
+'W93.weightedEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+def W93.frame : {A I D : Type} → (A → Word I D) → Prop :=
+fun {A I D} x => Function.Injective x ∧ ∀ (i j k : A), i ≠ j → i ≠ k → j ≠ k → ∃ a, x i a ≠ x j a ∧ x i a ≠ x k a
+def W93.capacity : {A I D : Type} → [DecidableEq D] → [Fintype I] → [Fintype A] → (A → Word I D) → Prop :=
+fun {A I D} [DecidableEq D] [Fintype I] [Fintype A] x => ∀ (i : A) (y : Word I D), ∑ j, share x i y j ≤ 1
+def W93.share : {A I D : Type} → [DecidableEq D] → [Fintype I] → (A → Word I D) → A → Word I D → A → ℝ :=
+fun {A I D} [DecidableEq D] [Fintype I] x i y j => if within x i y j then 2 / 2 ^ distW (x i) (x j) else 0
+def W93.within : {A I D : Type} → (A → Word I D) → A → Word I D → A → Prop :=
+fun {A I D} x i y j => i ≠ j ∧ ∀ (a : I), x j a = x i a ∨ x j a = y a
+def W93.distW : {I D : Type} → [DecidableEq D] → [Fintype I] → Word I D → Word I D → ℕ :=
+fun {I D} [DecidableEq D] [Fintype I] u v => #{a | u a ≠ v a}

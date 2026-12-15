@@ -1,0 +1,405 @@
+% Paper 002. Manuscript W2-R1. Rebuild with pdflatex until references settle.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage[width=156mm,height=236mm,top=30mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A Hamming distance criterion for rank-two positivity at the Werner endpoint},
+pdfauthor={Kamui Translator},pdfsubject={Quantum information theory and matrix analysis},
+pdfborder={0 0 0},linkbordercolor={0 0 0},citebordercolor={0 0 0},urlbordercolor={0 0 0}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\itshape Rank-two positivity at the Werner endpoint}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\desc}{desc}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ind}{\mathbf{1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A Hamming distance criterion for\\[3pt]
+rank-two positivity at the Werner endpoint\par}
+\vspace{12pt}
+{\large Kamui Translator\par}
+\end{center}
+\vspace{3pt}
+
+\begin{abstract}
+We give a sufficient condition on the row support of a complex matrix
+of rank at most two for its Werner endpoint form to be nonnegative.
+The condition applies to every tensor power and leaves the columns
+unrestricted. The support must be a \(2\)-frameproof code. In addition,
+for each row \(x\) and each column \(y\), the other supported words \(z\)
+obtained by choosing between \(x_i\) and \(y_i\) at each coordinate must
+satisfy \(\sum_z 2^{1-h(x,z)}\le1\), where \(h\) is Hamming distance.
+Each weight is the fraction of a diagonal term assigned to an ordered
+pair of rows in one block. The sum permits several blocks to use the
+same diagonal term. A six-word example on four ternary coordinates has two such blocks with
+negative directions of Schmidt rank three, yet the form is nonnegative
+on every matrix of rank at most two supported on these rows.
+\end{abstract}
+
+\section{The support criterion}
+
+Let \(D\) be a finite nonempty alphabet of size \(d\) and fix the orthonormal basis
+\((\ket a)_{a\in D}\) of \(\C^d\). Write \(F(\ket a\otimes\ket b)=
+\ket b\otimes\ket a\) and \(\ket\Omega=\sum_{a\in D}\ket a\otimes\ket a\).
+The partial transpose \(\Gamma\) on the second factor gives
+\(F^\Gamma=\ket\Omega\bra\Omega\). For the Werner state
+\(\rho_t=(\Id-tF)/(d^2-td)\), we use the endpoint operator
+\begin{equation}\label{eq:K}
+ K=2\Id-\ket\Omega\bra\Omega=(2d^2-d)\rho_{1/2}^{\Gamma}.
+\end{equation}
+For \(n\ge1\), group Alice's \(n\) factors together and do the same for
+Bob. A matrix \(C\) on the two word indices represents the vector
+\(\psi_C=\sum_{x,y}C_{xy}\ket x\otimes\ket y\). Its Schmidt rank is
+\(\rank C\), as follows from a singular value decomposition. Write
+\[
+ Q_n(C)=\langle\psi_C,K^{\otimes n}\psi_C\rangle
+\]
+in this grouping. The positive scalar in \eqref{eq:K} preserves the
+sign of the expectation. In the distillability criterion for \(n\)
+copies, one asks whether this form can be negative on a vector of
+Schmidt rank at most two. In the range \(d\ge3\), the operator \(K\)
+already has the negative eigenvalue \(2-d\) on \(\ket\Omega\).
+D\"ur, Cirac, Lewenstein and Bru{\ss} studied this
+tensor-power problem~\cite{DCLB}. Costa Rico expressed the criterion
+in terms of partial traces of low-rank matrices~\cite{CR}.
+
+We restrict the nonzero rows of \(C\) to \(S\subseteq D^n\) in the
+specified product basis. Equivalently \(C\) is a rectangular matrix
+indexed by \(S\times D^n\), extended by zero outside \(S\).
+Singh's study of the same coordinate compression~\cite{Singh}
+characterizes positivity for all vectors. It holds exactly when every
+triple in \(S\) has an even number of coordinates with three distinct
+symbols. An odd triple gives a negative vector of Schmidt rank three.
+Here the rank restriction enters through a bound on the diagonal of
+each of several submatrices of \(C\).
+
+For \(x,y\in D^n\), write
+\[
+ \desc(x,y)=\{z\in D^n:z_i\in\{x_i,y_i\}\ \text{for every }i\},
+ \qquad h(x,z)=|\{i:x_i\ne z_i\}|.
+\]
+A set \(S\) is \emph{\(2\)-frameproof} if
+\(S\cap\desc(u,v)=\{u,v\}\) for all distinct \(u,v\in S\).
+This is the descendant convention used by Blackburn~\cite{Blackburn}.
+Equivalently, given any three distinct \(x,u,v\in S\), there is a
+coordinate at which \(x\) differs from both \(u\) and \(v\).
+
+\begin{theorem}\label{thm:main}
+Let \(S\subseteq D^n\) be \(2\)-frameproof. Suppose that for each
+\(x\in S\) and each \(y\in D^n\),
+\begin{equation}\label{eq:weight}
+ \sum_{\substack{z\in S\cap\desc(x,y)\\z\ne x}}
+                  2^{\,1-h(x,z)}\le1 .
+\end{equation}
+Then \(Q_n(C)\ge0\) for every complex matrix \(C\) of rank at most two
+with row support contained in \(S\).
+\end{theorem}
+
+The two hypotheses involve different choices of the second word.
+Frameproofness compares pairs of supported rows. In \eqref{eq:weight}
+the word \(y\) ranges over \emph{all} columns, including words outside
+\(S\). We will see why this larger range is needed when two terms use
+the same matrix entry.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{The blocks of the endpoint operator}
+
+For a row--column pair \((x,y)\), its label records the set
+\(M=\{i:x_i\ne y_i\}\) and the ordered pairs \((x_i,y_i)\) on \(M\).
+At one coordinate the matrix entry of \(K\) is
+\begin{equation}\label{eq:entry}
+ K_{(a,b),(c,e)}=2\ind_{a=c,\,b=e}-\ind_{a=b,\,c=e}.
+\end{equation}
+A mismatched pair couples only to itself and has diagonal entry \(2\).
+Among matched pairs the diagonal entries are \(1\) and all other
+entries are \(-1\). Hence pairs with different labels have zero matrix
+entry in \(K^{\otimes n}\). Within a fixed label \(L\), every row that
+occurs determines its column \(y_x\). The column is prescribed on
+\(M\) and equals \(x\) off \(M\). Distinct such rows have distinct
+columns, since the rows already agree on \(M\). Writing \(S_L\)
+for these rows and \(w_L=2^{|M|}\), the block has entries
+\begin{equation}\label{eq:block}
+ (K^{\otimes n})_{(x,y_x),(z,y_z)}=w_L(-1)^{h(x,z)}
+ \qquad(x,z\in S_L).
+\end{equation}
+This is the decomposition used in~\cite{Singh}, with the normalization
+\eqref{eq:K}.
+
+For \(|S_L|\ge2\), put \(B_L=(C_{x,y_z})_{x,z\in S_L}\) and
+\(b_x=C_{x,y_x}\). The contribution \(Q_L\) of this block to \(Q_n(C)\)
+involves only the diagonal \(b_x\) of \(B_L\). By \eqref{eq:block},
+\begin{equation}\label{eq:local}
+ Q_L\ \ge\ w_L\left(2\sum_{x\in S_L}|b_x|^2
+                      -\Big(\sum_{x\in S_L}|b_x|\Big)^2\right).
+\end{equation}
+Indeed, each term for \(x\ne z\) has real part at least
+\(-w_L|b_x||b_z|\), and the diagonal contributes \(w_L\sum_x|b_x|^2\).
+
+The rank bound gives
+\begin{equation}\label{eq:diag}
+ \left(\sum_x |(B_L)_{xx}|\right)^2\le2\|B_L\|_F^2 .
+\end{equation}
+To see this, let \(U\) be diagonal unitary with
+\(\tr(UB_L)=\sum_x|(B_L)_{xx}|\). In a singular value decomposition
+\(B_L=\sum_{j=1}^r s_j u_jv_j^*\), every
+\(|v_j^*Uu_j|\le1\). Thus \(|\tr(UB_L)|\le\sum_j s_j\le
+\sqrt r\,\|B_L\|_F\), and \(r\le\rank C\le2\).
+It follows that the right side of \eqref{eq:local} becomes nonnegative
+on adding \(2w_L|C_{x,y_z}|^2\) for each ordered pair \(x\ne z\) in
+\(S_L\). We now identify these summands within \(Q_n(C)\).
+
+\subsection{How much of a diagonal term is needed?}
+
+Fix a label \(L\) and two distinct rows \(x,z\in S_L\). Compare the
+pairs \((x,y_x),(z,y_z)\) in the block with the crossed pair
+\((x,y_z)\) indexing the off-diagonal entry of \(B_L\).
+The two original pairs agree on the ordered mismatches on \(M\).
+Off \(M\), \(y_x=x\) and \(y_z=z\) coordinatewise. Consequently
+the mismatch set of \((x,y_z)\) is the disjoint union
+\[
+ M\ \sqcup\ \Delta(x,z),\qquad
+ \Delta(x,z)=\{i:x_i\ne z_i\}.
+\]
+The diagonal coefficient at the crossed pair is therefore
+\(w_L\,2^{h(x,z)}\).
+
+The crossed pair belongs to a singleton block. Indeed, any other
+row \(v\) in its block would have to agree with \(x\) throughout
+\(\Delta(x,z)\), since these are prescribed mismatches. This rules
+out \(v=z\). For \(v\ne x,z\), frameproofness supplies a coordinate
+where \(x\) differs from both \(z\) and \(v\), a contradiction.
+Finally, a label admits only one column per row.
+The full contribution of this singleton block is thus
+\(w_L\,2^{h(x,z)}|C_{x,y_z}|^2\). The amount needed in
+\eqref{eq:local} is exactly the fraction \(2^{1-h(x,z)}\) of its
+diagonal coefficient.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Fix a singleton pair \((x,y)\). Suppose a block \(L\) needs its
+contribution for an ordered pair \(x,z\), so \(y=y_z\).
+At every coordinate where \(z\) differs from \(x\), it agrees with
+\(y\). Thus \(z\in S\cap\desc(x,y)\) and \(z\ne x\).
+For fixed \(x,y,z\) there is at most one request. The pair \((z,y)\)
+determines \(L\) by its label, and \(L\) determines \(y_x\).
+Summing the fractions over all requests to \((x,y)\) costs at most
+the left side of \eqref{eq:weight}, hence at most one. This is the
+step that allows distinct blocks to use the same singleton.
+
+Allocate the indicated fractions to their blocks and leave the rest
+of each singleton contribution in the sum. The remainder is nonnegative.
+For each \(L\) with \(|S_L|\ge2\), its contribution plus the allocated
+terms is at least
+\[
+ w_L\left(2\|B_L\|_F^2-
+                   \Big(\sum_{x\in S_L}|(B_L)_{xx}|\Big)^2\right)\ge0
+\]
+by \eqref{eq:local} and \eqref{eq:diag}. Summing over all blocks gives
+\(Q_n(C)\ge0\).
+\end{proof}
+
+\subsection{Separated triples and column supports}
+
+\begin{corollary}\label{cor:sep}
+Suppose every triple of distinct words in \(S\) has a coordinate
+where all three symbols differ. Then \(Q_n(C)\ge0\) for every \(C\)
+of rank at most two supported on those rows. Both this conclusion
+and Theorem~\ref{thm:main} also hold if \(S\) contains the column
+support and all rows are allowed.
+\end{corollary}
+
+\begin{proof}
+The triple condition implies frameproofness. For fixed \(x\in S\)
+and \(y\in D^n\), two distinct further words from \(S\cap\desc(x,y)\)
+would form a triple with \(x\) using at most two symbols at each
+coordinate. Thus the sum in \eqref{eq:weight} contains at most one
+term, and each term is at most one because \(h(x,z)\ge1\).
+Theorem~\ref{thm:main} gives the row assertion. For the column assertion,
+interchange the parties. Formula \eqref{eq:entry} is invariant under
+this interchange, so \(Q_n(C^{\mathsf T})=Q_n(C)\). Transposition
+preserves the rank and turns the given columns into rows.
+\end{proof}
+
+For \(n,d\ge2\) the full word set fails frameproofness. Choose
+distinct symbols \(0,1\). The word \(00\) is in \(\desc(10,01)\),
+and a common suffix gives the same obstruction at every length
+\(n\ge2\). The theorem therefore gives a criterion on supports
+inside the full tensor product.
+
+\section{Six rows with two blocks using the same entry}\label{sec:six}
+
+Take \(D=\{0,1,2\}\), \(n=4\), and the six rows
+\[
+ \begin{array}{c|cccccc}
+       &o&a&b&c&e&f\\ \hline
+ \text{word}&0000&1100&1011&1200&2022&2010 .
+ \end{array}
+\]
+Every coordinate uses all three symbols. Moreover, on these six rows
+no coordinate is a function of any other one. Such a function would
+have to permute the three symbols, so the two coordinates would
+induce the same partition of the rows. The four partitions are
+\[
+ o\mid abc\mid ef,\qquad obef\mid a\mid c,\qquad
+ oac\mid bf\mid e,\qquad oacf\mid b\mid e.
+\]
+They are pairwise distinct. The triple \(o,a,b\) has no coordinate
+with three different symbols, so it fails the hypothesis of
+Corollary~\ref{cor:sep}.
+
+We verify the two hypotheses of Theorem~\ref{thm:main} in
+Table~\ref{tab:six}. For a fixed \(x\), the frameproof condition says
+that the sets \(\Delta(x,z)\), \(z\ne x\), intersect pairwise. It
+suffices to inspect the inclusion-minimal sets in the second column.
+The third column lists the inclusion-maximal sets of other rows
+that can belong to \(\desc(x,y)\) for a common \(y\).
+To obtain them, record the symbols prescribed by each \(z\) on
+\(\Delta(x,z)\). A collection is possible exactly when its prescriptions
+agree on every common coordinate. For instance, at \(x=o\) the words
+\(a\) and \(c\) prescribe different values at coordinate \(2\).
+Each is compatible with \(b\), whereas \(e\) and \(f\) each require
+\(2\) at coordinate \(1\) and disagree at coordinate \(3\).
+
+\begin{table}[ht]
+\centering
+\caption{Frameproofness and the distance sum for the six rows.
+Here \(12\) denotes \(\{1,2\}\), and \(ab\) denotes \(\{a,b\}\).}
+\label{tab:six}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+\(x\)&Minimal difference sets&Maximal sets of other rows&Largest sum in \eqref{eq:weight}\\
+\midrule
+\(o\)&\(12,\ 13\)&\(ab,\ bc,\ e,\ f\)&\(3/4\)\\
+\(a\)&\(2\)&\(bo,\ bf,\ c,\ e\)&\(1\)\\
+\(b\)&\(14,\ 234\)&\(ao,\ af,\ co,\ cf,\ e\)&\(3/4\)\\
+\(c\)&\(2\)&\(a,\ bo,\ bf,\ e\)&\(1\)\\
+\(e\)&\(34\)&\(a,\ b,\ c,\ o,\ f\)&\(1/2\)\\
+\(f\)&\(13,\ 14,\ 34\)&\(ab,\ bc,\ e,\ o\)&\(3/4\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All the minimal sets in each row intersect pairwise. The last column
+follows by adding \(2^{1-h(x,z)}\) over each listed set. Thus the
+criterion applies to every matrix of rank at most two on these six
+rows, with all \(81\) columns available.
+
+Consider the singleton \((o,1111)\). Only \(a\) and \(b\) occur in
+the sum \eqref{eq:weight}, at distances \(2\) and \(3\) from \(o\).
+Together they use the fraction \(1/2+1/4=3/4\) of this singleton.
+The two blocks using it can be seen directly. The indicated triples
+of row--column pairs in them are
+\[
+ \begin{aligned}
+ L_A:\ & (o,0011),\ (a,1111),\ (c,1211),\\
+ L_B:\ & (o,0100),\ (b,1111),\ (e,2122).
+ \end{aligned}
+\]
+The last two positions are prescribed mismatches in \(L_A\), and only
+the second position is a prescribed mismatch in \(L_B\). The row
+triples have respectively one and three positions with all symbols
+distinct. The quadratic forms on the triples take the values \(-12\)
+and \(-6\) at \((1,-1,-1)\) and \((1,1,1)\), respectively. Indeed,
+formula \eqref{eq:block} gives the principal submatrices
+\[
+ 4\begin{pmatrix}1&1&1\\1&1&-1\\1&-1&1\end{pmatrix},\qquad
+ 2\begin{pmatrix}1&-1&-1\\-1&1&-1\\-1&-1&1\end{pmatrix}.
+\]
+Each test vector, extended by zero, has three nonzero coefficients on distinct rows
+and distinct columns, hence Schmidt rank three. For rank at most
+two, Theorem~\ref{thm:main} applies. Both blocks use the same crossed
+entry, whose diagonal coefficient is \(16\), and together require
+\(8+4=12\) of that coefficient.
+
+Deleting \(f=2010\) gives a five-row example. Frameproofness passes
+to subsets, and removing a row only removes terms from
+\eqref{eq:weight} for the remaining rows. The triple \(o,a,b\) still
+fails separation and the two contributions at \((o,1111)\) remain.
+In this smaller set the third and fourth coordinates coincide.
+
+\subsection{Frameproofness alone does not imply the distance bound}
+
+Consider the seven rows
+\[
+ 0000,\quad1100,\quad1010,\quad1001,\quad1200,\quad1020,\quad1002 .
+\]
+Each nonzero row has a symbol at one of the last three coordinates
+that occurs in no other row at that coordinate. The zero row alone
+has first symbol \(0\). Thus each row differs from any two other
+rows at a common coordinate, proving frameproofness. For \(x=0000\)
+and \(y=1111\), the other supported descendants are \(1100,1010,1001\).
+Each is at distance two, giving a sum of \(3/2\). This violates
+\eqref{eq:weight}. The calculation concerns how much diagonal
+coefficient the proof uses and gives no negative rank-two vector.
+
+\section*{Formal verification}
+
+In the Lean formalization, \texttt{W93.weightedEndpoint} proves
+Theorem~\ref{thm:main} for the real quadratic form obtained by expanding
+\eqref{eq:entry} in the product basis. The declarations
+\texttt{frame\_inactive} and \texttt{cross\_factor} give the singleton
+property and its weight. The product identity \texttt{cross\_exact}
+and the finite-sum inequality \texttt{allocate} bound the total
+amount taken from each diagonal entry. The row and column versions
+are \texttt{rowSupportEndpoint} and \texttt{columnSupportEndpoint}.
+The separated case is also proved directly in \texttt{rankTwoEndpoint}.
+
+The finite examples are checked in \texttt{Examples94} and
+\texttt{ExampleWide94}. The latter includes the two negative
+quadratic form values. The declaration \texttt{six\_endpoint} applies
+the weighted theorem to the six rows. The formal statements concern matrices and their
+coordinate expansions. The interpretation in terms of Schmidt
+rank and partial transposition is given in the text.
+
+\medskip
+\noindent\textit{Disclosure.} Kamui Translator used AI assistance in
+the mathematical research, Lean formalization and preparation of the manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{Blackburn}
+S.~R. Blackburn, \emph{Frameproof codes},
+\href{https://doi.org/10.1137/S0895480101384633}{SIAM J. Discrete Math.
+\textbf{16} (2003), no.~3, 499--510}.
+
+\bibitem{CR}
+P. Costa Rico, \emph{New partial trace inequalities and distillability
+of Werner states},
+\href{https://doi.org/10.1007/s11005-025-01935-y}{Lett. Math. Phys.
+\textbf{115} (2025), article~47}.
+
+\bibitem{DCLB}
+W. D\"ur, J.~I. Cirac, M. Lewenstein and D. Bru{\ss},
+\emph{Distillability and partial transposition in bipartite systems},
+\href{https://doi.org/10.1103/PhysRevA.61.062313}{Phys. Rev. A
+\textbf{61} (2000), no.~6, 062313}.
+
+\bibitem{Singh}
+A. Singh (project director), \emph{Positive coordinate compressions
+of tensor powers of a partially transposed Werner state},
+\href{https://research.shunyaekam.com/papers/coordinate-supports.pdf}{manuscript,
+26 November 2026}.
+
+\end{thebibliography}
+\end{document}

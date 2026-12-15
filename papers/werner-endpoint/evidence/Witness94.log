@@ -1,0 +1,2 @@
+'W93.sameLabelSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.Examples.six_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]

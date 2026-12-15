@@ -1,0 +1,34 @@
+W93.weightedEndpoint {A I D : Type} [DecidableEq D] [Fintype I] [Fintype A] [Fintype D] [DecidableEq I]
+  (x : A → Word I D) (hx : frame x) (hcap : capacity x) (C : Matrix A (Word I D) ℂ) (hc : C.rank ≤ 2) : 0 ≤ form x C
+W93.rowSupportEndpoint {A I D : Type} [DecidableEq D] [Fintype I] [Fintype A] [Fintype D] [DecidableEq I]
+  (x : A → Word I D) (hx : frame x) (hcap : capacity x) (C : Matrix (Word I D) (Word I D) ℂ) (hc : C.rank ≤ 2)
+  (hs : ∀ (u v : Word I D), u ∉ Set.range x → C u v = 0) : 0 ≤ form id C
+W93.columnSupportEndpoint {A I D : Type} [DecidableEq D] [Fintype I] [Fintype A] [Fintype D] [DecidableEq I]
+  (x : A → Word I D) (hx : frame x) (hcap : capacity x) (C : Matrix (Word I D) (Word I D) ℂ) (hc : C.rank ≤ 2)
+  (hs : ∀ (u v : Word I D), v ∉ Set.range x → C u v = 0) : 0 ≤ form id C
+W93.separated_frame {A I D : Type} {x : A → Word I D} (h : separated x) : frame x
+W93.separated_capacity {A I D : Type} {x : A → Word I D} [DecidableEq D] [Fintype I] [Fintype A] (h : separated x) :
+  capacity x
+W93.six_endpoint (C : Matrix (Fin 6) (Word (Fin 4) (Fin 3)) ℂ) (hc : C.rank ≤ 2) : 0 ≤ form Examples.six C
+W93.Examples.six_distinct_sites (p q : Fin 4) (hpq : p ≠ q) (f : Fin 3 → Fin 3) :
+  ¬∀ (i : Fin 6), f (Examples.six i p) = Examples.six i q
+W93.Examples.six_negative_principal_forms :
+  ∑ i, ∑ j, ![1, -1, -1] i * kernel Examples.six (Examples.tripleA i) (Examples.tripleA j) * ![1, -1, -1] j = -12 ∧
+    ∑ i, ∑ j, kernel Examples.six (Examples.tripleB i) (Examples.tripleB j) = -6
+W93.Examples.six_charge_split :
+  share Examples.six 0 Examples.ones 1 = 1 / 2 ∧
+    share Examples.six 0 Examples.ones 2 = 1 / 4 ∧ ∑ j, share Examples.six 0 Examples.ones j = 3 / 4
+W93.Examples.seven_not_capacity : ¬capacity Examples.seven
+W93.full_not_frame {n d : ℕ} (hn : 2 ≤ n) (hd : 2 ≤ d) : ¬frame fun x => x
+'W93.weightedEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.rowSupportEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.columnSupportEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.separated_frame' does not depend on any axioms
+'W93.separated_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.five_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.six_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.Examples.six_distinct_sites' depends on axioms: [propext, Quot.sound]
+'W93.Examples.six_negative_principal_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.Examples.six_charge_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.Examples.seven_not_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.full_not_frame' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,3 @@
+'W93.kernel_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.kernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.kernel_abs' depends on axioms: [propext, Classical.choice, Quot.sound]

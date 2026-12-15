@@ -1,0 +1,2 @@
+'W93.cross_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W93.cross_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
