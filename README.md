@@ -30,8 +30,8 @@ Papers 004 and 005 share one ZIP archive.
 
 ## Research notes
 
-- [Four convex polyiamonds cannot have defect one](notes/four-polyiamonds/) · Four pairwise noncongruent convex pieces of a regular lattice hexagon cannot have largest and smallest areas differing by one unit triangle. The geometric reduction and the Lean arithmetic checks are explained separately. [Public discussion](https://github.com/ErikaRoldanRoa/sophie-taeuber-arp-problem/discussions/1#discussioncomment-20379352)
-- [The area of a right-angle spirolateral](notes/spirolateral/) · Proofs of the explicit formula and generating function posed in revision 11 of [OEIS A402918](https://oeis.org/A402918), with Lean sources.
+- [Four convex polyiamonds cannot have defect one](notes/four-polyiamonds/four-polyiamonds.pdf) · [PDF and source ZIP](archives/four-polyiamonds-source.zip) · Four pairwise noncongruent convex pieces of a regular lattice hexagon cannot have largest and smallest areas differing by one unit triangle. The geometric reduction and the Lean arithmetic checks are explained separately. [Public discussion](https://github.com/ErikaRoldanRoa/sophie-taeuber-arp-problem/discussions/1#discussioncomment-20379352)
+- [The area of a right-angle spirolateral](notes/spirolateral/spirolateral.pdf) · [PDF and source ZIP](archives/spirolateral-source.zip) · Proofs of the explicit formula and generating function posed in revision 11 of [OEIS A402918](https://oeis.org/A402918), with Lean sources.
 
 ## Reading and citing the collection
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "edition": "2026-12-16.2",
+  "edition": "2026-12-16.3",
   "project": "KAMUI Decision AI",
   "organization": "Kamui Translator",
   "papers": [
@@ -11,8 +11,8 @@
       "author": "Kamui Translator",
       "field": "Quantum information theory",
       "date": "2026-12-15",
-      "manuscript": "S92-R3",
-      "archive": "S92-R3.1",
+      "manuscript": "S92-R3 / 2026-12-16.3",
+      "archive": "S92-R3.1 / 2026-12-16.3",
       "directory": "papers/antisymmetric-subspace",
       "package": "archives/antisymmetric-subspace-with-lean.zip",
       "visibility": "public",
@@ -37,14 +37,24 @@
         "fresh_entry_replay": "passed"
       },
       "sha256": {
-        "archives/antisymmetric-subspace-with-lean.zip": "42b393e2205b5b25a00b8ebcb2129adc33184464d44264e0db4d0d435d69a4a7",
-        "papers/antisymmetric-subspace/README.md": "9afd6e295abf713beb16919c3f1e641279850e460e38bee3d054e5daed4efec6",
-        "papers/antisymmetric-subspace/SHA256SUMS": "728eb48a7f12b86a2006f7e79c52a02e4c695f74bc6e836b95421c89b0794d65",
-        "papers/antisymmetric-subspace/antisymmetric-subspace.pdf": "43b31d11517037cd91140f3673dcaa8715615348e65c0853edd60cd151d1540f",
-        "papers/antisymmetric-subspace/antisymmetric-subspace.tex": "8b61c4e9cdb43cf848dce7c5029389ded435244ff6fc4d396ac621086046409f"
+        "papers/antisymmetric-subspace/antisymmetric-subspace.pdf": "a8dc7ac09df3414c968e9cdd6f19124a8db4f618809b7ea78335ec44ce5c9c5f",
+        "papers/antisymmetric-subspace/antisymmetric-subspace.tex": "133ee83dbf38fd659650d66957cf85a89d117f822e4e1db223351259f1ae346e",
+        "papers/antisymmetric-subspace/README.md": "a14774a14788b5bcbd904aa74989a9ef21378377267f493619e5c397d97b502c",
+        "papers/antisymmetric-subspace/SHA256SUMS": "a1d926f02b6de6941bada0c90acafaaee9e59ca80b4fc7f79750e61bafa23da4",
+        "archives/antisymmetric-subspace-with-lean.zip": "e5cdb4454fcae998ecf18ca592dcd82c5c4aadff14c0efc21d4e32e7dd08b49c"
       },
       "pdf": "papers/antisymmetric-subspace/antisymmetric-subspace.pdf",
-      "tex": "papers/antisymmetric-subspace/antisymmetric-subspace.tex"
+      "tex": "papers/antisymmetric-subspace/antisymmetric-subspace.tex",
+      "proof_source_commit": "dfe566d6b639ab92b32605493ce2067854deb996",
+      "proof_links": [
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Paper92.lean",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Equality92.lean#L10",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Equality92.lean#L17",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Marc92.lean#L14",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Paper92.lean#L44",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Wick92.lean#L11",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/KSZ92.lean#L10"
+      ]
     },
     {
       "number": "002",
@@ -53,8 +63,8 @@
       "author": "Kamui Translator",
       "field": "Quantum information theory",
       "date": "2026-12-15",
-      "manuscript": "W2-R2",
-      "archive": "W2-R2.1",
+      "manuscript": "W2-R2 / 2026-12-16.3",
+      "archive": "W2-R2.1 / 2026-12-16.3",
       "directory": "papers/werner-endpoint",
       "package": "archives/werner-endpoint-with-lean.zip",
       "visibility": "public",
@@ -80,14 +90,29 @@
         "scope": "Coordinate form under the frameproof and weighted support hypotheses. The physical interpretation and unrestricted endpoint are outside the formal claims."
       },
       "sha256": {
-        "archives/werner-endpoint-with-lean.zip": "00be2f0ae020a05f030a96db13343d68ed8b74b796b967a9637eb20b63171037",
-        "papers/werner-endpoint/README.md": "1af9a682f30c8e717017d543e6020cf6ad488c920d30fdee286ca26d858e8b81",
-        "papers/werner-endpoint/SHA256SUMS": "c0018509568b4b56304319f46ceaab5ac965bfb4e9b66692f78a482d87a38b96",
-        "papers/werner-endpoint/werner-endpoint.pdf": "d796bdbe6e575e88d6da6f48df208976056bebb48c771a30d0ffd1de7d6fb776",
-        "papers/werner-endpoint/werner-endpoint.tex": "aa0ebe8aa510868d28dd2eca23f153b7905c2c86c14c27323e3ae85f2916c243"
+        "papers/werner-endpoint/werner-endpoint.pdf": "3f001a52195c0051fc8b8061847c2d8a48198050c82acf7c8aecf427a52d84f5",
+        "papers/werner-endpoint/werner-endpoint.tex": "cfb1be5fab9a9fb0f4165fc94734dc3524c6b21239ba3842ebb1d80af2b7ad89",
+        "papers/werner-endpoint/README.md": "b295b4f5a030ee9f39bf343e7ab25d8962a2091bcda5fb6509a3d9b6b01b2146",
+        "papers/werner-endpoint/SHA256SUMS": "6d14e789d24f79f31afd0feda50f8d6f978691be845523dc8cd05ca5705ad86c",
+        "archives/werner-endpoint-with-lean.zip": "ebbde56eb9b517e3dbd647e8da5bf6f0d277a78fa18fffafa9a5517e8e9b7c4f"
       },
       "pdf": "papers/werner-endpoint/werner-endpoint.pdf",
-      "tex": "papers/werner-endpoint/werner-endpoint.tex"
+      "tex": "papers/werner-endpoint/werner-endpoint.tex",
+      "proof_source_commit": "dfe566d6b639ab92b32605493ce2067854deb996",
+      "proof_links": [
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Weighted94.lean#L8",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Cost94.lean#L7",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Cost94.lean#L30",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Cost94.lean#L70",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Cost94.lean#L83",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Support94.lean#L8",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Support94.lean#L69",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Endpoint93.lean#L33",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Examples94.lean#L26",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/ExampleWide94.lean#L116",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Paper94.lean#L7",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Witness94.lean#L78"
+      ]
     },
     {
       "number": "003",
@@ -96,8 +121,8 @@
       "author": "Kamui Translator",
       "field": "Algebraic number theory",
       "date": "2026-12-15",
-      "manuscript": "Mahler R3",
-      "archive": "S91-R1.1",
+      "manuscript": "Mahler R3 / 2026-12-16.3",
+      "archive": "S91-R1.1 / 2026-12-16.3",
       "directory": "papers/mahler-quartic-fields",
       "package": "archives/mahler-quartic-fields-with-lean.zip",
       "upstream": "https://github.com/KamuiTranslator/mahler-quartic-fields/tree/d5a3e4edda08502f1bc32fda67e4bfe88114ac32",
@@ -117,12 +142,22 @@
       "pdf": "papers/mahler-quartic-fields/mahler-quartic-fields.pdf",
       "tex": "papers/mahler-quartic-fields/mahler-quartic-fields.tex",
       "sha256": {
-        "archives/mahler-quartic-fields-with-lean.zip": "37d629df224023e26a52f16aa914146b508fb3490bbd5ca1fc54c4cd2ab6e51a",
+        "papers/mahler-quartic-fields/mahler-quartic-fields.pdf": "8869e99be65352ad2ab2c5d1bb7a2d105539a9dc4748c122877dfd344977588a",
+        "papers/mahler-quartic-fields/mahler-quartic-fields.tex": "f126db6dbc625d11f1c56f69063c64c270db57054e5460ee9495d1aee8dca3b3",
         "papers/mahler-quartic-fields/README.md": "e0f12a4c900f08b70a53faab98f52b34c55b72a7ed4f9aa3117cb053bb1ca59b",
-        "papers/mahler-quartic-fields/SHA256SUMS": "ae1f36c0f9630881abe6351f41e23a3a15a74751b6fc777044c02e351d54f64d",
-        "papers/mahler-quartic-fields/mahler-quartic-fields.pdf": "9a7f38edcb1b3dbbe7fa1feed9cd599decafd857fed676c166902e6de8701894",
-        "papers/mahler-quartic-fields/mahler-quartic-fields.tex": "5bf49c882a3df12c02ccee21f36474b16bbea5d0d1a232c8342e5ce035eeeeed"
-      }
+        "papers/mahler-quartic-fields/SHA256SUMS": "a149dc59d29a5b5616b1333789d640c11c9476a92a57de7e54a87b161a4629c1",
+        "archives/mahler-quartic-fields-with-lean.zip": "754510d48568eb5d8c4cd7605761958ced423451c672f3149819867fc58b9093"
+      },
+      "proof_source_commit": "dfe566d6b639ab92b32605493ce2067854deb996",
+      "proof_links": [
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/Raw88.lean#L9",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/Upper88.lean#L8",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/Transfer88.lean#L39",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/Transfer88.lean#L7",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/Min88b.lean#L7",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/TheoremOne91.lean#L43",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/TheoremNine91.lean#L24"
+      ]
     },
     {
       "number": "004",
@@ -131,8 +166,8 @@
       "author": "Kamui Translator",
       "field": "Modular forms",
       "date": "2026-12-14",
-      "manuscript": "QM-R2b",
-      "archive": "QM-R2.2",
+      "manuscript": "QM-R2b / 2026-12-16.3",
+      "archive": "QM-R2.2 / 2026-12-16.3",
       "directory": "papers/quasimodular-positivity",
       "package": "archives/quasimodular-positivity-with-lean.zip",
       "upstream": "https://github.com/KamuiTranslator/quasimodular-positivity/tree/1b2475087627d271ef2523f9e7d62bc2949e64a4",
@@ -151,12 +186,19 @@
       "pdf": "papers/quasimodular-positivity/papers/depth-two.pdf",
       "tex": "papers/quasimodular-positivity/papers/depth-two.tex",
       "sha256": {
-        "archives/quasimodular-positivity-with-lean.zip": "2156b7403a210e286adff5a8d8eb87af5b15b62d5b3a5de7fb993f8c0b3d6fd0",
+        "papers/quasimodular-positivity/papers/depth-two.pdf": "68f9ba388b90a26462764fd7aaf774bdc750e2a4710ccf7d3ae6c06eac532328",
+        "papers/quasimodular-positivity/papers/depth-two.tex": "96b900f11a0ad80cd34ccb2ea5508440006d53f6d96f759daa6033853684a076",
         "papers/quasimodular-positivity/README.md": "30b592701763a19c96d13fa9d2bab21c8c4868cf5eff81dd0c889c907aace3f7",
-        "papers/quasimodular-positivity/SHA256SUMS": "c1d7ea9955920dfbb509e924f0d4a08af6ffbba2ab8005fc160356ab97060ccb",
-        "papers/quasimodular-positivity/papers/depth-two.pdf": "8d208ee276ea8e2c63806ce11b53769c4b29784314a6900d1baa1867deda4826",
-        "papers/quasimodular-positivity/papers/depth-two.tex": "1961259f1c3d22da4e309d40b7727e05bdfd09ee63132246c1506c8493ec04f1"
-      }
+        "papers/quasimodular-positivity/SHA256SUMS": "26e5966463b29b1d1d5e704f1507146996e0b28601b3327ba52618cfbf006eee",
+        "archives/quasimodular-positivity-with-lean.zip": "0d28e7cb3f331c2326eb5a7ee5aeeb17b1c0c48607e5797a731db12501fe8eb5"
+      },
+      "proof_source_commit": "dfe566d6b639ab92b32605493ce2067854deb996",
+      "proof_links": [
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/quasimodular-positivity/src/DepthTwoExact.lean#L438",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/quasimodular-positivity/src/DepthTwoExact.lean#L530",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/quasimodular-positivity/src/DepthTwoExact.lean#L542",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/quasimodular-positivity/src/DepthTwoExact.lean#L821"
+      ]
     },
     {
       "number": "005",
@@ -165,8 +207,8 @@
       "author": "Kamui Translator",
       "field": "Modular forms",
       "date": "2026-12-14",
-      "manuscript": "QM-R2b",
-      "archive": "QM-R2.2",
+      "manuscript": "QM-R2b / 2026-12-16.3",
+      "archive": "QM-R2.2 / 2026-12-16.3",
       "directory": "papers/quasimodular-positivity",
       "package": "archives/quasimodular-positivity-with-lean.zip",
       "upstream": "https://github.com/KamuiTranslator/quasimodular-positivity/tree/1b2475087627d271ef2523f9e7d62bc2949e64a4",
@@ -185,12 +227,17 @@
       "pdf": "papers/quasimodular-positivity/papers/lee.pdf",
       "tex": "papers/quasimodular-positivity/papers/lee.tex",
       "sha256": {
-        "archives/quasimodular-positivity-with-lean.zip": "2156b7403a210e286adff5a8d8eb87af5b15b62d5b3a5de7fb993f8c0b3d6fd0",
+        "papers/quasimodular-positivity/papers/lee.pdf": "0903c7bfe178a1e434be850091bc0cc74a69e22fcf7b62ab090f5e3c5131f11a",
+        "papers/quasimodular-positivity/papers/lee.tex": "0a7202e516b69c8aa8a5312a2ca6c667fe6c2fa7c8062f45010c2711c85f10d6",
         "papers/quasimodular-positivity/README.md": "30b592701763a19c96d13fa9d2bab21c8c4868cf5eff81dd0c889c907aace3f7",
-        "papers/quasimodular-positivity/SHA256SUMS": "c1d7ea9955920dfbb509e924f0d4a08af6ffbba2ab8005fc160356ab97060ccb",
-        "papers/quasimodular-positivity/papers/lee.pdf": "97c98f88c36159204c27c5886a2f9082d7b8cc6523c9233776ef4906a9719b0a",
-        "papers/quasimodular-positivity/papers/lee.tex": "e3de782772c2003d325fdda92d473cccdb8bdf0bee4541849e032bfa44ba1e2d"
-      }
+        "papers/quasimodular-positivity/SHA256SUMS": "26e5966463b29b1d1d5e704f1507146996e0b28601b3327ba52618cfbf006eee",
+        "archives/quasimodular-positivity-with-lean.zip": "0d28e7cb3f331c2326eb5a7ee5aeeb17b1c0c48607e5797a731db12501fe8eb5"
+      },
+      "proof_source_commit": "dfe566d6b639ab92b32605493ce2067854deb996",
+      "proof_links": [
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/quasimodular-positivity/src/Three.lean#L278",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/quasimodular-positivity/src/StrictG.lean#L106"
+      ]
     }
   ],
   "notes": [
@@ -198,13 +245,50 @@
       "title": "Four convex polyiamonds cannot have defect one",
       "directory": "notes/four-polyiamonds",
       "lean_modules": 10,
-      "checksum_manifest_sha256": "ecff8eedecc7208538a28b647b886814d51ce0eab73541e440808ff40ffc1d2e"
+      "checksum_manifest_sha256": "ba7fbaee73322bb5f4215c1622a15c10da32084cf20262fc65da03f6ca81d75f",
+      "number": "HEX4",
+      "pdf": "notes/four-polyiamonds/four-polyiamonds.pdf",
+      "tex": "notes/four-polyiamonds/four-polyiamonds.tex",
+      "package": "archives/four-polyiamonds-source.zip",
+      "manuscript": "HEX4-R1 / 2026-12-16.3",
+      "proof_source_commit": "dfe566d6b639ab92b32605493ce2067854deb996",
+      "sha256": {
+        "notes/four-polyiamonds/four-polyiamonds.pdf": "37c904ca91c0d1e51abc16bfbd1291ce66cbbb9b98164c500a5258ca359fc9f3",
+        "notes/four-polyiamonds/four-polyiamonds.tex": "869ef4b0171f7e5e9644befcd36c2b8db3920b94a1e0d3bc0ae45020b4ae2102",
+        "notes/four-polyiamonds/README.md": "9da454c71a8b6d2980deeb000c02622d050b30fb383efc0fca0cdc0ece855c33",
+        "notes/four-polyiamonds/SHA256SUMS": "ba7fbaee73322bb5f4215c1622a15c10da32084cf20262fc65da03f6ca81d75f",
+        "archives/four-polyiamonds-source.zip": "11493c8f77592119f0a4befa34eddaafebac490669fe5aae984389aeb7d30e7f"
+      },
+      "proof_links": [
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/four-polyiamonds/Combined.lean#L7",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/four-polyiamonds/Mirrors.lean#L48",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/four-polyiamonds/Pinwheel.lean#L35"
+      ]
     },
     {
       "title": "The area of a right-angle spirolateral",
       "directory": "notes/spirolateral",
       "lean_modules": 14,
-      "checksum_manifest_sha256": "7cc8dff123f23a59abed7b7d3fd5f02503799c42d5ac6f84cca9f23050cdee36"
+      "checksum_manifest_sha256": "2e48f49a393b04fe6084bbf2b0e5a35861d0a7629d514711a8de75b249c1d0a4",
+      "number": "A402918",
+      "pdf": "notes/spirolateral/spirolateral.pdf",
+      "tex": "notes/spirolateral/spirolateral.tex",
+      "package": "archives/spirolateral-source.zip",
+      "manuscript": "A402918-R1 / 2026-12-16.3",
+      "proof_source_commit": "dfe566d6b639ab92b32605493ce2067854deb996",
+      "sha256": {
+        "notes/spirolateral/spirolateral.pdf": "a4cf041c35d8ccd42df77443a30e467394a22e431d68538e6213a34d4edb4d14",
+        "notes/spirolateral/spirolateral.tex": "01cc82f302da21a10b40097246346c406a7cb1d402748066b11ba430de223228",
+        "notes/spirolateral/README.md": "5ceaa3e80694e84128fc03df5aed8024e437cd2a3aad518cbd130202fd42cb75",
+        "notes/spirolateral/SHA256SUMS": "2e48f49a393b04fe6084bbf2b0e5a35861d0a7629d514711a8de75b249c1d0a4",
+        "archives/spirolateral-source.zip": "df01134a022b6bee5e61e23e884df935f1f813045e9b3a7d7b069c0ad5c0bf67"
+      },
+      "proof_links": [
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/spirolateral/Raw.lean#L14",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/spirolateral/Complete.lean#L56",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/spirolateral/PublicClaim.lean#L9",
+        "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/spirolateral/Match.lean#L16"
+      ]
     }
   ]
 }

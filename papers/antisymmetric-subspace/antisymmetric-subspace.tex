@@ -376,21 +376,22 @@ for every admissible $L$. The admissible set is nonempty by the upper bound, so 
 
 \clearpage
 \section*{Formal verification}
-The accompanying Lean development checks Theorems~\ref{th:skew}, \ref{th:neg} and~\ref{th:local} relative to three explicit inputs from the literature. See \texttt{Paper92.lean} for all three declarations in \texttt{SC92}.
+The accompanying Lean development checks Theorems~\ref{th:skew}, \ref{th:neg} and~\ref{th:local} relative to three explicit inputs from the literature. The entry module \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Paper92.lean}{\texttt{Paper92.lean}} collects the three statements in \texttt{SC92}.
 
 \smallskip
 \noindent\textit{Rigidity.}
-The declarations \texttt{conjecture13} and \texttt{conjecture12} assume \texttt{Marciniak}, the finite-dimensional positive-map classification in Theorem~2.2 of~\cite{M}. The first uses the homogeneous product-overlap characterization of the Schmidt bound and identifies the range of the projection by skew symmetry after a unitary change of basis. The second uses the negative parts of the eigenvalues with multiplicities.
+In \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Equality92.lean#L10}{\texttt{Equality92.lean}}, the declarations \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Equality92.lean#L10}{\texttt{conjecture13}} and \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Equality92.lean#L17}{\texttt{conjecture12}} assume \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Marc92.lean#L14}{\texttt{Marciniak}}, the finite-dimensional positive-map classification in Theorem~2.2 of~\cite{M}. The first uses the homogeneous product-overlap characterization of the Schmidt bound and identifies the range of the projection by skew symmetry after a unitary change of basis. The second uses the negative parts of the eigenvalues with multiplicities.
 
 \smallskip
 \noindent\textit{Local stability.}
-The declaration \texttt{stability} assumes \texttt{Wick}, a linear average with the unit-sphere bound and the two moments in~\eqref{eq:design}, and \texttt{KSZ}, the estimate~\eqref{eq:ksz} for some $C>0$. The finite design in \cite{RS} supplies the first input on all functions by a finite weighted sum. The second is the specialization of \cite{AR} given above. The formal statement quantifies over all $C>0$ with this property. It uses all nonnegative upper bounds for $\eps(P)$, which gives the same condition as~\eqref{eq:local} since $L\ge0$.
+The declaration \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Paper92.lean#L44}{\texttt{stability}} assumes \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/Wick92.lean#L11}{\texttt{Wick}}, a linear average with the unit-sphere bound and the two moments in~\eqref{eq:design}, and \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/KSZ92.lean#L10}{\texttt{KSZ}}, the estimate~\eqref{eq:ksz} for some $C>0$. The finite design in \cite{RS} supplies the first input on all functions by a finite weighted sum. The second is the specialization of \cite{AR} given above. The formal statement quantifies over all $C>0$ with this property. It uses all nonnegative upper bounds for $\eps(P)$, which gives the same condition as~\eqref{eq:local} since $L\ge0$.
 
 \smallskip
 The three literature inputs are parameters of the Lean theorems. Their proofs are outside the formalization. The checked steps include the rank reduction, the moment calculation and both bounds on the infimum defining $L_m$. For the stationarity step of Lemma~\ref{lem:normal}, the formal proof uses rationally parametrized phase rotations and polarization in place of differentiation.
 
+\par\smallskip{\small\noindent Proof sources: \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/antisymmetric-subspace/README.md}{\texttt{https://github.com/KamuiTranslator/math-research}}\par\noindent\texttt{papers/antisymmetric-subspace/} at commit \texttt{dfe566d6b639}.\par}
 \medskip
-\noindent\textit{Disclosure.} Kamui Translator used AI assistance in the mathematical research, Lean formalization and preparation of this manuscript.
+\noindent\textit{Disclosure.} Kamui Translator's founder developed KAMUI Decision AI and directed the choice of problems and the research. AI systems developed the mathematical arguments, prepared the text and carried out the verification, including the Lean checks described here.
 
 \begin{thebibliography}{9}
 \raggedright

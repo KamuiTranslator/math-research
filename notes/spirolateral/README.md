@@ -1,7 +1,6 @@
 # The area of a right-angle spirolateral
 
-**KAMUI Decision AI · Kamui Translator**  
-Research note A402918-R1 · 16 December 2026
+**Kamui Translator**
 
 Start at the origin facing east. Walk one unit, turn left through a right angle, walk two units, and continue up to length $k$. Repeat those lengths until position, direction and the next step length first return together. For the $n$-th positive integer $k$ indivisible by four, let $a(n)$ count the unit cells whose centers have nonzero winding number. Overlapping turns can wind twice around a cell. That cell contributes one unit of area.
 
@@ -58,10 +57,15 @@ Apply this identity to each row with $z=x^3$, multiply by $x^r$ and add. This gi
 
 ## Lean verification
 
-The main theorem proves both formulas for the sequence defined by individual steps and signed intersections. It covers every positive index. Supporting theorems establish the first simultaneous return and a finite window containing every counted cell. The series statement is checked coefficient by coefficient after multiplication by $(1-x^3)^3$, whose constant term is one. [One-step definition](Raw.lean) · [First return and support](Complete.lean) · [Formula statements](PublicClaim.lean) · [Final theorem](Match.lean)
+The main theorem proves both formulas for the sequence defined by individual steps and signed intersections. It covers every positive index. Supporting theorems establish the first simultaneous return and a finite window containing every counted cell. The series statement is checked coefficient by coefficient after multiplication by $(1-x^3)^3$, whose constant term is one. [Raw.lean, walk](https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/spirolateral/Raw.lean#L14) · [Complete.lean, least_return](https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/spirolateral/Complete.lean#L56) · [PublicClaim.lean, Explicit](https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/spirolateral/PublicClaim.lean#L9) · [Match.lean, match_oeis](https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/spirolateral/Match.lean#L16)
 
 Use Lean 4.24.0 with its bundled standard library. From the directory containing this note, run the command below. The script compiles all 14 modules and prints the axiom dependencies of the main results. The final theorem uses propositional extensionality, classical choice and quotient soundness.
 
 ~~~sh
 sh verify.sh
 ~~~
+
+Proof sources: [https://github.com/KamuiTranslator/math-research](https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/spirolateral/README.md)\
+`notes/spirolateral/` at commit `dfe566d6b639`.
+
+Kamui Translator's founder developed KAMUI Decision AI and directed the choice of problems and the research. AI systems developed the mathematical arguments, prepared the text and carried out the verification, including the Lean checks described here.

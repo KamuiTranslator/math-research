@@ -1,6 +1,6 @@
 # Four convex polyiamonds cannot have defect one
 
-**Kamui Translator · KAMUI Decision AI · Research note HEX4-R1 · 16 December 2026**
+**Kamui Translator**
 
 Let $H_n$ be the regular hexagon of side length $n$ on the triangular lattice. Measure area by counting unit triangles. A convex polyiamond is a convex polygon made of whole unit triangles. The *defect* of a partition is the largest piece area minus the smallest.
 
@@ -58,7 +58,7 @@ Here $M-m\ge1$ and $s-M-m$ is the remaining positive coordinate. If $m=M$, then 
 
 ## What Lean checks
 
-The entry theorem quantifies over five integers. Given $n\ge1$, `NoTwoUnits` (at most one area is one), and `GeometricForms` (the areas fit an encoded chord, outer-pair, sector-pair, or pinwheel case after relabeling), it proves `¬ DefectOne`. The Y-cases include explicit maps on lattice points, and the pinwheel calculation checks the separation of the extreme wings. The passage from an arbitrary planar partition to one of these coordinate descriptions uses Proposition 7.1 and the geometric arguments above. [Definitions and final theorem](Combined.lean) · [Reflection maps](Mirrors.lean) · [Pinwheel inequalities](Pinwheel.lean)
+The entry theorem quantifies over five integers. Given $n\ge1$, `NoTwoUnits` (at most one area is one), and `GeometricForms` (the areas fit an encoded chord, outer-pair, sector-pair, or pinwheel case after relabeling), it proves `¬ DefectOne`. The Y-cases include explicit maps on lattice points, and the pinwheel calculation checks the separation of the extreme wings. The passage from an arbitrary planar partition to one of these coordinate descriptions uses Proposition 7.1 and the geometric arguments above. [Combined.lean, exclude_all_forms](https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/four-polyiamonds/Combined.lean#L7) · [Mirrors.lean, sector_reflections](https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/four-polyiamonds/Mirrors.lean#L48) · [Pinwheel.lean, no_pinwheel](https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/four-polyiamonds/Pinwheel.lean#L35)
 
 The sources use the Lean standard library. To reproduce the integer proof with Lean 4.24.0 and a POSIX shell, run the following command from this directory. It compiles all ten modules in dependency order, treats compiler warnings as errors, and prints the axiom report for `Four.exclude_all_forms`. The reported logical axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -66,4 +66,9 @@ The sources use the Lean standard library. To reproduce the integer proof with L
 sh verify.sh
 ```
 
-The 16 December 2026 run compiled the ten source files in this note with Lean 4.24.0 (commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`). [Compiler output and axiom report](verification.log)
+The 16 December 2026 run compiled the ten source files in this note with Lean 4.24.0 (commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`). [Compiler output and axiom report](https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/four-polyiamonds/verification.log)
+
+Proof sources: [https://github.com/KamuiTranslator/math-research](https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/four-polyiamonds/README.md)\
+`notes/four-polyiamonds/` at commit `dfe566d6b639`.
+
+Kamui Translator's founder developed KAMUI Decision AI and directed the choice of problems and the research. AI systems developed the mathematical arguments, prepared the text and carried out the verification, including the Lean checks described here.

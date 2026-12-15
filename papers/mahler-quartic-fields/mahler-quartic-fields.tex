@@ -6,7 +6,7 @@
 \usepackage[width=158mm,height=235mm,top=30mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
 \usepackage{fancyhdr}
 \usepackage[hidelinks,bookmarksnumbered]{hyperref}
-\hypersetup{urlbordercolor={0 0 0},citebordercolor={0 0 0},
+\hypersetup{pdflinkmargin=0pt,urlbordercolor={0 0 0},citebordercolor={0 0 0},
  linkbordercolor={0 0 0},pdfborder={0 0 0},
  pdftitle={Discriminant exponents for the minimal integral Mahler measure of quartic Galois fields},
  pdfauthor={Kamui Translator},
@@ -968,11 +968,11 @@ of the comparison element for any \(R-1\le A_0\le R\).
 \toprule
 Lean file & Declaration & Result\\
 \midrule
-\texttt{Raw88.lean}      & \texttt{radicalHeight} & Lower height bound in \eqref{eq:mainbound}\\
-\texttt{Upper88.lean}    & \texttt{upperRadical}  & Upper height bound in \eqref{eq:mainbound}\\
-\texttt{Transfer88.lean} & \texttt{normProduct}   & Product identity in \eqref{eq:norm}\\
-\texttt{Transfer88.lean} & \texttt{pack}          & Spacing for fixed \(r\) in Lemma~\ref{lem:move}\\
-\texttt{Min88b.lean}     & \texttt{actualLine}    & Reduction to \(b=c=d\) in a restricted range\\
+\href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/Raw88.lean#L9}{\texttt{Raw88.lean}}      & \texttt{radicalHeight} & Lower height bound in \eqref{eq:mainbound}\\
+\href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/Upper88.lean#L8}{\texttt{Upper88.lean}}    & \texttt{upperRadical}  & Upper height bound in \eqref{eq:mainbound}\\
+\href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/Transfer88.lean#L39}{\texttt{Transfer88.lean}} & \texttt{normProduct}   & Product identity in \eqref{eq:norm}\\
+\href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/Transfer88.lean#L7}{\texttt{Transfer88.lean}} & \texttt{pack}          & Spacing for fixed \(r\) in Lemma~\ref{lem:move}\\
+\href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/Min88b.lean#L7}{\texttt{Min88b.lean}}     & \texttt{actualLine}    & Reduction to \(b=c=d\) in a restricted range\\
 \bottomrule
 \end{tabular*}
 \end{center}
@@ -981,10 +981,13 @@ The last declaration assumes that the first height is maximal,
 that the product of the heights is at most \(36RB^2\), and that
 \(R\ge(192B)^2\). In Theorem~\ref{thm:exact} the sharper estimate
 \eqref{eq:trial} gives the line reduction for \(R\ge64B^2\) and
-sufficiently large \(B\). The proofs of Theorems~\ref{thm:main}
-and~\ref{thm:exact} rely on hand arguments for this extension, the
+sufficiently large \(B\). The manuscript proofs of Theorems~\ref{thm:main}
+and~\ref{thm:exact} give mathematical arguments for this extension, the
 comparison of translates, the passage from coordinates to number
 fields, the squarefree sieves, and the field counts.
+
+The expanded formalization derives Theorems~\ref{thm:main} and~\ref{thm:exact} from the stated field data. The declarations are in \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/TheoremOne91.lean#L43}{\texttt{TheoremOne91.lean}} and \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/TheoremNine91.lean#L24}{\texttt{TheoremNine91.lean}}.
+\par\smallskip{\small\noindent Proof sources: \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/mahler-quartic-fields/README.md}{\texttt{https://github.com/KamuiTranslator/math-research}}\par\noindent\texttt{papers/mahler-quartic-fields/} at commit \texttt{dfe566d6b639}.\par}
 
 \pdfbookmark[1]{References}{bibliography}
 \begin{thebibliography}{9}
@@ -1021,8 +1024,6 @@ Illinois Journal of Mathematics \textbf{70} (2026), no.~2, 345--383.
 \section*{Acknowledgments}
 
 This work is part of the KAMUI Decision AI project at
-\href{https://kamuitranslator.com/}{Kamui Translator}. AI systems
-assisted with the development and review of proofs, the Lean
-formalization, and the writing of the manuscript.
+\href{https://kamuitranslator.com/}{Kamui Translator}. Kamui Translator's founder developed KAMUI Decision AI and directed the choice of problems and the research. AI systems developed the mathematical arguments, prepared the text and carried out the verification, including the Lean checks described here.
 
 \end{document}

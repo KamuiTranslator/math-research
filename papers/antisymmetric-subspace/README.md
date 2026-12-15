@@ -1,6 +1,6 @@
 # Rigidity and local stability of the antisymmetric subspace
 
-Kamui Translator · S92-R3 · Archive S92-R3.1 · 16 December 2026
+Kamui Translator · S92-R3 · Archive S92-R3.1 · Proof-link edition 2026-12-16.3
 
 The PDF and its LaTeX source accompany 33 Lean modules. The article presents proofs of Conjectures 12 and 13 of [Song and Chen](https://arxiv.org/pdf/2508.11308v2#page=7) and a sharp dimension exponent for the local stability constant. This release records a verification of the formal statements. External peer review and publication priority have not been established.
 

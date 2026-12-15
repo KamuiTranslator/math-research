@@ -1,4 +1,4 @@
-% Paper 002. Manuscript W2-R2. Rebuild with pdflatex until references settle.
+% Paper 002. Manuscript W2-R2, proof-link edition. Rebuild with pdflatex until references settle.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -355,26 +355,27 @@ coefficient the proof uses and gives no negative rank-two vector.
 
 \section*{Formal verification}
 
-In the Lean formalization, \texttt{W93.weightedEndpoint} proves
+In \texttt{Weighted94.lean}, \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Weighted94.lean#L8}{\texttt{W93.weightedEndpoint}} proves
 Theorem~\ref{thm:main} for the real quadratic form obtained by expanding
 \eqref{eq:entry} in the product basis. The declarations
-\texttt{frame\_inactive} and \texttt{cross\_factor} give the singleton
-property and its weight. The product identity \texttt{cross\_exact}
-and the finite-sum inequality \texttt{allocate} bound the total
-amount taken from each diagonal entry. The row and column versions
-are \texttt{rowSupportEndpoint} and \texttt{columnSupportEndpoint}.
-The separated case is also proved directly in \texttt{rankTwoEndpoint}.
+\href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Cost94.lean#L7}{\texttt{frame\_inactive}} and \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Cost94.lean#L30}{\texttt{cross\_factor}} give the singleton
+property and its weight. The product identity \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Cost94.lean#L70}{\texttt{cross\_exact}}
+and the finite-sum inequality \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Cost94.lean#L83}{\texttt{allocate}} bound the total
+amount taken from each diagonal entry. The row and column versions in \texttt{Support94.lean}
+are \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Support94.lean#L8}{\texttt{rowSupportEndpoint}} and \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Support94.lean#L69}{\texttt{columnSupportEndpoint}}.
+The separated case is also proved directly in \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Endpoint93.lean#L33}{\texttt{rankTwoEndpoint}}.
 
-The finite examples are checked in \texttt{Examples94} and
-\texttt{ExampleWide94}. The latter includes the two negative
-quadratic form values. The declaration \texttt{six\_endpoint} applies
+The finite examples are checked in \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Examples94.lean#L26}{\texttt{Examples94.lean}} and
+\href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/ExampleWide94.lean#L116}{\texttt{ExampleWide94.lean}}. The latter includes the two negative
+quadratic form values. The declaration \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Paper94.lean#L7}{\texttt{six\_endpoint}} applies
 the weighted theorem to the six rows. The formal statements concern matrices and their
 coordinate expansions. The interpretation in terms of Schmidt
 rank and partial transposition is given in the text.
 
+The ranks of the two witnesses are computed in \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/Witness94.lean#L78}{\texttt{Witness94.lean}}.
+\par\smallskip{\small\noindent Proof sources: \href{https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/papers/werner-endpoint/README.md}{\texttt{https://github.com/KamuiTranslator/math-research}}\par\noindent\texttt{papers/werner-endpoint/} at commit \texttt{dfe566d6b639}.\par}
 \medskip
-\noindent\textit{Disclosure.} Kamui Translator used AI assistance in
-the mathematical research, Lean formalization and preparation of the manuscript.
+\noindent\textit{Disclosure.} Kamui Translator's founder developed KAMUI Decision AI and directed the choice of problems and the research. AI systems developed the mathematical arguments, prepared the text and carried out the verification, including the Lean checks described here.
 
 \begin{thebibliography}{9}
 
