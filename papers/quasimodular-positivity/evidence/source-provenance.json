@@ -1,0 +1,17 @@
+{
+  "version_ids": [
+    "KAMUI-DECISION-AI-002-20261214-R1",
+    "KAMUI-DECISION-AI-003-20261214-R1"
+  ],
+  "original_sources_sha256": {
+    "Three.lean": "747c9c17971fb75405b218756d6535ad8715098be30f84fb394f05ee2d2efaba",
+    "StrictG.lean": "9c2a3a1548b29fcf3f8a6fc22d649886dc68415058894e3a42d5f8651753772f",
+    "DepthTwoExact.lean": "78cde8dceb4cf7ae5a9de6588205516a6fceb624a254e211d9b2b78dc41a8846"
+  },
+  "public_sources_sha256": {
+    "Three.lean": "747c9c17971fb75405b218756d6535ad8715098be30f84fb394f05ee2d2efaba",
+    "StrictG.lean": "f5bca86f3b9076599ffa9cb715510ec7f7138282eeab192b7080ccd6537df825",
+    "DepthTwoExact.lean": "d594e6ab823c2c11857c3043ea5fe68ae447ef069a7794020ee8554dbe13fdd8"
+  },
+  "distribution": "Some standalone editorial source-label comments were removed. All theorem, proof and command lines are unchanged. The public copies are used for the included replay."
+}

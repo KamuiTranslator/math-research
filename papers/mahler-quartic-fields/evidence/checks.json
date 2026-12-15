@@ -1,0 +1,30 @@
+{
+  "checked": "2026-12-15T21:24:09+09:00",
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": 83,
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "primary_linter_warnings": 12,
+  "checks": {
+    "kernel": {
+      "exit_code": 0,
+      "log_sha256": "a92e301503fa1d890cf94f87a9eb0af1f41cdf4e086504dd96e5be423814f805"
+    },
+    "paperkernel": {
+      "exit_code": 0,
+      "log_sha256": "29abe3750c5fcd6599fea617f5ccd0c4b9cf1a51767a1c6d8ffc85d7439e0b71"
+    },
+    "replayA": {
+      "exit_code": 0,
+      "log_sha256": "c18a09eacb44a29b47f363dd1ac5648133998073f56ca3de2ddcac036caa205a"
+    },
+    "replayB": {
+      "exit_code": 0,
+      "log_sha256": "efb2348ff503adff081c4b56a56cca55b268d57ccde4d9c07d0a1eb1854c0456"
+    }
+  }
+}

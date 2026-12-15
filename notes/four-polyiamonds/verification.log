@@ -1,0 +1,55 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking FourSpec
+Checking Chord
+Checking Junctions
+Checking CheckThree
+Checking Audit
+def Four.ThreeCases : Prop :=
+∀ (n a b c d : Int), 2 ≤ n → DefectOne n a b c d → ¬(Chord n a b ∨ TwoY n a b ∨ YT n a b)
+'Four.order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.two_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.strip' depends on axioms: [propext, Quot.sound]
+'Four.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.half_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.no_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.phi_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.phi_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.no_twoY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.wedge_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.no_YT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.exclude_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pinwheel
+'Four.no_pinwheel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FourCases
+theorem Four.no_defect_one : ∀ (n a b c d : Int),
+  1 ≤ n → NoTwoUnits a b c d → FourForms n a b c d → ¬DefectOne n a b c d :=
+fun n a b c d hn hu forms h =>
+  if ht : n = 1 then
+    Eq.ndrec (motive := fun n => 1 ≤ n → FourForms n a b c d → DefectOne n a b c d → False)
+      (fun hn forms h => hu (order_one a b c d h)) (Eq.symm ht) hn forms h
+  else
+    have h3 := exclude_three n a b c d (Decidable.byContradiction fun a => no_defect_one._proof_1_1 n hn ht a) h;
+    Or.casesOn forms (fun h1 => h3 (Or.inl h1)) fun h_1 =>
+      Or.casesOn h_1 (fun h2 => h3 (Or.inr (Or.inl h2))) fun h_2 =>
+        Or.casesOn h_2 (fun h3' => h3 (Or.inr (Or.inr h3'))) fun hw =>
+          Exists.casesOn hw fun s h_3 =>
+            Exists.casesOn h_3 fun x h_4 =>
+              Exists.casesOn h_4 fun y h_5 =>
+                Exists.casesOn h_5 fun z h_6 =>
+                  And.casesOn h_6 fun hp right =>
+                    And.casesOn right fun sum right =>
+                      And.casesOn right fun l right =>
+                        And.casesOn right fun m right =>
+                          And.casesOn right fun r right =>
+                            And.casesOn right fun left right => And.casesOn right fun left right => And.casesOn right ⋯
+'Four.no_defect_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mirrors
+'Four.outer_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.sector_reflections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Geometry
+def Four.GeometricThreeCases : Prop :=
+∀ (n a b c d : Int), 2 ≤ n → DefectOne n a b c d → ¬(Chord n a b ∨ OuterPair n a b ∨ SectorPair n a b)
+'Four.exclude_geometric_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Combined
+'Four.exclude_all_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+All ten modules checked.

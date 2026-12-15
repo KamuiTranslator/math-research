@@ -1,5 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "edition": "2026-12-16.1",
+  "project": "KAMUI Decision AI",
+  "organization": "Kamui Translator",
   "papers": [
     {
       "number": "001",
@@ -8,12 +11,11 @@
       "author": "Kamui Translator",
       "field": "Quantum information theory",
       "date": "2026-12-15",
-      "manuscript": "S92-R2",
-      "archive": "S92-R2.1",
-      "source_commit": "170b1c77dac20c0ab70c9b52652ce5441dc5ceee",
+      "manuscript": "S92-R3",
+      "archive": "S92-R3.1",
       "directory": "papers/antisymmetric-subspace",
       "package": "archives/antisymmetric-subspace-with-lean.zip",
-      "visibility": "private",
+      "visibility": "public",
       "peer_review": "unconfirmed",
       "priority": "unconfirmed",
       "verification": {
@@ -35,12 +37,14 @@
         "fresh_entry_replay": "passed"
       },
       "sha256": {
-        "archives/antisymmetric-subspace-with-lean.zip": "dbd8a25cf90681c540edb8f60227449e3a610e896932c9815a1d0ab7549f516c",
-        "papers/antisymmetric-subspace/README.md": "deda2269fe138b795ea20b81b78f3c2e051b608602ff8468529900ddef9e321d",
-        "papers/antisymmetric-subspace/SHA256SUMS": "21dc22276643ff51277339f1d7eb0a69fae3a0b0d1cdb52657c3d14132f891bf",
-        "papers/antisymmetric-subspace/antisymmetric-subspace.pdf": "bb86369523b1fcef38bf1d0bb3b53854c338debea035a72403bfe149ec3c5e76",
-        "papers/antisymmetric-subspace/antisymmetric-subspace.tex": "49aaed32918e97bf1ebaa33ae9737fc9a31490989238dd598e14a863eba33bf4"
-      }
+        "archives/antisymmetric-subspace-with-lean.zip": "42b393e2205b5b25a00b8ebcb2129adc33184464d44264e0db4d0d435d69a4a7",
+        "papers/antisymmetric-subspace/README.md": "9afd6e295abf713beb16919c3f1e641279850e460e38bee3d054e5daed4efec6",
+        "papers/antisymmetric-subspace/SHA256SUMS": "728eb48a7f12b86a2006f7e79c52a02e4c695f74bc6e836b95421c89b0794d65",
+        "papers/antisymmetric-subspace/antisymmetric-subspace.pdf": "43b31d11517037cd91140f3673dcaa8715615348e65c0853edd60cd151d1540f",
+        "papers/antisymmetric-subspace/antisymmetric-subspace.tex": "8b61c4e9cdb43cf848dce7c5029389ded435244ff6fc4d396ac621086046409f"
+      },
+      "pdf": "papers/antisymmetric-subspace/antisymmetric-subspace.pdf",
+      "tex": "papers/antisymmetric-subspace/antisymmetric-subspace.tex"
     },
     {
       "number": "002",
@@ -49,11 +53,11 @@
       "author": "Kamui Translator",
       "field": "Quantum information theory",
       "date": "2026-12-15",
-      "manuscript": "W2-R1",
-      "archive": "W2-R1.1",
+      "manuscript": "W2-R2",
+      "archive": "W2-R2.1",
       "directory": "papers/werner-endpoint",
       "package": "archives/werner-endpoint-with-lean.zip",
-      "visibility": "private",
+      "visibility": "public",
       "peer_review": "unconfirmed",
       "priority": "unconfirmed",
       "verification": {
@@ -76,12 +80,131 @@
         "scope": "Coordinate form under the frameproof and weighted support hypotheses. The physical interpretation and unrestricted endpoint are outside the formal claims."
       },
       "sha256": {
-        "archives/werner-endpoint-with-lean.zip": "3ee095b3914f4382661cf5130fdfdb31cb2b2d8f79522e6b3987f1e74b07d1e1",
-        "papers/werner-endpoint/README.md": "5aa0fecc4f831d760c4025ce1b57f421df7215489d5787bf03ad9c55033bd868",
-        "papers/werner-endpoint/SHA256SUMS": "8568bb412c05864819b5ec4dc3c5d1846ea3be6515b1cdbe8a1f9df09000fb96",
-        "papers/werner-endpoint/werner-endpoint.pdf": "213d5e56c4c2e3a8fff0034458f90d0e4a71d5bbc5ee205fbea5048e2788a32f",
-        "papers/werner-endpoint/werner-endpoint.tex": "b51d164e1893fe9ac6cb15862134c6b23bb70b49ca9a57c0b66ec325a449c782"
+        "archives/werner-endpoint-with-lean.zip": "00be2f0ae020a05f030a96db13343d68ed8b74b796b967a9637eb20b63171037",
+        "papers/werner-endpoint/README.md": "1af9a682f30c8e717017d543e6020cf6ad488c920d30fdee286ca26d858e8b81",
+        "papers/werner-endpoint/SHA256SUMS": "c0018509568b4b56304319f46ceaab5ac965bfb4e9b66692f78a482d87a38b96",
+        "papers/werner-endpoint/werner-endpoint.pdf": "d796bdbe6e575e88d6da6f48df208976056bebb48c771a30d0ffd1de7d6fb776",
+        "papers/werner-endpoint/werner-endpoint.tex": "aa0ebe8aa510868d28dd2eca23f153b7905c2c86c14c27323e3ae85f2916c243"
+      },
+      "pdf": "papers/werner-endpoint/werner-endpoint.pdf",
+      "tex": "papers/werner-endpoint/werner-endpoint.tex"
+    },
+    {
+      "number": "003",
+      "slug": "mahler-quartic-fields",
+      "title": "Discriminant exponents for the minimal integral Mahler measure of quartic Galois fields",
+      "author": "Kamui Translator",
+      "field": "Algebraic number theory",
+      "date": "2026-12-15",
+      "manuscript": "Mahler R3",
+      "archive": "S91-R1.1",
+      "directory": "papers/mahler-quartic-fields",
+      "package": "archives/mahler-quartic-fields-with-lean.zip",
+      "upstream": "https://github.com/KamuiTranslator/mahler-quartic-fields/tree/d5a3e4edda08502f1bc32fda67e4bfe88114ac32",
+      "peer_review": "unconfirmed",
+      "priority": "unconfirmed",
+      "verification": {
+        "tool": "Lean 4.35.0",
+        "declarations": [
+          "K91.theorem1_fields",
+          "Nine91.theorem9_fields"
+        ],
+        "scope": "Conditional on explicit field data, including parametrizations, integral bases and discriminant formulas.",
+        "entry": "Paper91.lean",
+        "source_modules_in_bundle": 83
+      },
+      "visibility": "public",
+      "pdf": "papers/mahler-quartic-fields/mahler-quartic-fields.pdf",
+      "tex": "papers/mahler-quartic-fields/mahler-quartic-fields.tex",
+      "sha256": {
+        "archives/mahler-quartic-fields-with-lean.zip": "37d629df224023e26a52f16aa914146b508fb3490bbd5ca1fc54c4cd2ab6e51a",
+        "papers/mahler-quartic-fields/README.md": "e0f12a4c900f08b70a53faab98f52b34c55b72a7ed4f9aa3117cb053bb1ca59b",
+        "papers/mahler-quartic-fields/SHA256SUMS": "ae1f36c0f9630881abe6351f41e23a3a15a74751b6fc777044c02e351d54f64d",
+        "papers/mahler-quartic-fields/mahler-quartic-fields.pdf": "9a7f38edcb1b3dbbe7fa1feed9cd599decafd857fed676c166902e6de8701894",
+        "papers/mahler-quartic-fields/mahler-quartic-fields.tex": "5bf49c882a3df12c02ccee21f36474b16bbea5d0d1a232c8342e5ce035eeeeed"
       }
+    },
+    {
+      "number": "004",
+      "slug": "depth-two",
+      "title": "Kaneko–Koike Conjecture 2 at depth two",
+      "author": "KAMUI Decision AI · Kamui Translator",
+      "field": "Modular forms",
+      "date": "2026-12-14",
+      "manuscript": "QM-R2",
+      "archive": "QM-R2.1",
+      "directory": "papers/quasimodular-positivity",
+      "package": "archives/quasimodular-positivity-with-lean.zip",
+      "upstream": "https://github.com/KamuiTranslator/quasimodular-positivity/tree/1b2475087627d271ef2523f9e7d62bc2949e64a4",
+      "peer_review": "unconfirmed",
+      "priority": "unconfirmed",
+      "verification": {
+        "tool": "Lean 4.35.0",
+        "declarations": [
+          "KK.depth_two_complete"
+        ],
+        "scope": "Level one, exact depth two. Analytic identification is an external input.",
+        "entry": "replay.sh",
+        "source_modules_in_bundle": 3
+      },
+      "visibility": "public",
+      "pdf": "papers/quasimodular-positivity/papers/depth-two.pdf",
+      "tex": "papers/quasimodular-positivity/papers/depth-two.tex",
+      "sha256": {
+        "archives/quasimodular-positivity-with-lean.zip": "3f2bcb9ad54ea3e8c1907ef06a42aa9c2994eec5507ccec2ac457dba6491c7d4",
+        "papers/quasimodular-positivity/README.md": "30b592701763a19c96d13fa9d2bab21c8c4868cf5eff81dd0c889c907aace3f7",
+        "papers/quasimodular-positivity/SHA256SUMS": "136c8502bb5363db5205433c2e19a7448ffbe9660182f1d2f65ea391559ee7e8",
+        "papers/quasimodular-positivity/papers/depth-two.pdf": "491718a39639ff3437daf3587dac50b6fa775346140d9dca5529ad4a582d7ce3",
+        "papers/quasimodular-positivity/papers/depth-two.tex": "d193962d6ad1804076f0e30a0cc2eb106436e851f059c6b5dc8d1bc334a83a35"
+      }
+    },
+    {
+      "number": "005",
+      "slug": "lee",
+      "title": "Strict positivity for Lee’s modular forms and a sharp convolution bound",
+      "author": "KAMUI Decision AI · Kamui Translator",
+      "field": "Modular forms",
+      "date": "2026-12-14",
+      "manuscript": "QM-R2",
+      "archive": "QM-R2.1",
+      "directory": "papers/quasimodular-positivity",
+      "package": "archives/quasimodular-positivity-with-lean.zip",
+      "upstream": "https://github.com/KamuiTranslator/quasimodular-positivity/tree/1b2475087627d271ef2523f9e7d62bc2949e64a4",
+      "peer_review": "unconfirmed",
+      "priority": "unconfirmed",
+      "verification": {
+        "tool": "Lean 4.35.0",
+        "declarations": [
+          "UncertaintyPrinciple.coeff_gtildeSeries_strict"
+        ],
+        "scope": "Positive parameter, formal series. The quantitative bound and sharpness have separate pen-and-paper proofs.",
+        "entry": "replay.sh",
+        "source_modules_in_bundle": 3
+      },
+      "visibility": "public",
+      "pdf": "papers/quasimodular-positivity/papers/lee.pdf",
+      "tex": "papers/quasimodular-positivity/papers/lee.tex",
+      "sha256": {
+        "archives/quasimodular-positivity-with-lean.zip": "3f2bcb9ad54ea3e8c1907ef06a42aa9c2994eec5507ccec2ac457dba6491c7d4",
+        "papers/quasimodular-positivity/README.md": "30b592701763a19c96d13fa9d2bab21c8c4868cf5eff81dd0c889c907aace3f7",
+        "papers/quasimodular-positivity/SHA256SUMS": "136c8502bb5363db5205433c2e19a7448ffbe9660182f1d2f65ea391559ee7e8",
+        "papers/quasimodular-positivity/papers/lee.pdf": "937e51ff91e403fa257056044f7a6a5d80a78b842786850eb89c479af6e9d139",
+        "papers/quasimodular-positivity/papers/lee.tex": "32de39299fd31f0116cfabe098c05c6ff12682fb16be4bf69b462c1a87c770f2"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "title": "Four convex polyiamonds cannot have defect one",
+      "directory": "notes/four-polyiamonds",
+      "lean_modules": 10,
+      "checksum_manifest_sha256": "ecff8eedecc7208538a28b647b886814d51ce0eab73541e440808ff40ffc1d2e"
+    },
+    {
+      "title": "The area of a right-angle spirolateral",
+      "directory": "notes/spirolateral",
+      "lean_modules": 14,
+      "checksum_manifest_sha256": "7cc8dff123f23a59abed7b7d3fd5f02503799c42d5ac6f84cca9f23050cdee36"
     }
   ]
 }

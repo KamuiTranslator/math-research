@@ -1,0 +1,186 @@
+K91.theorem1_fields {D : K91.Disc} (z : K91.Published D) :
+  ∃ c₀ c₁,
+    0 < c₀ ∧
+      0 < c₁ ∧
+        K91.counting (K91.CyclicKind false) D (1 / 6) (1 / 3) (fun t => 1 / 12 + t / 2) c₀ c₁ ∧
+          K91.counting (K91.CyclicKind false) D (1 / 3) (1 / 2) (fun t => (6 * t - 1) / 4) c₀ c₁ ∧
+            K91.counting (K91.CyclicKind true) D (1 / 3) 1 (fun t => t / 2) c₀ c₁ ∧
+              K91.counting (K91.BiKind false) D (1 / 6) (1 / 4) (fun t => (1 - 2 * t) / 4) c₀ c₁ ∧
+                K91.counting (K91.BiKind false) D (1 / 4) (1 / 2) (fun x => 1 / 4) c₀ c₁ ∧
+                  K91.counting (K91.BiKind true) D (1 / 4) 1 (fun x => 1 / 4) c₀ c₁
+Nine91.theorem9_fields {B C : ℕ} (ppw : Nine91.PPW ↥(Nine91.Radical B C)) (bp : 4096 ≤ B) (be : B % 2 = 0)
+  (co : C % 2 = 1) (sf : Squarefree (B ^ 2 + C ^ 2)) (rg : 64 * ↑B ^ 2 ≤ Nine91.R B C) :
+  ∃ x x_1,
+    ↑x_1 = 1 + ↑(Nine91.g B) / 4 * (↑C + Nine91.R B C + Nine91.rho B C + Nine91.sigma B C) ∧
+      Nine91.Full x_1 ∧
+        0 ≤ ↑(Nine91.g B) ^ 3 / 16 - Nine91.mahler x_1 / (Nine91.R B C * ↑B ^ 2) ∧
+          ↑(Nine91.g B) ^ 3 / 16 - Nine91.mahler x_1 / (Nine91.R B C * ↑B ^ 2) ≤ 2 / ↑B ^ 2
+'K91.theorem1_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LemmaTwo91.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LemmaTwo91.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PropThree91.proposition3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Box90.uniform_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K91.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodBReal91.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoveReal91.lemma7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bi91.bi_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine91.theorem9_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+def K91.counting : (Subfield ℂ → Prop) → K91.Disc → ℝ → ℝ → (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun P D l u e c₀ c₁ =>
+  ∀ (t : ℝ),
+    l ≤ t →
+      t ≤ u →
+        ∃ c,
+          0 < c ∧
+            ∀ᶠ (Z : ℝ) in Filter.atTop,
+              ∃ S,
+                c * Z ^ e t ≤ ↑S.card ∧
+                  (∀ K ∈ S, ∀ L ∈ S, K ≠ L → ¬Nonempty (↥K ≃+* ↥L)) ∧
+                    ∀ K ∈ S,
+                      P K ∧ ↑(D K) ≤ Z ∧ ∃ m, IsLeast (K91.measures K) m ∧ c₀ * ↑(D K) ^ t ≤ m ∧ m ≤ c₁ * ↑(D K) ^ t
+def K91.measures : Subfield ℂ → Set ℝ :=
+fun K => {m | ∃ x, IsIntegral ℤ x ∧ ℚ⟮x⟯ = ⊤ ∧ ∃ x_1, m = ∏ f, max 1 ‖f x‖}
+def K91.CyclicKind : Bool → Subfield ℂ → Prop :=
+fun imag K =>
+  K91.ClosedUnderPlaces K ∧
+    Module.finrank ℚ ↥K = 4 ∧ Nat.card (↥K ≃+* ↥K) = 4 ∧ IsCyclic (↥K ≃+* ↥K) ∧ K91.quarticSignature91 imag K
+def K91.BiKind : Bool → Subfield ℂ → Prop :=
+fun imag K =>
+  K91.ClosedUnderPlaces K ∧
+    Module.finrank ℚ ↥K = 4 ∧ Nat.card (↥K ≃+* ↥K) = 4 ∧ ¬IsCyclic (↥K ≃+* ↥K) ∧ K91.quarticSignature91 imag K
+structure K91.Published (D : K91.Disc) : Type
+number of parameters: 1
+fields:
+  K91.Published.label : ℕ × ℕ → Subfield ℂ
+  K91.Published.raw : ∀ (x : ℕ × ℕ), Box90.admiss x → Nonempty (Nine91.Data x.1 x.2 ↥(self.label x))
+  K91.Published.sig : ∀ (x : ℕ × ℕ), Box90.admiss x → K91.CyclicKind false (self.label x)
+  K91.Published.uniq : ∀ (x w : ℕ × ℕ), Box90.admiss x → Box90.admiss w → self.label x = self.label w → x = w
+  K91.Published.disc : ∀ (x : ℕ × ℕ),
+      Box90.admiss x → K91.rd D (self.label x) = (if (1 + x.1) % 4 = 3 then 16 else 1) * ↑(Box90.rad x) ^ 3
+  K91.Published.realC : K91.CyData D false
+  K91.Published.imagC : K91.CyData D true
+  K91.Published.realB₁ : K91.BiData D false K91.Shape.low
+  K91.Published.realB₂ : K91.BiData D false K91.Shape.high
+  K91.Published.imagB₁ : K91.BiData D true K91.Shape.neg
+  K91.Published.imagB₂ : K91.BiData D true K91.Shape.mixed
+constructor:
+  K91.Published.mk {D : K91.Disc} (label : ℕ × ℕ → Subfield ℂ)
+    (raw : ∀ (x : ℕ × ℕ), Box90.admiss x → Nonempty (Nine91.Data x.1 x.2 ↥(label x)))
+    (sig : ∀ (x : ℕ × ℕ), Box90.admiss x → K91.CyclicKind false (label x))
+    (uniq : ∀ (x w : ℕ × ℕ), Box90.admiss x → Box90.admiss w → label x = label w → x = w)
+    (disc :
+      ∀ (x : ℕ × ℕ), Box90.admiss x → K91.rd D (label x) = (if (1 + x.1) % 4 = 3 then 16 else 1) * ↑(Box90.rad x) ^ 3)
+    (realC : K91.CyData D false) (imagC : K91.CyData D true) (realB₁ : K91.BiData D false K91.Shape.low)
+    (realB₂ : K91.BiData D false K91.Shape.high) (imagB₁ : K91.BiData D true K91.Shape.neg)
+    (imagB₂ : K91.BiData D true K91.Shape.mixed) : K91.Published D
+structure K91.CyData (D : K91.Disc) (im : Bool) : Type
+number of parameters: 2
+fields:
+  K91.CyData.field : ℕ × ℕ → Subfield ℂ
+  K91.CyData.cyclic : ∀ (B q : ℕ), 1 ≤ B → Box90.free (B ^ 2 + 1) → K91.OKq B q → K91.CyclicKind im (self.field (B, q))
+  K91.CyData.uniqueParam : ∀ (B q b r : ℕ),
+      1 ≤ B →
+        Box90.free (B ^ 2 + 1) →
+          K91.OKq B q →
+            1 ≤ b →
+              Box90.free (b ^ 2 + 1) →
+                K91.OKq b r → self.field (B, q) = self.field (b, r) → K91.cyA91 im q = K91.cyA91 im r ∧ B = b
+  K91.CyData.discriminant : ∀ (B q : ℕ),
+      1 ≤ B →
+        Box90.free (B ^ 2 + 1) →
+          K91.OKq B q →
+            K91.rd D (self.field (B, q)) = K91.cyCoeff91 B (K91.cyA91 im q) * ↑(K91.cyA91 im q) ^ 2 * (↑B ^ 2 + 1) ^ 3
+  K91.CyData.representative : ∀ (B q : ℕ),
+      1 ≤ B → Box90.free (B ^ 2 + 1) → K91.OKq B q → ∃ H s, Nonempty (s.K ≃+* ↥(self.field (B, q)))
+constructor:
+  K91.CyData.mk {D : K91.Disc} {im : Bool} (field : ℕ × ℕ → Subfield ℂ)
+    (cyclic : ∀ (B q : ℕ), 1 ≤ B → Box90.free (B ^ 2 + 1) → K91.OKq B q → K91.CyclicKind im (field (B, q)))
+    (uniqueParam :
+      ∀ (B q b r : ℕ),
+        1 ≤ B →
+          Box90.free (B ^ 2 + 1) →
+            K91.OKq B q →
+              1 ≤ b →
+                Box90.free (b ^ 2 + 1) →
+                  K91.OKq b r → field (B, q) = field (b, r) → K91.cyA91 im q = K91.cyA91 im r ∧ B = b)
+    (discriminant :
+      ∀ (B q : ℕ),
+        1 ≤ B →
+          Box90.free (B ^ 2 + 1) →
+            K91.OKq B q →
+              K91.rd D (field (B, q)) = K91.cyCoeff91 B (K91.cyA91 im q) * ↑(K91.cyA91 im q) ^ 2 * (↑B ^ 2 + 1) ^ 3)
+    (representative :
+      ∀ (B q : ℕ), 1 ≤ B → Box90.free (B ^ 2 + 1) → K91.OKq B q → ∃ H s, Nonempty (s.K ≃+* ↥(field (B, q)))) :
+    K91.CyData D im
+structure K91.BiData (D : K91.Disc) (im : Bool) (s : K91.Shape) : Type
+number of parameters: 3
+fields:
+  K91.BiData.field : ℕ → ℕ → ℕ → Subfield ℂ
+  K91.BiData.quad : Subfield ℂ → Finset ℕ
+  K91.BiData.classify : ∀ (A B C : ℕ),
+      1 < A →
+        A < B →
+          B < C →
+            Squarefree A →
+              Squarefree B →
+                Squarefree C →
+                  A * B = C * A.gcd B ^ 2 →
+                    K91.BiKind im (self.field A B C) ∧
+                      self.quad (self.field A B C) = {A, B, C} ∧
+                        (∃ k, (k = 1 ∨ k = 16 ∨ k = 64) ∧ K91.rd D (self.field A B C) = k * ↑A * ↑B * ↑C) ∧
+                          ∃ F, F.Placed s A B C
+constructor:
+  K91.BiData.mk {D : K91.Disc} {im : Bool} {s : K91.Shape} (field : ℕ → ℕ → ℕ → Subfield ℂ)
+    (quad : Subfield ℂ → Finset ℕ)
+    (classify :
+      ∀ (A B C : ℕ),
+        1 < A →
+          A < B →
+            B < C →
+              Squarefree A →
+                Squarefree B →
+                  Squarefree C →
+                    A * B = C * A.gcd B ^ 2 →
+                      K91.BiKind im (field A B C) ∧
+                        quad (field A B C) = {A, B, C} ∧
+                          (∃ k, (k = 1 ∨ k = 16 ∨ k = 64) ∧ K91.rd D (field A B C) = k * ↑A * ↑B * ↑C) ∧
+                            ∃ F, F.Placed s A B C) :
+    K91.BiData D im s
+def Nine91.Full : {K : Type} → [inst : Field K] → [Algebra ℚ K] → [Fintype (K →+* ℂ)] → K → Prop :=
+fun {K} [Field K] [Algebra ℚ K] [Fintype (K →+* ℂ)] x =>
+  Nine91.Primitive x ∧
+    IsLeast {m | ∃ y, Nine91.Primitive y ∧ Nine91.mahler y = m} (Nine91.mahler x) ∧
+      ∀ (y : K), Nine91.Primitive y → (Nine91.mahler y = Nine91.mahler x ↔ ∃ t, t y = x ∨ t y = -x)
+def Nine91.Primitive : {K : Type} → [inst : Field K] → [Algebra ℚ K] → K → Prop :=
+fun {K} [Field K] [Algebra ℚ K] x => IsIntegral ℤ x ∧ ℚ⟮x⟯ = ⊤
+def Nine91.g : ℕ → ℤ :=
+fun B => if B % 4 = 0 then 1 else 2
+def Nine91.PPW.{u_2} : (K : Type u_2) → [inst : Field K] → [CharZero K] → Prop :=
+fun K [Field K] [CharZero K] =>
+  ∀ (B C : ℕ),
+    0 < B →
+      0 < C →
+        B % 2 = 0 →
+          (B ^ 2 + C ^ 2) % 2 = 1 →
+            Box90.free (B ^ 2 + C ^ 2) →
+              ∀ (v : K →+* ℝ) (p : K), Nine91.Generates p → v p = Nine91.rho B C → ∃ F, F.place = v ∧ F.p = p
+structure Nine91.Data.{u_2} (B C : ℕ) (K : Type u_2) [Field K] [CharZero K] : Type u_2
+number of parameters: 5
+fields:
+  Nine91.Data.r : K
+  Nine91.Data.p : K
+  Nine91.Data.s : K
+  Nine91.Data.place : K →+* ℝ
+  Nine91.Data.realR : self.place self.r = Nine91.R B C
+  Nine91.Data.realP : self.place self.p = Nine91.rho B C
+  Nine91.Data.realS : self.place self.s = Nine91.sigma B C
+  Nine91.Data.τ : K ≃+* K
+  Nine91.Data.τp : self.τ self.p = self.s
+  Nine91.Data.proper : ∀ (L : Subfield K), (∃ y, y ∉ L) → ∀ x ∈ L, ∀ (M : Subfield K), self.r ∈ M → x ∈ M
+  Nine91.Data.integers : ∀ (z : K), Nine91.Integral z ↔ Nine91.HW B C self.r self.p self.s z
+constructor:
+  Nine91.Data.mk.{u_2} {B C : ℕ} {K : Type u_2} [Field K] [CharZero K] (r p s : K) (place : K →+* ℝ)
+    (realR : place r = Nine91.R B C) (realP : place p = Nine91.rho B C) (realS : place s = Nine91.sigma B C)
+    (τ : K ≃+* K) (τp : τ p = s)
+    (proper : ∀ (L : Subfield K), (∃ y, y ∉ L) → ∀ x ∈ L, ∀ (M : Subfield K), r ∈ M → x ∈ M)
+    (integers : ∀ (z : K), Nine91.Integral z ↔ Nine91.HW B C r p s z) : Nine91.Data B C K

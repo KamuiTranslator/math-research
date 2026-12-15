@@ -1,0 +1,42 @@
+{
+  "compiler_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "posqmf_commit": "4431f9facdfabcf0d390c3cc23ffe3c5d85ffcf7",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "used_local_dependency_cache": true,
+  "fresh_module_build_order": [
+    "QuasiModularForms/Basic.olean",
+    "QuasiModularForms/Eisenstein.olean",
+    "SigmaBounds.olean",
+    "Three.olean",
+    "Integrated.olean",
+    "DepthTwoExact.olean"
+  ],
+  "replay_olean_sha256_on_recorded_platform": {
+    "QuasiModularForms/Basic.olean": "385d78253f4c20b0f0ba4ea6583c97d8f1a17f985c26ad62c417a1852ad10de0",
+    "QuasiModularForms/Eisenstein.olean": "e2a737318f5f47df8ad2a92a3b9198547fa9f8aa87be0fe5dc8b7750ba996ea4",
+    "SigmaBounds.olean": "2c0f94a0e87ccb728546133a8b18f49ae018b68ffc42b9ffde6627d444707b1d",
+    "Three.olean": "9ccd551b2a91aec14d6a81ae6cadd223c66fff4082610bd5c5558e76a5ccb4df",
+    "Integrated.olean": "6df4781f35f8768f8ef52aa19cb2c05817752f3a3d655fec46756a5e4dbc24ed",
+    "DepthTwoExact.olean": "193e3ccba34afce6f259ce1002a34ed6b79d596b1cf5a6f75965f5c0f625ccdd"
+  },
+  "archived_declaration_logs_reproduced_byte_for_byte": [
+    "Three",
+    "Integrated",
+    "DepthTwoExact"
+  ],
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audited_declarations_per_module": {
+    "Three": 3,
+    "Integrated": 3,
+    "DepthTwoExact": 27
+  },
+  "final_theorems": [
+    "UncertaintyPrinciple.coeff_gtildeSeries_strict",
+    "KK.depth_two_complete"
+  ],
+  "note": "The evidence is for this platform and compiler. Kernel declarations, axiom sets and source checksums are the portable verification criteria."
+}

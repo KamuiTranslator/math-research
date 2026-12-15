@@ -1,0 +1,4 @@
+'UncertaintyPrinciple.mldeG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncertaintyPrinciple.coeff_gtildeSeries_nonneg_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncertaintyPrinciple.coeff_gtildeSeries_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+UncertaintyPrinciple.coeff_gtildeSeries_strict (N : ℕ) (hN : 0 < N) (n : ℕ) : 0 < (coeff n) (gtildeSeries N)

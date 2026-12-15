@@ -1,6 +1,6 @@
 # A Hamming distance criterion for rank-two positivity at the Werner endpoint
 
-Kamui Translator · Paper 002 · Manuscript W2-R1 · Archive W2-R1.1
+Kamui Translator · Paper 002 · Manuscript W2-R2 · Archive W2-R2.1
 
 [Read the paper](werner-endpoint.pdf) · [LaTeX source](werner-endpoint.tex) · [Main statements](evidence/Paper94.log) · [Rank-three examples](evidence/Witness94.log)
 

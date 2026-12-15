@@ -1,0 +1,1028 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[width=158mm,height=235mm,top=30mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{urlbordercolor={0 0 0},citebordercolor={0 0 0},
+ linkbordercolor={0 0 0},pdfborder={0 0 0},
+ pdftitle={Discriminant exponents for the minimal integral Mahler measure of quartic Galois fields},
+ pdfauthor={Kamui Translator},
+ pdfsubject={Algebraic number theory and the geometry of numbers}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\itshape Minimal integral Mahler measure of quartic Galois fields}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9000
+\clubpenalty=9000
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\MK}{M(\OK)}
+\newcommand{\PPW}{Paudel, Petersen and Wang}
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\LARGE\bfseries Discriminant exponents for the minimal\\[3pt]
+integral Mahler measure of quartic Galois fields\par}
+\vspace{11pt}
+{\large Kamui Translator\par}
+\end{center}
+
+\begin{abstract}
+\normalsize
+For a number field \(K\) of absolute discriminant \(D_K\), let
+\(M(\mathcal O_K)\) denote the least Mahler measure of an integral
+generator. \PPW~\cite{PPW} asked which exponents \(1/6<\theta<1/4\)
+occur in the relation \(M(\mathcal O_K)\asymp D_K^\theta\) along
+infinite families of totally real cyclic quartic fields. We show that
+every real \(\theta\in[1/6,1/2]\) occurs. For \(1/6<\theta<1/4\)
+we obtain \(\gg_\theta Z^{1/12+\theta/2}\) such fields of discriminant
+at most \(Z\). The construction uses
+\(D=B^2+C^2\) squarefree and \(K=\Q(\sqrt{D+B\sqrt D})\). When
+\(\sqrt D\ge64B^2\), the minimum has order \(B^2\sqrt D\).
+For all sufficiently large even \(B\) and odd \(C\) in this range,
+we determine the minimizing generator up to sign and conjugacy.
+We also give field counts for every exponent in \([1/3,1]\) for
+totally imaginary cyclic quartics, in \([1/6,1/2]\) for totally real
+biquadratic fields, and in \([1/4,1]\) for totally imaginary
+biquadratic fields.
+\end{abstract}
+
+\section{Introduction}
+
+Let \(K\) be a number field of absolute discriminant \(D_K\), with
+ring of integers \(\OK\). For \(z\in\mathbb C\) write
+\(h(z)=\max\{1,|z|\}\). The Mahler measure of an integral primitive
+element \(\beta\) and the least such measure in \(K\) are
+\begin{equation}\label{eq:min}
+ M(\beta)=\prod_{\sigma:K\hookrightarrow\mathbb C}h(\sigma\beta),
+ \qquad
+ \MK=\min_{\substack{\beta\in\OK\\\Q(\beta)=K}} M(\beta).
+\end{equation}
+The minimum ranges over all integral primitive elements, including
+those with \([\OK:\Z[\beta]]>1\). Such a minimum exists because
+every number field has an integral primitive element and, in fixed
+degree, a bound on \(M(\beta)\) bounds the coefficients of its monic
+minimal polynomial.
+
+\PPW~\cite{PPW} asked which exponents \(\theta\) strictly between
+\(1/6\) and \(1/4\) occur in infinite families of totally real cyclic
+quartic fields satisfying \(\MK\asymp D_K^\theta\). They constructed
+families with exponents \(1/6\) and \(1/2\). Assuming the \(abc\)
+conjecture, they also obtained every rational exponent in
+\([1/4,1/2)\) using Granville's work on squarefree values~\cite{Granville}.
+We prove that every real exponent in the interval they asked about
+occurs, and give a lower bound for the number of fields of bounded
+discriminant in each family.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants \(c_0,c_1>0\) such that the following
+holds for each row of Table~\ref{tab:counts}. Fix a real \(\theta\)
+in the indicated range. For all sufficiently large \(Z\) there are
+\(\gg_\theta Z^{\nu(\theta)}\) pairwise nonisomorphic quartic fields
+\(K\) of the indicated type for which
+\begin{equation}\label{eq:comparison}
+ D_K\le Z,\qquad c_0D_K^\theta\le \MK\le c_1D_K^\theta .
+\end{equation}
+\end{theorem}
+
+\begin{table}[!ht]
+\centering
+\caption{Realized values of \(\theta\) and lower bounds \(\gg_\theta Z^{\nu(\theta)}\) for the number of fields.}
+\label{tab:counts}
+\small
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Field type & Range of \(\theta\) & \(\nu(\theta)\) & Section \\
+\midrule
+Totally real cyclic & \([1/6,1/3]\) & \(1/12+\theta/2\) & \ref{sec:gap}\\
+Totally real cyclic & \([1/3,1/2]\) & \((6\theta-1)/4\) & \ref{sec:upper}\\
+Totally imaginary cyclic & \([1/3,1]\) & \(\theta/2\) & \ref{sec:imag}\\
+\midrule
+Totally real biquadratic & \([1/6,1/4]\) & \((1-2\theta)/4\) & \ref{sec:bi}\\
+Totally real biquadratic & \([1/4,1/2]\) & \(1/4\) & \ref{sec:bi}\\
+Totally imaginary biquadratic & \([1/4,1]\) & \(1/4\) & \ref{sec:bi}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At a common endpoint both estimates apply. The threshold for \(Z\)
+may depend on \(\theta\). We write \(F\asymp G\) if \(F\ll G\) and
+\(G\ll F\). Implied constants are absolute unless a dependence is
+indicated.
+
+To see how an intermediate exponent arises, consider
+\(D=B^2+C^2\) squarefree, with \(C\asymp Y\) and \(B\asymp
+Y^{1/10}\). For \(K=\Q(\sqrt{D+B\sqrt D})\) we have \(D_K\asymp
+Y^6\). We construct an integral generator with one conjugate of
+order \(Y\), two of order \(B\), and one of modulus at most one.
+Their height factors have product of order \(Y^{6/5}\). To prove
+the matching lower bound, we show that any generator of sufficiently
+small measure must have three equal radical coefficients, after
+Galois conjugation. Two of the three smaller conjugates must then
+have modulus \(\gg B\). Varying the scale of \(B\) gives the first
+range in the table. The same restriction on the coefficients leads
+to the exact minimizer in Theorem~\ref{thm:exact}.
+
+For the larger real cyclic exponents we fix \(C=1\) and introduce
+a squarefree factor \(q\) in the radical. Two conjugates are small
+when \(q\) lies in a short interval about a multiple of an integer
+square. We count squarefree \(q\) over the union of these intervals.
+A large prime square dividing \(q\) gives a rational number in a
+short interval, where the separation of fractions with bounded
+denominator limits the number of possibilities. In the biquadratic
+case the same argument applies to two consecutive integers
+\(\ell v^2+1,\ell v^2+2\). This treatment of large prime squares
+was motivated by the discussion of exceptional fibers in
+\cite{OAI}.
+
+\section{Integral coordinates in cyclic quartic fields}\label{sec:coord}
+
+Let \(B,C\) be positive integers such that \(D=B^2+C^2\) is squarefree.
+Let \(q\) be odd, positive, squarefree and coprime to \(D\), and suppose
+that \(q=1\) or \(C=1\). In the cyclic quartic parametrization
+of \cite{PPW}, write
+\[
+ R=\sqrt D,\qquad x=\sqrt{q(D+BR)},\qquad y=\sqrt{q(D-BR)}
+\]
+with positive square roots. For \(\varepsilon\in\{1,i\}\) put
+\(\alpha=\varepsilon x,\ \alpha'=\varepsilon y\) and \(K=\Q(\alpha)\).
+The integral bases of Hudson and Williams \cite{HW} imply the
+lattice inclusions below. We give a direct proof, since only the
+denominators of the coordinates will matter until \S\ref{sec:exact}.
+
+\begin{lemma}\label{lem:lattice}
+The field \(K\) is cyclic quartic with unique quadratic subfield
+\(\Q(R)\). It is totally real if \(\varepsilon=1\) and totally
+imaginary if \(\varepsilon=i\). The lattice
+\(\Lambda=\Z+\Z R+\Z\alpha+\Z\alpha'\) satisfies
+\begin{equation}\label{eq:lattice}
+ 4\OK\subseteq\Lambda\subseteq\OK,\qquad
+ D_K=\frac{256q^2D^3}{[\OK:\Lambda]^2}.
+\end{equation}
+The index is a power of two at most \(256\). In particular
+\(D_K\asymp q^2D^3\), and the isomorphism class of \(K\) determines
+both \(D\) and \(q\).
+\end{lemma}
+
+\begin{proof}
+Put \(A=\varepsilon^2q\). Then \(\alpha^2=A(D+BR)\) generates
+\(\Q(R)\). Its norm to \(\Q\) is \(A^2DC^2\), a nonsquare, so
+\(\alpha^2\) is not a square in \(\Q(R)\). Hence \([K:\Q]=4\).
+Since \(\alpha\alpha'=ACR\), the field \(K\) contains all four roots
+\(\pm\alpha,\pm\alpha'\) of the monic polynomial
+\[
+ X^4-2AD X^2+A^2DC^2.
+\]
+The automorphism \(\tau\) taking \(\alpha\) to \(\alpha'\) sends
+\(R\) to \(-R\) and \(\alpha'\) to \(-\alpha\). It has order four,
+and its square fixes \(\Q(R)\). The four roots give the asserted
+signatures and the integrality of the generators of \(\Lambda\).
+
+The trace pairing on \(1,R,\alpha,\alpha'\) is diagonal with entries
+\(4,4D,4AD,4AD\). Thus the four coefficients of \(4\beta\) for
+\(\beta\in\OK\) have denominators supported on primes dividing \(qD\).
+At such a prime \(p\), fix a valuation \(v\) of \(K\) with \(v(p)=1\).
+
+If \(p\mid D\), then \(B,C,q\) are units at \(p\). In the basis
+\(1,\alpha,R,R\alpha\) the valuations are respectively
+\(0,1/4,1/2,3/4\). Nonzero terms with rational coefficients have
+distinct valuations modulo \(\Z\), so the term of least valuation
+cannot cancel. If their sum is integral, every coefficient is
+therefore \(p\)-integral. The relation
+\(R\alpha=B\alpha+C\alpha'\), with \(C\) a unit, gives the same
+conclusion in the basis of \(\Lambda\). This includes \(p=2\) if
+\(D\) is even.
+
+If \(p\mid q\), then \(p\) is odd, \(C=1\) and \(p\nmid D\).
+Write \(\beta=a_0+b_0R+c_0\alpha+d_0\alpha'\). The trace pairing
+gives \(p\)-integrality of \(a_0,b_0\). Both \(D+BR\) and \(D-BR\)
+are units since their product is \(D\). Thus
+\(v(\alpha)=v(\alpha')=1/2\). Put \(t=c_0\alpha+d_0\alpha'\).
+Subtracting the constant and quadratic terms from \(\beta\) and
+\(\tau\beta\) shows that \(t\) and \(\tau t\) are integral at \(p\).
+Consequently both expressions
+\[
+ t/\alpha=c_0+d_0(R-B),\qquad
+ (\tau t)/\alpha'=c_0-d_0(R+B)
+\]
+have valuation at least \(-1/2\). Their difference is \(2Rd_0\).
+As \(2R\) is a unit and \(d_0\) is rational, \(d_0\) is \(p\)-integral.
+The first expression gives the same conclusion for \(c_0\).
+
+We have proved \(4\OK\subseteq\Lambda\). The index divides
+\([\tfrac14\Lambda:\Lambda]=4^4\), and the determinant of the trace
+pairing gives \eqref{eq:lattice}. The quadratic subfield determines
+its positive squarefree radicand \(D\). For odd \(p\),
+\(v_p(D_K)-3v_p(D)=2v_p(q)\), which determines the odd integer \(q\).
+\end{proof}
+
+For an integral generator \(\beta\), write
+\begin{equation}\label{eq:coord}
+ 4\beta=a+bR+c\alpha+d\alpha',\qquad a,b,c,d\in\Z,\quad(c,d)\ne(0,0).
+\end{equation}
+The four conjugates of \(4\beta\) are
+\begin{equation}\label{eq:four}
+ a+bR\pm\varepsilon(cx+dy),\qquad
+ a-bR\pm\varepsilon(cy-dx).
+\end{equation}
+Conversely, an integral element moved by \(\tau^2\) generates \(K\),
+since the only proper intermediate field is \(\Q(R)\).
+
+\section{Real cyclic fields from squarefree sums of two squares}\label{sec:gap}
+
+Take \(q=1,\ \varepsilon=1\), and write \(\rho=x,\ \sigma=y\). The
+two quantities that govern cancellation in \eqref{eq:four} are the
+difference \(T=\rho-\sigma\) and the defect \(E=2R-S\), where
+\(S=\rho+\sigma\). From \(S^2=2R(R+C)\) and \(ST=2BR\) we obtain
+\begin{equation}\label{eq:errors}
+ B\le T\le2B,\qquad
+ 0\le E=\frac{2R(R-C)}{2R+S}\le R-C\le B^2/R .
+\end{equation}
+
+\begin{proposition}\label{prop:product}
+If \(R\ge64B^2\), then
+\begin{equation}\label{eq:mainbound}
+ RB^2/576\le\MK\le36RB^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set \(A_0=\lfloor R\rfloor\). The integral element
+\(\gamma=A_0+R+\rho+\sigma\) is moved by \(\tau^2\). Its conjugates
+are \(A_0+R\pm S,\ A_0-R\pm T\). The first height is at most \(4R\).
+Since \(-1<A_0-R\le0\) and \(0\le E\le1\), the conjugate
+\(A_0+R-S=A_0-R+E\) has height one. Each remaining height is at
+most \(1+2B\le3B\). This gives the upper bound.
+
+Now let \(\beta\) be any integral generator, with coordinates
+as in \eqref{eq:coord}. Put
+\[
+ N=\max(|c|,|d|),\qquad u=c\rho+d\sigma,\qquad v=c\sigma-d\rho,
+\]
+and denote its scaled conjugates by
+\(w_1=a+bR+u,\ w_3=a+bR-u,\ w_2=a-bR+v,\ w_4=a-bR-v\).
+Applying \(\tau\) changes \((b,c,d)\) to \((-b,-d,c)\). We may
+therefore take \(|w_1|\) maximal without changing \(N\ge1\).
+As \(u^2+v^2=2R^2(c^2+d^2)\),
+\[
+ |w_1|^2\ge\tfrac14\sum_{j=1}^4 w_j^2
+       =a^2+R^2(b^2+c^2+d^2)\ge R^2N^2.
+\]
+Suppose \(M(\beta)<RB^2/576\). Dividing by \(h(w_1/4)\ge RN/4\)
+bounds the product of the three other heights by \(B^2/(144N)\).
+Each height is at least one, so
+\begin{equation}\label{eq:small}
+ N<B^2/144,\qquad
+ |w_j|<\eta=\frac{B^2}{36N}\quad(j=2,3,4).
+\end{equation}
+
+We record how a bound \(|w_2|,|w_3|,|w_4|\le\eta\) restricts the
+integer coefficients. Taking the half-sum and half-difference of
+\(w_2,w_4\) bounds \(|a-bR|\) and \(|v|\) by \(\eta\). Thus
+\(u=2bR+e\), where \(e=a-bR-w_3\) satisfies \(|e|\le2\eta\).
+Since \(|u|\le NS\le2NR\), we have \(|b|\le N+\eta/R\).
+Put \(t=N\eta/R\). Factoring \(u^2-4b^2R^2\) gives
+\[
+ \begin{aligned}
+ 2R^2|c^2+d^2-2b^2|
+ &\le |e|\,(2|u|+|e|)+v^2\\
+ &\le 2\eta(4NR+2\eta)+\eta^2\le R^2(8t+5t^2).
+ \end{aligned}
+\]
+For a second relation use \(2R^2(c+d)=Su-Tv\). Substitution of
+\(u=2bR+e\), together with \(S,T\le2R\), gives
+\[
+ |c+d-2b|\le |b|E/R+3\eta/R.
+\]
+Under \eqref{eq:small}, \(t\le1/2304\), so \(|b|\le2N\) and
+\(8t+5t^2<2\). Also \(2NB^2/R^2+3\eta/R<1\) by \eqref{eq:small}
+and \(R\ge64B^2\). Integrality forces
+\(c^2+d^2=2b^2\) and \(c+d=2b\). Hence
+\((c-d)^2=2(c^2+d^2)-(c+d)^2=0\), and \(c=d=b=k\ne0\).
+
+Write \(w=a-kR\). The three smaller scaled conjugates are now
+\(w-kT,\ w+kE,\ w+kT\). Their pairwise distances are at least
+\(|k|(T-E)\ge(63/64)|k|T\) by \eqref{eq:errors}. At most one has
+modulus less than \(|k|T/3\). The first height and two of the
+remaining heights therefore give
+\[
+ M(\beta)\ge\frac{RN}{4}\left(\frac{|k|T}{12}\right)^2
+            \ge\frac{RB^2}{576},
+\]
+a contradiction.
+\end{proof}
+
+\begin{remark}
+Individual conjugates can be arbitrarily small even for fixed
+\(B,C\). Indeed \(\sigma/\rho=(R-B)/C\) is irrational. Rational
+approximation gives integers \(c>0,d\) with
+\(0<|c\sigma-d\rho|\) arbitrarily small. The integral generator
+\(c\rho+d\sigma\) then has two conjugates tending to zero in modulus,
+while the other two grow without bound.
+\end{remark}
+
+\subsection{Squarefree sums of two squares}
+
+Let \(\pi(t)\) count the primes up to \(t\). We use
+\(\pi(t)\ll t/\log t\) and the elementary bound
+\begin{equation}\label{eq:s}
+ s=\sum_{\substack{j\ge3\\j\ {\rm odd}}}j^{-2}
+   =\frac{\pi^2}{8}-1<\frac{17}{72},\qquad s_5=s-\frac19 .
+\end{equation}
+A fixed residue class modulo an odd \(d\) occurs at most \(J/d+1\)
+times among \(J\) consecutive terms of a progression of step two.
+
+\begin{lemma}\label{lem:box}
+Let \(1\le U\le\sqrt Y\). For all sufficiently large \(Y\), a fixed
+positive proportion of the pairs
+\[
+ U\le B\le2U,\quad B\ {\rm even},\qquad
+ Y\le C\le2Y,\quad C\ {\rm odd}
+\]
+have \(B^2+C^2\) squarefree, uniformly in \(U\).
+\end{lemma}
+
+\begin{proof}
+Let \(H\) and \(J\) be the numbers of choices of \(B\) and \(C\).
+Counting integers in \([U/2,U]\) gives \(H\ge U/3\), and
+\(J=Y/2+O(1)\). The sum \(B^2+C^2\) is odd. If \(p^2\) divides it,
+then \(p\le3Y\). For \(p\nmid B\), the congruence
+\(C^2\equiv-B^2\bmod p\) requires \(p\ge5\) and has at most two
+roots. Each root is simple and lifts uniquely modulo \(p^2\).
+Summing over \(B,p\) excludes at most
+\(2s_5HJ+2H\pi(3Y)\) pairs.
+
+For \(p\mid B\), divisibility by \(p^2\) requires \(p\mid C\).
+There are at most \(U/p\) positive even multiples of \(p\) up to \(2U\).
+These primes exclude at most
+\[
+ \sum_{3\le p\le2U}\frac{U}{p}\left(\frac{J}{p}+1\right)
+ \le UJs+O(U\log(2U))
+\]
+pairs. The total excluded proportion is at most
+\(2s_5+3s+o(1)=5s-2/9+o(1)\), uniformly in \(U\). Its limit
+superior is at most \(23/24\) by \eqref{eq:s}.
+\end{proof}
+
+\subsection{Counting the fields}
+
+Fix \(1/6\le\theta\le1/3\) and set
+\[
+ \delta=(6\theta-1)/2,\qquad U=\max\{1,Y^\delta/32\}.
+\]
+Since \(0\le\delta\le1/2\), for large \(Y\) we have
+\(B\le\sqrt Y/16\) throughout the box. Thus \(Y\le R\le3Y\) and
+\(R\ge64B^2\). As \(0<R-C=B^2/(R+C)<1\), the integer \(D\)
+determines \(C=\lfloor\sqrt D\rfloor\) and then \(B\). By
+Lemma~\ref{lem:lattice}, distinct pairs give nonisomorphic fields.
+The same lemma and Proposition~\ref{prop:product} yield
+\[
+ D_K\asymp Y^6,\qquad \MK\asymp Y^{1+2\delta}=Y^{6\theta}.
+\]
+With \(Y=(Z/(256\cdot3^6))^{1/6}\), equation \eqref{eq:lattice}
+gives \(D_K\le Z\). Lemma~\ref{lem:box} supplies
+\(\gg UY\gg Y^{1+\delta}\asymp Z^{1/12+\theta/2}\) such fields.
+
+\section{Real cyclic fields with a varying squarefree factor}\label{sec:upper}
+
+We now fix \(C=1\), so \(D=B^2+1\), and vary the factor \(q\).
+Call \(q\) admissible if it is a positive odd squarefree integer
+coprime to \(D\). The following product identity will also be used
+for the imaginary cyclic fields in \S\ref{sec:imag}.
+
+\begin{lemma}\label{lem:norm}
+For \(D=B^2+1\) squarefree and \(q\) admissible, every integral
+generator \(\beta\) satisfies
+\[
+ M(\beta)\ge qR/16\quad(\varepsilon=1),\qquad
+ M(\beta)\ge q^2D/256\quad(\varepsilon=i).
+\]
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:four} put \(u=cx+dy,\ v=cy-dx\). Since \(xy=qR\)
+and \(x^2-y^2=2qBR\),
+\begin{equation}\label{eq:norm}
+ uv=qR(c^2-d^2-2Bcd),\qquad |uv|\ge qR .
+\end{equation}
+Indeed, if \(d\ne0\), vanishing of the integer factor would force
+\(c/d=B\pm R\). If \(d=0\), the factor is \(c^2\ne0\).
+In the real case the two pairs of conjugates of \(\beta\) in
+\eqref{eq:four} have absolute differences \(|u|/2\) and \(|v|/2\).
+Applying \(|z-z'|\le2h(z)h(z')\) to each pair gives
+\(M(\beta)\ge|uv|/16\). In the imaginary case the four absolute
+imaginary parts have product \(u^2v^2/256\), which also bounds
+\(M(\beta)\) from below.
+\end{proof}
+
+\begin{lemma}\label{lem:goodB}
+For large \(Y\) there are \(\gg Y\) integers \(B\in[Y,2Y]\) with
+\(D=B^2+1\) squarefree and
+\begin{equation}\label{eq:goodD}
+ \sum_{\substack{p\mid D\\p\ {\rm odd}}}\frac1p\le\frac12.
+\end{equation}
+For \(Y=1\) one may take \(B=1\).
+\end{lemma}
+
+\begin{proof}
+Write \(J\) for the number of integers in \([Y,2Y]\).
+The number \(B^2+1\) is never divisible by \(4\). For each of its
+odd prime divisors \(p\) we have \(p\ge5\), and the polynomial
+\(B^2+1\) has at most two roots modulo \(p\) or \(p^2\).
+Consequently at most \(2s_5J+2\pi(3Y)\) values of \(B\) fail
+squarefreeness. Summing the left side of \eqref{eq:goodD} over all
+\(B\) gives at most
+\[
+ \sum_{5\le p\le5Y^2}\frac2p\left(\frac{J}{p}+1\right)
+ \le 2s_5J+O(\log(2Y)).
+\]
+At most twice this many \(B\) violate \eqref{eq:goodD}. The combined
+excluded proportion is at most \(6s_5+o(1)<1\). When \(B=1\),
+\(D=2\) satisfies both conditions.
+\end{proof}
+
+\subsection{A generator with two bounded conjugates}
+
+For a generator of the form \(a+bR+x\), two conjugates are
+\(a-bR+y\) and \(a+bR-x\). Their difference up to sign is
+\(2bR-(x+y)\). As \((x+y)^2=2qR(R+1)\), this suggests taking \(q\)
+close to \(2Rb^2/(R+1)\). For a scale \(T\ge1\) and integers
+\(b\in[T,2T]\) put
+\begin{equation}\label{eq:moving}
+ \lambda=\frac{2R}{R+1},\qquad H=\frac{T}{100R},\qquad
+ I_b=(\lambda b^2,\lambda b^2+H] .
+\end{equation}
+Here \(1<\lambda<2\). If \(q\in I_b\) is admissible then
+\(q\asymp T^2\), and rationalizing gives
+\[
+ |x+y-2bR|\le\frac{2R(R+1)H}{2bR}<1 .
+\]
+Take \(a\) to be a nearest integer to \(bR-y\). The two conjugates
+above have moduli at most \(1/2\) and \(3/2\). Their partners have
+moduli \(O(T)\) and \(O(TR)\), since \(y^2=qR/(R+B)\) and
+\(x^2=qR(R+B)\). The element is integral and moved by \(\tau^2\).
+Combining its upper bound with Lemma~\ref{lem:norm} gives
+\begin{equation}\label{eq:realupper}
+ \MK\asymp qR .
+\end{equation}
+
+\subsection{Squarefree integers near a quadratic sequence}
+
+\begin{lemma}\label{lem:move}
+There is an absolute constant \(K_0\) with the following property.
+Suppose \(D=B^2+1\) is squarefree and satisfies \eqref{eq:goodD}.
+If \(T\ge K_0R^{3/2}\) and \(T\) is sufficiently large, the union
+of the intervals \(I_b\), \(T\le b\le2T\), contains
+\(\gg TH\) distinct admissible integers.
+\end{lemma}
+
+\begin{proof}
+There are \(J_b=H/2+O(1)\) odd integers in \(I_b\). Discard
+multiples of \(p^2\) for odd \(p\le H\) and multiples of the odd
+prime divisors of \(D\). By \eqref{eq:s} and \eqref{eq:goodD} this
+costs at most
+\[
+ (s+1/2)J_b+\pi(H)+O(\log(2D)).
+\]
+For \(K_0\ge1\), \(R\ll T^{2/3}\) and \(H\gg T^{1/3}\), so the
+last two terms are \(o(H)\) uniformly in \(b,R\). Since \(s+1/2<1\),
+there remain \(\gg TH\) pairs \((b,q)\).
+
+Consider the remaining prime squares, writing \(q=rp^2\in I_b\)
+with \(p>H\). If \(p\mid b\), there are \(O(\log T)\) choices for
+\(p\) for each \(b\), and the interval contains at most one multiple
+of each \(p^2\). This excludes \(O(T\log T)=o(TH)\) pairs.
+If \(p\nmid b\), the fraction \(p/b\) is reduced. For fixed
+\(r\ll T^2/H^2\), the definition of \(I_b\) gives
+\[
+ 0<\frac{p}{b}-\sqrt{\frac{\lambda}{r}}
+ \le\frac{H}{T^2\sqrt r}.
+\]
+Two distinct fractions of denominator at most \(2T\) differ by at
+least \(1/(4T^2)\). Each reduced fraction determines both \(p\)
+and \(b\). The number \(E_1\) of pairs excluded with \(p\nmid b\)
+therefore satisfies
+\[
+ E_1\ll\sum_{r\ll T^2/H^2}\left(1+\frac{H}{\sqrt r}\right)
+ \ll T^2/H^2+T\ll R^2+T .
+\]
+Since \(R^2/(TH)=100R^3/T^2\le100/K_0^2\), taking \(K_0\)
+sufficiently large and then \(T\) sufficiently large leaves
+\(\gg TH\) pairs. Consecutive left endpoints differ by more than
+\(2T>H\), so the surviving \(q\) are distinct.
+\end{proof}
+
+\subsection{The discriminant bound}
+
+Fix \(1/3\le\theta\le1/2\). For large \(W\) take
+\[
+ Y=W^{(1-2\theta)/4},\qquad T=\kappa W^{(6\theta-1)/8}
+\]
+with \(\kappa\ge3^{3/2}K_0\) fixed. Choose \(B\) by
+Lemma~\ref{lem:goodB}, taking \(B=1\) at \(\theta=1/2\).
+Here \(R\le3Y\), and \(6\theta-1\ge3(1-2\theta)\) ensures
+\(T\ge K_0R^{3/2}\) even at \(\theta=1/3\). For each \(B\),
+Lemma~\ref{lem:move} gives \(\gg T^2/Y\) admissible integers.
+Equations \eqref{eq:lattice} and \eqref{eq:realupper} give
+\[
+ D_K\asymp T^4Y^6\asymp W,\qquad \MK\asymp T^2Y\asymp W^\theta.
+\]
+The field determines \(q\) and \(D\), hence \(B=\sqrt{D-1}\).
+The \(\gg T^2\) pairs \((B,q)\) therefore give as many isomorphism
+classes. With \(W=Z/C_0\) for a sufficiently large absolute \(C_0\),
+their discriminants are at most \(Z\) and their number is
+\(\gg_\theta Z^{(6\theta-1)/4}\).
+
+\section{Totally imaginary cyclic fields}\label{sec:imag}
+
+Keep \(C=1\) and put \(\varepsilon=i\). The element \(ix\) itself
+has the required order of measure for every admissible \(q\).
+Indeed \(x^2\ge1\) and \(y^2=qR/(R+B)>1/2\), so
+\[
+ M(ix)=x^2\max(1,y^2)\le2x^2y^2=2q^2D .
+\]
+Together with Lemma~\ref{lem:norm} this gives \(\MK\asymp q^2D\).
+
+For \(1/3\le\theta\le1\) and large \(W\), put
+\[
+ Y=W^{(1-\theta)/4},\qquad U=W^{(3\theta-1)/4}.
+\]
+Choose \(B\) by Lemma~\ref{lem:goodB}, with \(B=1\) at \(\theta=1\).
+If \(\theta>1/3\), choose \(q\) among the \(J=U/2+O(1)\) odd
+integers in \([U,2U]\). At most
+\[
+ (s+1/2)J+O(\sqrt U+\log(2D))
+\]
+are inadmissible. The two terms in the main coefficient come from
+summing over \(p^2\) for odd primes \(p\le\sqrt{2U}\) and over
+the odd prime divisors of \(D\), respectively. The error is \(o(U)\)
+for fixed \(\theta>1/3\). At \(\theta=1/3\) we take \(q=1\).
+Throughout the interval we thus obtain
+\[
+ D_K\asymp U^2Y^6\asymp W,\qquad \MK\asymp U^2Y^2\asymp W^\theta .
+\]
+Again \(B,q\) are determined by the field, so there are
+\(\gg YU=W^{\theta/2}\) isomorphism classes. Taking \(W=Z/C_0\)
+as above proves the third row of Table~\ref{tab:counts}.
+
+\section{Biquadratic fields}\label{sec:bi}
+
+For the real and imaginary biquadratic fields we use the same
+three squarefree parameters \(\ell,m,n\), with
+\(m=\ell v^2+1\) and \(n=m+1\). The two offsets give the small
+conjugates in the real constructions. They also allow the sieve
+to count large square divisors without losing multiplicities.
+
+\subsection{Two consecutive squarefree values}
+
+\begin{lemma}\label{lem:bi}
+Fix \(0\le\rho\le1\). For large \(X\) set
+\begin{equation}\label{eq:rect}
+ L=3X^\rho,\qquad V=2X^{(1-\rho)/2},\qquad
+ m=\ell v^2+1,\quad n=\ell v^2+2 .
+\end{equation}
+There are \(\gg LV\) pairs \((\ell,v)\), with \(\ell\in[L,2L]\)
+odd and \(v\in[V,2V]\) even, for which \(\ell,m,n\) are squarefree
+and pairwise coprime.
+\end{lemma}
+
+\begin{proof}
+Coprimality follows from \(n-m=1\), \(m\equiv1\bmod\ell\),
+\(n\equiv2\bmod\ell\) and the oddness of \(\ell\). None of the
+three integers is divisible by \(4\). Put \(Z_0=\max(L,V)\)
+and \(P=Z_0\sqrt{\log Z_0}\), so that \(\pi(P)=o(Z_0)\).
+
+First remove the squares of odd primes \(p\le P\). If \(V\le L\),
+fix \(v\). When \(p\nmid v\), the three divisibility conditions on
+\(\ell,\ell v^2+1,\ell v^2+2\) exclude at most three classes of
+\(\ell\bmod p^2\). When \(p\mid v\), only \(p^2\mid\ell\) is
+possible. Thus among the \(J\asymp L=Z_0\) candidate values of
+\(\ell\), at most \(3sJ+3\pi(P)\) are lost for fixed \(v\). Since
+\(3s<1\), summing over even \(v\) leaves \(\gg LV\) pairs.
+This step includes every possible square divisor \(p^2\) of \(\ell\)
+with \(p\) prime.
+
+If \(V>L\), choose \(\ell\) squarefree first. For \(\rho>0\) the
+number excluded by all odd primes \(p\le\sqrt{2L}\) is at most
+\(sJ+\pi(\sqrt{2L})\), where \(J\asymp L\) counts the odd integers.
+For \(\rho=0\), \(L=3\) and \(\ell=3\) suffices. In either case
+there are \(\gg L\) choices. For each such \(\ell\), the congruences
+\(\ell v^2\equiv-i\bmod p^2\) for \(i=1,2\) have no roots if
+\(p\mid\ell\). Otherwise each has at most two roots, since the
+roots modulo \(p\) are simple. Among the \(J'\asymp V=Z_0\)
+even integers \(v\), at most \(4sJ'+4\pi(P)\) are lost. As
+\(4s<1\), there remain \(\gg LV\) pairs in this case as well.
+
+It remains to remove pairs for which \(p^2\mid\ell v^2+i\),
+\(i\in\{1,2\}\), for some \(p>P\). Write
+\[
+ rp^2=\ell v^2+i,\qquad 1\le r\le(8LV^2+2)/P^2 .
+\]
+For fixed \(\ell,r,i\), the fractions \(p/v\) satisfy
+\[
+ 0<\frac{p}{v}-\sqrt{\frac{\ell}{r}}
+ =\frac{i}{rv^2(p/v+\sqrt{\ell/r})}
+ \le\frac{2}{V^2\sqrt{\ell r}} .
+\]
+Distinct fractions differ by at least \(1/(4V^2)\), so there are at
+most \(1+8/\sqrt{\ell r}=O(1)\) possible values of \(p/v\).
+A given value determines \(v\) even when the fraction is unreduced,
+since \(v^2(r(p/v)^2-\ell)=i>0\). It then determines \(p\).
+The number \(E_2\) of pairs excluded by primes greater than \(P\)
+thus satisfies
+\[
+ E_2\ll L\frac{LV^2}{P^2}\le\frac{LV}{\log Z_0}=o(LV)
+\]
+after summing over \(\ell,r,i\) and using \(LV\le Z_0^2\).
+\end{proof}
+
+For the pairs in the lemma, \(1<\ell<m<n\),
+\(\ell\asymp X^\rho\), and \(m,n\asymp X\), with absolute comparison
+constants.
+
+\subsection{Quadratic subfields and conjugate differences}
+
+Let \(K=\Q(\sqrt A,\sqrt B)\), with signed squarefree \(A,B\) of
+independent square classes. Let \(C'\) be the signed squarefree
+representative of \(AB\). On the radicals \(\sqrt A,\sqrt B,\sqrt{C'}\),
+an embedding changes an even number of signs. The four sign patterns
+give absolute discriminant \(4^4|ABC'|\) for the lattice with basis
+\(1,\sqrt A,\sqrt B,\sqrt{C'}\).
+
+For any \(\beta\in\OK\), taking the four signed sums of its conjugates
+isolates each coordinate term of \(4\beta\). Each sum is integral.
+If \(t\in\Q\) and \(t\sqrt A\) is integral, then \(t^2A\in\Z\).
+Squarefreeness gives \(t\in\Z\). Applying this to the three radicals
+and using integrality of the rational coordinate shows that the
+lattice contains \(4\OK\). Its index in \(\OK\) is at most \(4^4\), so
+\begin{equation}\label{eq:bidisc}
+ D_K\asymp |ABC'|.
+\end{equation}
+An element with nonzero coefficients on two independent radicals is
+primitive, since no nonidentity sign change fixes it.
+
+For the real lower bound, take pairwise coprime positive squarefree
+\(a,b,c\) with \(b,c>1\), allowing \(a=1\). In
+\(K=\Q(\sqrt{ab},\sqrt{ac})\) write
+\[
+ 4\beta=z_0+z_1\sqrt{ab}+z_2\sqrt{ac}+z_3\sqrt{bc}.
+\]
+For a generator, \(z_2,z_3\) cannot both vanish. Pair conjugates
+of \(\beta\) that agree on \(\sqrt{ab}\). The product of the
+absolute differences within the two pairs is
+\[
+ \frac14\left|(z_2\sqrt{ac}+z_3\sqrt{bc})
+               (z_2\sqrt{ac}-z_3\sqrt{bc})\right|
+ =\frac{c}{4}|az_2^2-bz_3^2|\ge\frac c4 ,
+\]
+since \(a/b\) is not a rational square. Applying
+\(|z-z'|\le2h(z)h(z')\) to each pair yields
+\begin{equation}\label{eq:bilower}
+ \MK\ge c/16 .
+\end{equation}
+
+\subsection{Totally real biquadratic fields}
+
+For \(1/6\le\theta\le1/4\), set \(\rho=1/(2\theta)-2\) in
+Lemma~\ref{lem:bi}. Take
+\[
+ K=\Q(\sqrt{\ell m},\sqrt{\ell n}),\qquad
+ \gamma=m+v\sqrt{\ell m}+v\sqrt{\ell n}+\sqrt{mn}.
+\]
+The summands are \(m,\sqrt{(m-1)m},\sqrt{m^2-1},\sqrt{m(m+1)}\).
+Each radical differs from \(m\) by at most one. In each of the three
+conjugates with two minus signs, replacing all four magnitudes by
+\(m\) gives zero. Each of these conjugates therefore has modulus at
+most three. The all-positive conjugate is \(O(m)\). The element
+\(\gamma\) is an integral generator, so \eqref{eq:bilower} with
+\(c=n\) and \eqref{eq:bidisc} give
+\[
+ \MK\asymp X,\qquad D_K\asymp(\ell mn)^2\asymp X^{2(2+\rho)}.
+\]
+
+For \(1/4\le\theta\le1/2\), take \(\rho=1/(2\theta)-1\) and
+\[
+ K=\Q(\sqrt\ell,\sqrt m),\qquad \gamma=v\sqrt\ell+\sqrt m .
+\]
+The identity \(m-\ell v^2=1\) gives two conjugates of modulus
+\(1/(\sqrt m+v\sqrt\ell)\) and two of modulus at most \(2\sqrt m\).
+The lower bound \eqref{eq:bilower} with \(a=1,b=\ell,c=m\) now gives
+\[
+ \MK\asymp X,\qquad D_K\asymp(\ell m)^2\asymp X^{2(1+\rho)}.
+\]
+
+\subsection{Totally imaginary biquadratic fields}
+
+For \(1/4\le\theta\le1/2\), retain \(\rho=1/(2\theta)-1\) and take
+\[
+ K=\Q(\sqrt{-\ell},\sqrt{-m}),\qquad
+ \gamma=v\sqrt{-\ell}+\sqrt{-m}.
+\]
+The moduli of the conjugates agree with those in the preceding
+real construction. For the lower bound, write
+\(4\beta=z_0+z_1\sqrt{-\ell}+z_2\sqrt{-m}+z_3\sqrt{\ell m}\).
+For a generator, \(z_2\) or \(z_3\) is nonzero. The signed sum of the
+conjugates of \(\beta\) isolating that term has modulus at least
+\(\sqrt m\). One conjugate therefore has modulus at least \(\sqrt m/4\).
+Its complex conjugate, a distinct embedding, contributes the same
+height. Thus
+\[
+ \MK\asymp X,\qquad D_K\asymp X^{2(1+\rho)}.
+\]
+
+For \(1/2\le\theta\le1\), set \(\rho=1/\theta-1\) and take
+\[
+ K=\Q(\sqrt\ell,\sqrt{-m}),\qquad \gamma=\sqrt\ell+\sqrt{-m}.
+\]
+Every conjugate of \(\gamma\) has squared modulus \(\ell+m\), giving
+\(M(\gamma)=(\ell+m)^2\). Now write
+\(4\beta=z_0+z_1\sqrt\ell+(z_2+z_3\sqrt\ell)\sqrt{-m}\).
+For a generator \((z_2,z_3)\ne(0,0)\). The absolute imaginary
+parts of its conjugates have product
+\[
+ \frac{m^2}{256}(z_2^2-\ell z_3^2)^2\ge\frac{m^2}{256},
+\]
+since \(\ell>1\) is squarefree. Hence
+\(\MK\asymp X^2\) and \(D_K\asymp X^{2(1+\rho)}\).
+
+\subsection{Counting isomorphism classes}
+
+The three quadratic subfields determine an unordered triple of
+signed squarefree radicands. In the first real construction the
+radicands are \(\ell m,\ell n,mn\). Their pairwise greatest common
+divisors, sorted in increasing order, recover \(\ell,m,n\).
+In the other three constructions, the two smallest absolute
+radicands are \(\ell,m\) in that order. In all four cases
+\(m-1=\ell v^2\) recovers \(v>0\). Lemma~\ref{lem:bi} therefore gives
+\(\gg LV\asymp X^{(1+\rho)/2}\) pairwise nonisomorphic fields.
+
+Write \(D_K\asymp X^A\). In the first real construction \(A=2(2+\rho)\),
+and in the other three \(A=2(1+\rho)\). The chosen value of \(\rho\)
+gives \(\MK\asymp D_K^\theta\) in each case. Taking
+\(X=(Z/C_0)^{1/A}\) with \(C_0\) sufficiently large and absolute
+gives \(D_K\le Z\) and count exponent
+\[
+ \frac{1+\rho}{2A}=
+ \begin{cases}
+ (1-2\theta)/4 &\text{in the first real construction},\\
+ 1/4 &\text{in the other three constructions}.
+ \end{cases}
+\]
+The scale factors in all the families are absolute. Since
+\(0\le\rho\le1\) here and \(0<\theta\le1\) throughout, the comparison
+constants in \eqref{eq:comparison} can be chosen uniformly across
+the six rows. This proves Theorem~\ref{thm:main}.\hfill\(\square\)
+
+\newpage
+\section{The minimizing generator in the real cyclic family}\label{sec:exact}
+
+We use the notation of \S\ref{sec:gap}, with \(q=1\) and \(\varepsilon=1\).
+
+\begin{theorem}\label{thm:exact}
+Suppose \(B\) is even, \(C\) is odd, \(D=B^2+C^2\) is squarefree
+and \(R=\sqrt D\ge64B^2\). Set \(g=1\) if \(4\mid B\) and
+\(g=2\) if \(B\equiv2\pmod4\).
+For all sufficiently large \(B\), uniformly in \(C\), the unique
+minimizing integral generator up to sign and Galois conjugacy is
+\begin{equation}\label{eq:minimizer}
+ \gamma_* = 1+\frac{g}{4}(C+R+\rho+\sigma).
+\end{equation}
+In particular,
+\[
+ \MK=\left(\frac{g^3}{16}+O(B^{-2})\right)RB^2.
+\]
+\end{theorem}
+
+\begin{proof}
+We first find an integral element with measure small enough to force
+the coefficients of a minimizer onto the line \(b=c=d\).
+For integers \(a,k\) with \(k>0\), the integral bases in
+\cite{HW,PPW}
+give
+\begin{equation}\label{eq:residue}
+ \frac{a+k(R+\rho+\sigma)}4\in\OK
+ \quad\Longleftrightarrow\quad g\mid k,\quad a\equiv Ck\pmod4 .
+\end{equation}
+Indeed, when \(4\mid B\), substituting the three equal coefficients
+gives \(a\equiv k\bmod4\) for \(C\equiv1\bmod4\) and
+\(a\equiv3k\bmod4\) for \(C\equiv3\bmod4\). When \(B\equiv2\bmod4\),
+the half-integral basis gives \(2\mid k\) and \(a\equiv k\bmod4\).
+For even \(k\) and odd \(C\) this is \(a\equiv Ck\bmod4\).
+Every integral element in \eqref{eq:residue} is moved by \(\tau^2\).
+
+Take \(k=g,\ a=gC\), and write \(d_0=g(R-C)\). The four scaled
+conjugates of this element are
+\[
+ g(4R-E)-d_0,\qquad -d_0-gT,\qquad -d_0+gE,\qquad -d_0+gT .
+\]
+Here \(0<d_0\le1/32\) and \(0\le gE\le d_0\). Also
+\(T=2BR/(2R-E)=B+O(B^{-1})\) by \eqref{eq:errors} and \(R\ge64B^2\).
+After division by four, the third conjugate has height one and the
+first has height \(gR+O(1)\). For large \(B\) the product of the
+other two heights is \((g^2T^2-d_0^2)/16=g^2B^2/16+O(1)\).
+Consequently, uniformly in \(C\),
+\begin{equation}\label{eq:trial}
+ \MK\le\left(\frac{g^3}{16}+O(B^{-2})\right)RB^2
+       \le\frac{9}{16}RB^2
+\end{equation}
+for sufficiently large \(B\).
+
+Let \(\beta\) be a minimizer. Choose its conjugate with
+\(|w_1|\) maximal and put \(N=\max(|c|,|d|)\), as in
+Proposition~\ref{prop:product}. Dividing \eqref{eq:trial} by
+\(h(w_1/4)\ge RN/4\) gives
+\[
+ 1\le N\le9B^2/4,\qquad |w_j|\le\eta=9B^2/N\quad(j=2,3,4).
+\]
+In the two coefficient estimates in the proof of that proposition
+we now have \(t=N\eta/R\le9/64\) and \(|b|\le N+\eta/R\le2N\).
+In particular,
+\[
+ \begin{aligned}
+ 2|c^2+d^2-2b^2|&\le8t+5t^2<2,\\
+ |c+d-2b|&\le 2NB^2/R^2+3\eta/R
+        \le 9/(2\cdot64^2)+27/64<1 .
+ \end{aligned}
+\]
+Both integer differences vanish, so \(c=d=b=k\). Changing the
+overall sign if necessary gives \(k>0\), and \eqref{eq:residue}
+implies \(g\mid k\).
+
+With \(w=a-kR\), the four scaled conjugates are
+\[
+ w+k(4R-E),\qquad w-kT,\qquad w+kE,\qquad w+kT .
+\]
+The first has modulus at least \(Rk\). The last three are separated
+by at least \(k(T-E)\ge kB/2\), so two have modulus at least \(kB/4\).
+Their heights and the first height give
+\[
+ (9/16)RB^2\ge M(\beta)\ge(Rk/4)(kB/16)^2,\qquad k^3\le576 .
+\]
+Thus \(k\le8\). After division by the same three height factors,
+the fourth height is at most \(576/k^3\). In particular, one of
+\(w+kE,\ w-kT,\ w+kT\) is bounded by an absolute constant in modulus.
+
+If \(w+kE=O(1)\), then \(w=O(1)\), since \(E\le1\). The first
+height is \(kR+O(1)\), and the heights from \(w\pm kT\) have product
+\((k^2T^2-w^2)/16=k^2B^2/16+O(1)\). This gives
+\begin{equation}\label{eq:center}
+ \frac{M(\beta)}{RB^2}
+   =\left(\frac{k^3}{16}+O(B^{-2})\right)h\bigl((w+kE)/4\bigr).
+\end{equation}
+If instead \(w-kT\) or \(w+kT\) is \(O(1)\), the first height is
+\(kR+O(B)\). Of the other three scaled conjugates, two then have
+moduli \(kB+O(1)\) and \(2kB+O(1)\). Hence in this case
+\(M(\beta)/(RB^2)\ge k^3/8-O(B^{-1})\).
+
+Since \(k\) is a positive multiple of \(g\) and \(k\le8\),
+comparison with \eqref{eq:trial} excludes the latter case for
+large \(B\) and forces \(k=g\) in \eqref{eq:center}. Moreover
+\(|w+kE|\ge5\) would multiply the main term in \eqref{eq:center}
+by at least \(5/4\), again contradicting \eqref{eq:trial}.
+
+It remains to distinguish three translates on the line \(k=g\). Put
+\[
+ \begin{aligned}
+ d_*&=k(R-C), & u_*&=k(R-C-E)=d_*\frac{S}{2R+S},\\
+ L_*&=k(4R-E)-d_*, & F_*&=k^2T^2 .
+ \end{aligned}
+\]
+We have \(0<d_*<1\) and \(d_*/3\le u_*<d_*\), since \(S\ge R\).
+Also \(R-C=B^2/(R+C)\) gives \(u_*\ge B^2/(6R)\).
+By \eqref{eq:residue}, \(a=kC+j\) with \(j\in4\Z\).
+The inequality \(|w+kE|=|j-u_*|<5\) leaves \(j=-4,0,4\).
+The measures \(M_j\) of these three generators satisfy
+\[
+ 64M_j=(L_*+j)\bigl(F_*-(j-d_*)^2\bigr)
+                \max\{1,|j-u_*|/4\}.
+\]
+Indeed, for large \(B\) the first and the two conjugates corresponding
+to \(w\pm kT\) all have modulus greater than one after division by four.
+The central height is one at both \(j=0\) and \(j=4\), giving
+\[
+ 64(M_0-M_4)=L_*(16-8d_*)-4\bigl(F_*-(4-d_*)^2\bigr)>0 .
+\]
+Here \(L_*\ge3R,\ F_*\le16B^2\) and \(R\ge64B^2\).
+For the other comparison,
+\[
+ \frac{M_{-4}}{M_4}
+ =\left(1+\frac{u_*}{4}\right)
+  \left(1-\frac{8}{L_*+4}\right)
+  \left(1-\frac{16d_*}{F_*-(4-d_*)^2}\right).
+\]
+Since \(1/R\le6u_*/B^2,\ d_*\le3u_*\), and
+\(F_*-(4-d_*)^2\ge B^2/2\) for large \(B\),
+\[
+ \frac{8}{L_*+4}+\frac{16d_*}{F_*-(4-d_*)^2}
+ \le\frac{112u_*}{B^2}.
+\]
+For \(B\ge24\) this last quantity is less than \(u_*/5\).
+The ratio is therefore greater than
+\((1+u_*/4)(1-u_*/5)=1+u_*(1-u_*)/20>1\).
+The strict inequality holds however small \(u_*\) is.
+Thus \(j=4\) is the unique minimizing translate and gives
+\eqref{eq:minimizer}. Its central height is one, so \eqref{eq:center}
+also gives the asserted asymptotic formula.
+\end{proof}
+
+For each fixed \(1/6<\theta\le1/3\), \(B\) tends to infinity in the
+boxes of \S\ref{sec:gap}. Theorem~\ref{thm:exact} therefore identifies
+the minimizer for every field in those boxes once \(Y\) is large
+enough.
+
+\clearpage
+\pdfbookmark[1]{Formalized results}{formalized}
+\section*{Formalized results}
+
+The accompanying Lean formalization proves the two height inequalities
+in Proposition~\ref{prop:product} over a linearly ordered field,
+assuming \(B\ge1,\ R\ge64B^2\) and nonnegative \(\rho,\sigma\) with
+\(\rho^2=R^2+BR,\ \sigma^2=R^2-BR\). The lower bound applies to the
+four scaled coordinates in \eqref{eq:four} for arbitrary \(a\) in
+the ordered field and integers \(b,c,d\) with \((c,d)\ne(0,0)\).
+The upper bound applies directly to the four conjugate expressions
+of the comparison element for any \(R-1\le A_0\le R\).
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Lean file & Declaration & Result\\
+\midrule
+\texttt{Raw88.lean}      & \texttt{radicalHeight} & Lower height bound in \eqref{eq:mainbound}\\
+\texttt{Upper88.lean}    & \texttt{upperRadical}  & Upper height bound in \eqref{eq:mainbound}\\
+\texttt{Transfer88.lean} & \texttt{normProduct}   & Product identity in \eqref{eq:norm}\\
+\texttt{Transfer88.lean} & \texttt{pack}          & Spacing for fixed \(r\) in Lemma~\ref{lem:move}\\
+\texttt{Min88b.lean}     & \texttt{actualLine}    & Reduction to \(b=c=d\) in a restricted range\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The last declaration assumes that the first height is maximal,
+that the product of the heights is at most \(36RB^2\), and that
+\(R\ge(192B)^2\). In Theorem~\ref{thm:exact} the sharper estimate
+\eqref{eq:trial} gives the line reduction for \(R\ge64B^2\) and
+sufficiently large \(B\). The proofs of Theorems~\ref{thm:main}
+and~\ref{thm:exact} rely on hand arguments for this extension, the
+comparison of translates, the passage from coordinates to number
+fields, the squarefree sieves, and the field counts.
+
+\pdfbookmark[1]{References}{bibliography}
+\begin{thebibliography}{9}
+\hyphenpenalty=10000
+\bibitem{Granville}
+Andrew Granville,
+\emph{ABC allows us to count squarefrees},
+International Mathematics Research Notices \textbf{1998}, no.~19,
+991--1009.
+\href{https://doi.org/10.1155/S1073792898000592}{doi:10.1155/S1073792898000592}.
+
+\bibitem{HW}
+R.~H. Hudson and K.~S. Williams,
+\emph{The integers of a cyclic quartic field},
+Rocky Mountain Journal of Mathematics \textbf{20} (1990), no.~1,
+145--150.
+\href{https://doi.org/10.1216/rmjm/1181073167}{doi:10.1216/rmjm/1181073167}.
+
+\bibitem{OAI}
+OpenAI,
+\href{https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026/manuscript.pdf}{\emph{Squarefree values of quartics and power-free values of polynomials}},
+preprint, 24 September 2026.
+
+\bibitem{PPW}
+Bishnu Paudel, Kathleen Petersen and Haiyang Wang,
+\emph{Minimal Mahler measure in quartic Galois number fields},
+\href{https://arxiv.org/abs/2510.00295v1}{arXiv:2510.00295v1} (2025).
+Published in
+Illinois Journal of Mathematics \textbf{70} (2026), no.~2, 345--383.
+\href{https://doi.org/10.1215/00192082-12554020}{doi:10.1215/00192082-12554020}.
+\end{thebibliography}
+
+\pdfbookmark[1]{Acknowledgments}{acknowledgments}
+\section*{Acknowledgments}
+
+This work is part of the KAMUI Decision AI project at
+\href{https://kamuitranslator.com/}{Kamui Translator}. AI systems
+assisted with the development and review of proofs, the Lean
+formalization, and the writing of the manuscript.
+
+\end{document}

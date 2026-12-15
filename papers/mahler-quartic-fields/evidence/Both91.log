@@ -1,0 +1,282 @@
+K91.theorem1.{u_1} {κ : Type u_1} {P Q U V : κ → Prop} {D : κ → ℝ} {H : κ → Set ℝ} (z : K91.Literature P Q U V D H) :
+  K91.Table P Q U V D H
+'K91.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine91.radical_theorem9 {B C : ℕ} (ppw : Nine91.PPW ↥(Nine91.Radical B C)) (bp : 4096 ≤ B) (be : B % 2 = 0)
+  (co : C % 2 = 1) (sf : Box90.free (B ^ 2 + C ^ 2)) (rg : 64 * ↑B ^ 2 ≤ Nine91.R B C) :
+  ∃ F, F.place = Nine91.inclusion (Nine91.rho B C) ∧ F.p = Nine91.generator (Nine91.rho B C) ∧ Nine91.Result F
+'Nine91.radical_theorem9' depends on axioms: [propext, Classical.choice, Quot.sound]
+def K91.Table.{u_1} : {κ : Type u_1} →
+  (κ → Prop) → (κ → Prop) → (κ → Prop) → (κ → Prop) → (κ → ℝ) → (κ → Set ℝ) → Prop :=
+fun {κ} P Q U V D H =>
+  ∃ c₀ c₁,
+    0 < c₀ ∧
+      0 < c₁ ∧
+        K91.conclusion P D H (1 / 6) (1 / 3) (fun t => 1 / 12 + t / 2) c₀ c₁ ∧
+          K91.conclusion P D H (1 / 3) (1 / 2) (fun t => (6 * t - 1) / 4) c₀ c₁ ∧
+            K91.conclusion Q D H (1 / 3) 1 (fun t => t / 2) c₀ c₁ ∧
+              K91.conclusion U D H (1 / 6) (1 / 4) (fun t => (1 - 2 * t) / 4) c₀ c₁ ∧
+                K91.conclusion U D H (1 / 4) (1 / 2) (fun x => 1 / 4) c₀ c₁ ∧
+                  K91.conclusion V D H (1 / 4) 1 (fun x => 1 / 4) c₀ c₁
+def K91.conclusion.{u_1} : {κ : Type u_1} → (κ → Prop) → (κ → ℝ) → (κ → Set ℝ) → ℝ → ℝ → (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun {κ} P D H l u e c₀ c₁ =>
+  ∀ (t : ℝ),
+    l ≤ t →
+      t ≤ u →
+        ∃ c,
+          0 < c ∧
+            ∀ᶠ (Z : ℝ) in Filter.atTop,
+              ∃ S,
+                c * Z ^ e t ≤ ↑S.card ∧
+                  ∀ i ∈ S, P i ∧ D i ≤ Z ∧ ∃ m, IsLeast (H i) m ∧ c₀ * D i ^ t ≤ m ∧ m ≤ c₁ * D i ^ t
+structure K91.Literature.{u_1} {κ : Type u_1} (P Q U V : κ → Prop) (D : κ → ℝ) (H : κ → Set ℝ) : Type (max 1 u_1)
+number of parameters: 7
+fields:
+  K91.Literature.disc_nonneg : ∀ (i : κ), 0 ≤ D i
+  K91.Literature.label : ℕ × ℕ → κ
+  K91.Literature.first : K91.FirstData { fieldOf := self.label, typeOK := P, disc := D, heights := H }
+  K91.Literature.realC : K91.PPW91 P D H false
+  K91.Literature.imagC : K91.PPW91 Q D H true
+  K91.Literature.realB₁ : K91.BiPPW U D H K91.Shape.low
+  K91.Literature.realB₂ : K91.BiPPW U D H K91.Shape.high
+  K91.Literature.imagB₁ : K91.BiPPW V D H K91.Shape.neg
+  K91.Literature.imagB₂ : K91.BiPPW V D H K91.Shape.mixed
+constructor:
+  K91.Literature.mk.{u_1} {κ : Type u_1} {P Q U V : κ → Prop} {D : κ → ℝ} {H : κ → Set ℝ}
+    (disc_nonneg : ∀ (i : κ), 0 ≤ D i) (label : ℕ × ℕ → κ)
+    (first : K91.FirstData { fieldOf := label, typeOK := P, disc := D, heights := H }) (realC : K91.PPW91 P D H false)
+    (imagC : K91.PPW91 Q D H true) (realB₁ : K91.BiPPW U D H K91.Shape.low) (realB₂ : K91.BiPPW U D H K91.Shape.high)
+    (imagB₁ : K91.BiPPW V D H K91.Shape.neg) (imagB₂ : K91.BiPPW V D H K91.Shape.mixed) : K91.Literature P Q U V D H
+structure K91.FirstData.{u_2} {κ : Type u_2} (m : Box90.Model κ) : Prop
+number of parameters: 2
+fields:
+  K91.FirstData.realCyclic : ∀ (x : ℕ × ℕ), Box90.admiss x → m.typeOK (m.fieldOf x)
+  K91.FirstData.uniqueParam : ∀ (x w : ℕ × ℕ), Box90.admiss x → Box90.admiss w → m.fieldOf x = m.fieldOf w → x = w
+  K91.FirstData.discriminantFormula : ∀ (x : ℕ × ℕ),
+      Box90.admiss x → m.disc (m.fieldOf x) = (if (1 + x.1) % 4 = 3 then 16 else 1) * ↑(Box90.rad x) ^ 3
+  K91.FirstData.representative : ∀ (x : ℕ × ℕ),
+      Box90.admiss x →
+        ∃ L x_1, ∃ (x_2 : CharZero L), Nonempty (Nine91.Data x.1 x.2 L) ∧ m.heights (m.fieldOf x) = K91.firstValues L
+constructor:
+  K91.FirstData.mk.{u_2} {κ : Type u_2} {m : Box90.Model κ}
+    (realCyclic : ∀ (x : ℕ × ℕ), Box90.admiss x → m.typeOK (m.fieldOf x))
+    (uniqueParam : ∀ (x w : ℕ × ℕ), Box90.admiss x → Box90.admiss w → m.fieldOf x = m.fieldOf w → x = w)
+    (discriminantFormula :
+      ∀ (x : ℕ × ℕ), Box90.admiss x → m.disc (m.fieldOf x) = (if (1 + x.1) % 4 = 3 then 16 else 1) * ↑(Box90.rad x) ^ 3)
+    (representative :
+      ∀ (x : ℕ × ℕ),
+        Box90.admiss x →
+          ∃ L x_1,
+            ∃ (x_2 : CharZero L), Nonempty (Nine91.Data x.1 x.2 L) ∧ m.heights (m.fieldOf x) = K91.firstValues L) :
+    K91.FirstData m
+structure K91.PPW91.{u_1} {κ : Type u_1} (P : κ → Prop) (D : κ → ℝ) (heights : κ → Set ℝ) (imag : Bool) :
+  Type (max 1 u_1)
+number of parameters: 5
+fields:
+  K91.PPW91.field : ℕ × ℕ → κ
+  K91.PPW91.cyclic : ∀ (B q : ℕ), 1 ≤ B → Box90.free (B ^ 2 + 1) → K91.OKq B q → P (self.field (B, q))
+  K91.PPW91.uniqueParam : ∀ (B q b r : ℕ),
+      1 ≤ B →
+        Box90.free (B ^ 2 + 1) →
+          K91.OKq B q →
+            1 ≤ b →
+              Box90.free (b ^ 2 + 1) →
+                K91.OKq b r → self.field (B, q) = self.field (b, r) → K91.cyA91 imag q = K91.cyA91 imag r ∧ B = b
+  K91.PPW91.discriminant : ∀ (B q : ℕ),
+      1 ≤ B →
+        Box90.free (B ^ 2 + 1) →
+          K91.OKq B q →
+            D (self.field (B, q)) = K91.cyCoeff91 B (K91.cyA91 imag q) * ↑(K91.cyA91 imag q) ^ 2 * (↑B ^ 2 + 1) ^ 3
+  K91.PPW91.chart : (B q : ℕ) →
+      1 ≤ B → Box90.free (B ^ 2 + 1) → K91.OKq B q → K91.PPWChart91 B q imag (heights (self.field (B, q)))
+constructor:
+  K91.PPW91.mk.{u_1} {κ : Type u_1} {P : κ → Prop} {D : κ → ℝ} {heights : κ → Set ℝ} {imag : Bool} (field : ℕ × ℕ → κ)
+    (cyclic : ∀ (B q : ℕ), 1 ≤ B → Box90.free (B ^ 2 + 1) → K91.OKq B q → P (field (B, q)))
+    (uniqueParam :
+      ∀ (B q b r : ℕ),
+        1 ≤ B →
+          Box90.free (B ^ 2 + 1) →
+            K91.OKq B q →
+              1 ≤ b →
+                Box90.free (b ^ 2 + 1) →
+                  K91.OKq b r → field (B, q) = field (b, r) → K91.cyA91 imag q = K91.cyA91 imag r ∧ B = b)
+    (discriminant :
+      ∀ (B q : ℕ),
+        1 ≤ B →
+          Box90.free (B ^ 2 + 1) →
+            K91.OKq B q →
+              D (field (B, q)) = K91.cyCoeff91 B (K91.cyA91 imag q) * ↑(K91.cyA91 imag q) ^ 2 * (↑B ^ 2 + 1) ^ 3)
+    (chart :
+      (B q : ℕ) → 1 ≤ B → Box90.free (B ^ 2 + 1) → K91.OKq B q → K91.PPWChart91 B q imag (heights (field (B, q)))) :
+    K91.PPW91 P D heights imag
+structure K91.PPWChart91 (B q : ℕ) (imag : Bool) (H : Set ℝ) : Type 1
+number of parameters: 4
+fields:
+  K91.PPWChart91.K : Type
+  K91.PPWChart91.instField : Field self.K
+  K91.PPWChart91.instAlg : Algebra ℚ self.K
+  K91.PPWChart91.E : self.K →ₐ[ℚ] ℂ
+  K91.PPWChart91.tau : Gal(self.K/ℚ)
+  K91.PPWChart91.quad : IntermediateField ℚ self.K
+  K91.PPWChart91.proper : self.quad ≠ ⊤
+  K91.PPWChart91.maximal : ∀ (L : IntermediateField ℚ self.K), L ≠ ⊤ → L ≤ self.quad
+  K91.PPWChart91.fixed : ∀ (z : self.K), z ∈ self.quad ↔ self.tau (self.tau z) = z
+  K91.PPWChart91.coord : K91.CyVec91 → self.K
+  K91.PPWChart91.unique : Function.Injective self.coord
+  K91.PPWChart91.action : ∀ (v : K91.CyVec91), self.tau (self.coord v) = self.coord (K91.cyMove91 v)
+  K91.PPWChart91.embedding : ∀ (a b c d : ℤ),
+      self.E (self.coord (a, b, c, d)) =
+        K91.cyEmbed91 imag (↑a + ↑b * K91.cyR91 B) (↑c * K91.cyX91 B q + ↑d * K91.cyY91 B q)
+  K91.PPWChart91.integralBasis : ∀ (z : self.K),
+      IsIntegral ℤ z ↔ ∃ u v w t, z = self.coord (K91.cyBasis91 B (K91.cyA91 imag q) u v w t)
+  K91.PPWChart91.heightDef : H = {h | ∃ z, IsIntegral ℤ z ∧ ℚ⟮z⟯ = ⊤ ∧ h = K91.cyOrbit91 self.E self.tau z}
+constructor:
+  K91.PPWChart91.mk {B q : ℕ} {imag : Bool} {H : Set ℝ} (K : Type) [instField : Field K] [instAlg : Algebra ℚ K]
+    (E : K →ₐ[ℚ] ℂ) (tau : Gal(K/ℚ)) (quad : IntermediateField ℚ K) (proper : quad ≠ ⊤)
+    (maximal : ∀ (L : IntermediateField ℚ K), L ≠ ⊤ → L ≤ quad) (fixed : ∀ (z : K), z ∈ quad ↔ tau (tau z) = z)
+    (coord : K91.CyVec91 → K) (unique : Function.Injective coord)
+    (action : ∀ (v : K91.CyVec91), tau (coord v) = coord (K91.cyMove91 v))
+    (embedding :
+      ∀ (a b c d : ℤ),
+        E (coord (a, b, c, d)) = K91.cyEmbed91 imag (↑a + ↑b * K91.cyR91 B) (↑c * K91.cyX91 B q + ↑d * K91.cyY91 B q))
+    (integralBasis : ∀ (z : K), IsIntegral ℤ z ↔ ∃ u v w t, z = coord (K91.cyBasis91 B (K91.cyA91 imag q) u v w t))
+    (heightDef : H = {h | ∃ z, IsIntegral ℤ z ∧ ℚ⟮z⟯ = ⊤ ∧ h = K91.cyOrbit91 E tau z}) : K91.PPWChart91 B q imag H
+structure K91.BiPPW.{u_1} {κ : Type u_1} (P : κ → Prop) (D : κ → ℝ) (heights : κ → Set ℝ) (s : K91.Shape) : Type u_1
+number of parameters: 5
+fields:
+  K91.BiPPW.field : ℕ → ℕ → ℕ → κ
+  K91.BiPPW.quad : κ → Finset ℕ
+  K91.BiPPW.classify : ∀ (A B C : ℕ),
+      1 < A →
+        A < B →
+          B < C →
+            Squarefree A →
+              Squarefree B →
+                Squarefree C →
+                  A * B = C * A.gcd B ^ 2 →
+                    P (self.field A B C) ∧
+                      self.quad (self.field A B C) = {A, B, C} ∧
+                        (∃ k, (k = 1 ∨ k = 16 ∨ k = 64) ∧ D (self.field A B C) = k * ↑A * ↑B * ↑C) ∧
+                          ∃ K x, ∃ (x_1 : CharZero K), ∃ F, F.Placed s A B C ∧ heights (self.field A B C) = F.values
+constructor:
+  K91.BiPPW.mk.{u_1} {κ : Type u_1} {P : κ → Prop} {D : κ → ℝ} {heights : κ → Set ℝ} {s : K91.Shape}
+    (field : ℕ → ℕ → ℕ → κ) (quad : κ → Finset ℕ)
+    (classify :
+      ∀ (A B C : ℕ),
+        1 < A →
+          A < B →
+            B < C →
+              Squarefree A →
+                Squarefree B →
+                  Squarefree C →
+                    A * B = C * A.gcd B ^ 2 →
+                      P (field A B C) ∧
+                        quad (field A B C) = {A, B, C} ∧
+                          (∃ k, (k = 1 ∨ k = 16 ∨ k = 64) ∧ D (field A B C) = k * ↑A * ↑B * ↑C) ∧
+                            ∃ K x, ∃ (x_1 : CharZero K), ∃ F, F.Placed s A B C ∧ heights (field A B C) = F.values) :
+    K91.BiPPW P D heights s
+structure K91.BiFrame (K : Type) [Field K] [CharZero K] : Type
+number of parameters: 3
+fields:
+  K91.BiFrame.x : K
+  K91.BiFrame.y : K
+  K91.BiFrame.z : K
+  K91.BiFrame.place : K →+* ℂ
+  K91.BiFrame.X : K →+* K
+  K91.BiFrame.Y : K →+* K
+  K91.BiFrame.Z : K →+* K
+  K91.BiFrame.Xx : self.X self.x = self.x
+  K91.BiFrame.Xy : self.X self.y = -self.y
+  K91.BiFrame.Xz : self.X self.z = -self.z
+  K91.BiFrame.Yx : self.Y self.x = -self.x
+  K91.BiFrame.Yy : self.Y self.y = self.y
+  K91.BiFrame.Yz : self.Y self.z = -self.z
+  K91.BiFrame.Zx : self.Z self.x = -self.x
+  K91.BiFrame.Zy : self.Z self.y = -self.y
+  K91.BiFrame.Zz : self.Z self.z = self.z
+  K91.BiFrame.proper : ∀ (L : Subfield K),
+      (∃ u, u ∉ L) → (∀ t ∈ L, self.X t = t) ∨ (∀ t ∈ L, self.Y t = t) ∨ ∀ t ∈ L, self.Z t = t
+  K91.BiFrame.integers : ∀ (t : K),
+      IsIntegral ℤ t →
+        ∃ a b c d e, (e = 2 ∨ e = 4) ∧ t = K91.biLin self.x self.y self.z (↑a / ↑e) (↑b / ↑e) (↑c / ↑e) (↑d / ↑e)
+constructor:
+  K91.BiFrame.mk {K : Type} [Field K] [CharZero K] (x y z : K) (place : K →+* ℂ) (X Y Z : K →+* K) (Xx : X x = x)
+    (Xy : X y = -y) (Xz : X z = -z) (Yx : Y x = -x) (Yy : Y y = y) (Yz : Y z = -z) (Zx : Z x = -x) (Zy : Z y = -y)
+    (Zz : Z z = z)
+    (proper : ∀ (L : Subfield K), (∃ u, u ∉ L) → (∀ t ∈ L, X t = t) ∨ (∀ t ∈ L, Y t = t) ∨ ∀ t ∈ L, Z t = t)
+    (integers :
+      ∀ (t : K),
+        IsIntegral ℤ t → ∃ a b c d e, (e = 2 ∨ e = 4) ∧ t = K91.biLin x y z (↑a / ↑e) (↑b / ↑e) (↑c / ↑e) (↑d / ↑e)) :
+    K91.BiFrame K
+def Nine91.Result.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [inst_1 : CharZero K] → {B C : ℕ} → [Fintype (K →+* ℂ)] → Nine91.Data B C K → Prop :=
+fun {K} [Field K] [CharZero K] {B C} [Fintype (K →+* ℂ)] F =>
+  Nine91.Integral (Nine91.gamma F) ∧
+    Nine91.Generates (Nine91.gamma F) ∧
+      F.place (Nine91.gamma F) = 1 + ↑(Nine91.g B) / 4 * (↑C + Nine91.R B C + Nine91.rho B C + Nine91.sigma B C) ∧
+        IsLeast (Nine91.measures K) (Nine91.mahler (Nine91.gamma F)) ∧
+          (∀ (z : K),
+              Nine91.Integral z →
+                Nine91.Generates z →
+                  (Nine91.mahler z = Nine91.mahler (Nine91.gamma F) ↔ Nine91.Signed z (Nine91.gamma F))) ∧
+            Nine91.mahler (Nine91.gamma F) = Nine91.H B C ∧ Nine91.Value B C (Nine91.mahler (Nine91.gamma F))
+def Nine91.Value : ℕ → ℕ → ℝ → Prop :=
+fun B C M =>
+  have h := ↑(Nine91.g B);
+  have E := 2 * Nine91.R B C - (Nine91.rho B C + Nine91.sigma B C);
+  have D := Nine91.R B C - ↑C;
+  64 * M = (4 * h * Nine91.R B C + 4 - h * E - h * D) * (h ^ 2 * ↑B ^ 2 - 16 + 8 * h * D) ∧
+    0 ≤ h ^ 3 / 16 - M / (Nine91.R B C * ↑B ^ 2) ∧ h ^ 3 / 16 - M / (Nine91.R B C * ↑B ^ 2) ≤ 2 / ↑B ^ 2
+def Nine91.PPW.{u_2} : (K : Type u_2) → [inst : Field K] → [CharZero K] → Prop :=
+fun K [Field K] [CharZero K] =>
+  ∀ (B C : ℕ),
+    0 < B →
+      0 < C →
+        B % 2 = 0 →
+          (B ^ 2 + C ^ 2) % 2 = 1 →
+            Box90.free (B ^ 2 + C ^ 2) →
+              ∀ (v : K →+* ℝ) (p : K), Nine91.Generates p → v p = Nine91.rho B C → ∃ F, F.place = v ∧ F.p = p
+structure Nine91.Data.{u_2} (B C : ℕ) (K : Type u_2) [Field K] [CharZero K] : Type u_2
+number of parameters: 5
+fields:
+  Nine91.Data.r : K
+  Nine91.Data.p : K
+  Nine91.Data.s : K
+  Nine91.Data.place : K →+* ℝ
+  Nine91.Data.realR : self.place self.r = Nine91.R B C
+  Nine91.Data.realP : self.place self.p = Nine91.rho B C
+  Nine91.Data.realS : self.place self.s = Nine91.sigma B C
+  Nine91.Data.τ : K ≃+* K
+  Nine91.Data.τp : self.τ self.p = self.s
+  Nine91.Data.proper : ∀ (L : Subfield K), (∃ y, y ∉ L) → ∀ x ∈ L, ∀ (M : Subfield K), self.r ∈ M → x ∈ M
+  Nine91.Data.integers : ∀ (z : K), Nine91.Integral z ↔ Nine91.HW B C self.r self.p self.s z
+constructor:
+  Nine91.Data.mk.{u_2} {B C : ℕ} {K : Type u_2} [Field K] [CharZero K] (r p s : K) (place : K →+* ℝ)
+    (realR : place r = Nine91.R B C) (realP : place p = Nine91.rho B C) (realS : place s = Nine91.sigma B C)
+    (τ : K ≃+* K) (τp : τ p = s)
+    (proper : ∀ (L : Subfield K), (∃ y, y ∉ L) → ∀ x ∈ L, ∀ (M : Subfield K), r ∈ M → x ∈ M)
+    (integers : ∀ (z : K), Nine91.Integral z ↔ Nine91.HW B C r p s z) : Nine91.Data B C K
+def Nine91.Integral.{u_1} : {K : Type u_1} → [Field K] → K → Prop :=
+fun {K} [Field K] t => ∃ n, 0 < n ∧ ∃ u, t ^ n + ∑ i ∈ Finset.range n, ↑(u i) * t ^ i = 0
+def Nine91.Generates.{u_1} : {K : Type u_1} → [Field K] → K → Prop :=
+fun {K} [Field K] t => ∀ (L : Subfield K), t ∈ L → ∀ (x : K), x ∈ L
+def Nine91.Signed.{u_1} : {K : Type u_1} → [Field K] → K → K → Prop :=
+fun {K} [Field K] z w => ∃ t, t z = w ∨ t z = -w
+def Nine91.mahler.{u_1} : {K : Type u_1} → [inst : Field K] → [Fintype (K →+* ℂ)] → K → ℝ :=
+fun {K} [Field K] [Fintype (K →+* ℂ)] z => ∏ f, max 1 ‖f z‖
+def Nine91.measures.{u_2} : (K : Type u_2) → [inst : Field K] → [Fintype (K →+* ℂ)] → Set ℝ :=
+fun K [Field K] [Fintype (K →+* ℂ)] => {m | ∃ z, Nine91.Integral z ∧ Nine91.Generates z ∧ Nine91.mahler z = m}
+def Nine91.HW.{u_1} : {K : Type u_1} → [Field K] → ℕ → ℕ → K → K → K → K → Prop :=
+fun {K} [Field K] B C r p s z =>
+  B % 4 = 0 ∧
+      (C % 4 = 1 ∧ Nine91.span4 z ((1 + r) / 2) ((1 + r + p + s) / 4) ((1 - r + p - s) / 4) ∨
+        C % 4 = 3 ∧ Nine91.span4 z ((1 + r) / 2) ((1 + r + p - s) / 4) ((1 - r + p + s) / 4)) ∨
+    B % 4 = 2 ∧ Nine91.span4 z ((1 + r) / 2) ((p + s) / 2) ((p - s) / 2)
+'LemmaTwo91.lemmaTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LemmaTwo91.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Box90.uniform_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoodBReal91.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoveReal91.lemma7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bi91.bi_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K91.firstBasisHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K91.cyHeights91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K91.BiFrame.full_values' depends on axioms: [propext, Classical.choice, Quot.sound]

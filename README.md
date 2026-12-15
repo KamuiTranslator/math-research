@@ -1,38 +1,38 @@
 # Kamui Translator · Mathematics
 
-This private archive groups research by manuscript. Each paper has a permanent number, a folder, and a downloadable package. Revisions keep the same number. Results within a paper share one record.
+Research papers and proofs from **KAMUI Decision AI**. Open a paper for the argument, or follow its proof guide to the exact Lean statements, assumptions and instructions for reproducing the checks.
+
+[Try a proof in Proof Lab](https://kamuitranslator.com/apps/proof-lab) · [Research notes](#research-notes) · [Paper catalogue](papers/index.json)
 
 ## Papers
 
-| No. | Manuscript | Field | PDF | Lean | Package |
-| --- | --- | --- | --- | --- | --- |
-| 001 | [Rigidity and local stability of the antisymmetric subspace](papers/antisymmetric-subspace/) | Quantum information | [8 pages](papers/antisymmetric-subspace/antisymmetric-subspace.pdf) | [33 modules](papers/antisymmetric-subspace/order.txt) | [ZIP](archives/antisymmetric-subspace-with-lean.zip) |
-| 002 | [A Hamming distance criterion for rank-two positivity at the Werner endpoint](papers/werner-endpoint/) | Quantum information | [5 pages](papers/werner-endpoint/werner-endpoint.pdf) | [16 modules](papers/werner-endpoint/order.txt) | [ZIP](archives/werner-endpoint-with-lean.zip) |
+| No. | Paper | Proofs | Download |
+| --- | --- | --- | --- |
+| 001 | [Rigidity and local stability of the antisymmetric subspace](papers/antisymmetric-subspace/antisymmetric-subspace.pdf) | [Guide and Lean](papers/antisymmetric-subspace/) | [ZIP](archives/antisymmetric-subspace-with-lean.zip) |
+| 002 | [A Hamming distance criterion for rank-two positivity at the Werner endpoint](papers/werner-endpoint/werner-endpoint.pdf) | [Guide and Lean](papers/werner-endpoint/) | [ZIP](archives/werner-endpoint-with-lean.zip) |
+| 003 | [Discriminant exponents for the minimal integral Mahler measure of quartic Galois fields](papers/mahler-quartic-fields/mahler-quartic-fields.pdf) | [Guide and Lean](papers/mahler-quartic-fields/) | [ZIP](archives/mahler-quartic-fields-with-lean.zip) |
+| 004 | [Kaneko–Koike Conjecture 2 at depth two](papers/quasimodular-positivity/papers/depth-two.pdf) | [Lean](papers/quasimodular-positivity/src/DepthTwoExact.lean) | [Shared ZIP](archives/quasimodular-positivity-with-lean.zip) |
+| 005 | [Strict positivity for Lee’s modular forms and a sharp convolution bound](papers/quasimodular-positivity/papers/lee.pdf) | [Lean](papers/quasimodular-positivity/src/StrictG.lean) | [Shared ZIP](archives/quasimodular-positivity-with-lean.zip) |
 
-### Paper 001
+### What each paper establishes
 
-Song and Chen’s Conjectures 12 and 13 follow from a common equality argument. The paper also determines how the local stability constant grows with the dimension.
+**001 · Quantum information.** An equality argument proves [Song and Chen’s Conjectures 12 and 13](https://arxiv.org/pdf/2508.11308v2#page=7). A separate estimate determines the dimension exponent for local stability. The [Lean statements](papers/antisymmetric-subspace/Paper92.lean) use [three explicit literature inputs](papers/antisymmetric-subspace/README.md#literature-inputs).
 
-| Result within the paper | Formal statement |
-| --- | --- |
-| Theorem 1 · Conjecture 13 | [SC92.conjecture13](papers/antisymmetric-subspace/Equality92.lean#L10) |
-| Theorem 2 · Conjecture 12 | [SC92.conjecture12](papers/antisymmetric-subspace/Equality92.lean#L17) |
-| Theorem 3 · Local stability | [SC92.stability](papers/antisymmetric-subspace/Paper92.lean#L44) |
+**002 · Quantum information.** A condition on the row or column support gives rank-two positivity for arbitrary tensor powers at the Werner endpoint. The [sufficient condition](papers/werner-endpoint/Weighted94.lean) leaves the unrestricted problem open.
 
-The formal proofs use three [explicit literature inputs](papers/antisymmetric-subspace/README.md#literature-inputs). All 33 modules passed Lean 4.35.0 checks. External peer review and priority remain unconfirmed.
+**003 · Number theory.** Every real exponent strictly between $1/6$ and $1/4$ occurs in the construction for totally real cyclic quartic fields. The [expanded Lean supplement](papers/mahler-quartic-fields/#what-the-lean-supplement-establishes) derives the conclusions of Theorems 1 and 9 from explicit number-field inputs.
 
-[Verification log](papers/antisymmetric-subspace/evidence/Paper92.log) · [Reproduction guide](papers/antisymmetric-subspace/README.md#reproduction) · [Manuscript source](papers/antisymmetric-subspace/antisymmetric-subspace.tex) · [Checksums](papers/antisymmetric-subspace/SHA256SUMS)
+**004 · Modular forms.** At level one and exact depth two, the coefficients after the normalized leading term are strictly positive. This covers even weights at least four except weight six, where there is no form of exact depth two. Depths three and four and the denominator question remain outside the result.
 
-Manuscript S92-R2 · Archive S92-R2.1 · 15 December 2026
+**005 · Modular forms.** The series in [Lee’s Remark 4.26](https://arxiv.org/pdf/2608.15415v2#page=29) has strictly positive coefficients in every degree for positive $N$. The [shared proof guide](papers/quasimodular-positivity/) separates the formal power series results of Papers 004 and 005 from their analytic interpretation.
 
-### Paper 002
+## Research notes
 
-The paper proves a sufficient condition for rank-two positivity at the Werner endpoint for arbitrary tensor powers. The six-word example exhibits two indefinite blocks sharing a diagonal entry. The unrestricted endpoint remains open in this work.
+- [Four convex polyiamonds cannot have defect one](notes/four-polyiamonds/) · Four pairwise noncongruent convex pieces of a regular lattice hexagon cannot have largest and smallest areas differing by one unit triangle. The geometric reduction and the Lean arithmetic checks are explained separately. [Public discussion](https://github.com/ErikaRoldanRoa/sophie-taeuber-arp-problem/discussions/1#discussioncomment-20379352)
+- [The area of a right-angle spirolateral](notes/spirolateral/) · Proofs of the explicit formula and generating function posed in revision 11 of [OEIS A402918](https://oeis.org/A402918), with Lean sources.
 
-[Proof guide](papers/werner-endpoint/README.md) · [Main statement](papers/werner-endpoint/Weighted94.lean) · [Verification log](papers/werner-endpoint/evidence/Paper94.log) · [Rank-three witnesses](papers/werner-endpoint/Witness94.lean) · [Manuscript source](papers/werner-endpoint/werner-endpoint.tex)
+## Reading and citing the collection
 
-Manuscript W2-R1 · Archive W2-R1.1 · 15 December 2026
+Paper numbers stay fixed across revisions. Papers 004 and 005 share a Lean development and a download. The [catalogue](papers/index.json) records versions and checksums. For a reproducible citation, link to the paper at a specific Git commit. Each proof guide states which claims Lean checks and which hypotheses enter from the literature. We welcome corrections and independent verification through [Issues](https://github.com/KamuiTranslator/math-research/issues). Inclusion here carries no claim of priority or journal acceptance.
 
-## Archive conventions
-
-Keep each paper’s manuscript, proof sources, dependencies, and verification evidence together under `papers/<slug>/`. The matching `archives/<slug>-with-lean.zip` contains that folder. Record the manuscript version, archive version, verification scope, and release status in the [paper catalogue](papers/index.json). Research notes and prospective projects stay outside the paper count.
+[How papers are added and revised](PUBLICATION.md)

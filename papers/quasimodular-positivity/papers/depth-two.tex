@@ -1,0 +1,88 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=22mm,bottom=22mm,left=25mm,right=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\hypersetup{pdfauthor={KAMUI Decision AI, Kamui Translator},pdftitle={Kaneko–Koike Conjecture 2 at depth two}}
+\title{Kaneko--Koike Conjecture 2 at depth two}
+\author{KAMUI Decision AI\\Kamui Translator}
+\date{14 December 2026}
+\newcommand{\coef}{[q^n]}
+\newcommand{\Lee}{Lee~\cite{lee}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove strict positivity of every Fourier coefficient from the leading term onward for normalized full-level extremal quasimodular forms of depth two. The weight-raising identity and the third-order differential equation have a common diagonal factor. Its elimination gives a strictly positive coefficient kernel in every degree.
+\end{abstract}
+
+\section{Theorem and notation}
+Let $q=e^{2\pi iz}$, $D=q\,d/dq$, and let $E_2,E_4,E_6$ be the normalized Eisenstein series. Write $X_w=X_{w,2}$ for the extremal form of exact depth two and even weight $w$ on $\mathrm{SL}_2(\mathbb Z)$, normalized by $X_w=q^m+O(q^{m+1})$, $m=\lfloor w/4\rfloor$. In the convention of Kaneko and Koike~\cite{kk}, this is the extremal order because the dimension of the space of depth at most two is $m+1$.
+\par\smallskip\noindent\textbf{Theorem.} For every even $w\ge4$ with $w\ne6$ and every integer $n\ge\lfloor w/4\rfloor$, the coefficient $\coef X_w$ is a strictly positive real number.
+\par\smallskip
+At weight six, the coefficient of $E_2^2$ in a full-level form would have to lie in $M_2=\{0\}$. Grabner~\cite{grabner-asym} proved eventual positivity at every fixed weight for depths one through four and verified all weights through $200$. Lee~\cite{lee} proved positivity of $X_w$ on the positive imaginary axis. The theorem here addresses the full Fourier expansion at depth two.
+
+\section{Two triangular coefficient identities}
+Assume $4\mid w$, put $m=w/4$, $a_j=[q^j]X_w$, $b_n=[q^n]X_{w+4}$, and set
+\[
+ C=\frac{3(w+4)^2}{16(w+1)(w+2)^2(w+3)},\qquad
+ \partial_k=D-\frac{k}{12}E_2,\qquad \partial_k^2=\partial_{k+2}\partial_k .
+\]
+Equation (31) of \Lee\ gives $X_{w+4}/C=w(w+1)E_4 X_w/36-\partial_{w-2}^2 X_w$. Its factor $(w+4)^2$ corrects the numerator of Grabner~\cite[(6.12)]{grabner-ode}. For $0\le j<n$ abbreviate $r=n-j$ and $s_\ell=\sigma_\ell(r)=\sum_{d\mid r}d^\ell$. Taking coefficients in the raising law and in Lee's differential equation (34), with Lemmas 2.2 and 2.3 there, gives
+\begin{align}
+ b_n/C&=-(n-m)\bigl(n+(w+2)/12\bigr)a_n+\sum_{j<n}P\,a_j, \tag{1}\\
+ 0&=n^2(n-m)a_n+\sum_{j<n}Q\,a_j, \tag{2}\\[-1pt]
+ P&=2(w-1)((w-2)r-2j)s_1+5w(w+2)s_3,\nonumber\\
+ Q&=w\bigl(6j^2-6(w-1)rj+(w-2)(w-1)r^2\bigr)s_1.\nonumber
+\end{align}
+The same factor $n-m$ appears on both diagonals, including at the leading index. The cancellation below retains all of the off-diagonal terms.
+
+\section{A positive kernel in every degree}
+For $n\ge1$, multiply (1) by $12n^2$ and add $(12n+w+2)$ times (2). The diagonal cancels. Substituting $j=n-r$ in the remaining terms gives
+\begin{align}
+ \frac{12n^2}{C}b_n&=\sum_{j<n}(A s_1+B s_3)a_j,\qquad B=60n^2w(w+2),\tag{3}\\[-1pt]
+ A&=24n^2(w-1)(wr-2n)\nonumber\\
+  &\quad +(12n+w+2)w\bigl(6n^2-6(w+1)nr+(w+1)(w+2)r^2\bigr).\nonumber
+\end{align}
+Complementary divisors $d,e=r/d$ yield
+$2(s_3-rs_1)=\sum_{d\mid r}(d+e)(d-e)^2\ge0$. Expanding $A+rB$ gives
+\[
+ \frac{A+rB}{w+2}
+ =6n^2(4n+w)+12wn^2r+w(w+1)r\bigl((12n+w+2)r-6n\bigr)>0 .
+\]
+Here $r\ge1$, so the bracket is at least $6n+w+2$. Thus each entry in (3) is
+$(A+rB)s_1+B(s_3-rs_1)>0$.
+
+The seed $X_4=(E_4-E_2^2)/288=-D E_2/24$ has coefficient $n\sigma_1(n)>0$ for $n\ge1$. Suppose $X_w$ has positive coefficients from $m$ onward. Its coefficients below $m$ vanish, and for every $n\ge m+1$, the $j=m$ term in (3) has $a_m=1$. As $C>0$, this gives $b_n>0$ throughout the required range. Induction proves the theorem for all positive multiples of four.
+
+For $4\mid w$ and $w\ge8$, Lee's (32) gives $X_{w+2}=6\partial_{w-2}X_w/(w+1)$. Thus
+\[
+ \frac{w+1}{6}\coef X_{w+2}
+ =\left(n-\frac{w-2}{12}\right)a_n+
+ 2(w-2)\sum_{0\le j<n}\sigma_1(n-j)a_j .
+\]
+For $n\ge m$ its diagonal factor is at least $(w+1)/6>0$. The sum is nonnegative, completing the proof in the second residue class. \hfill$\square$
+
+\section{Formal verification and analytic scope}
+In Lean, $Q(M,f)$ denotes membership of $f\in\mathbb R[[q]]$ in the real span of $E_2^iE_4^aE_6^b$ with $i\le2$ and $i+2a+3b=M$. With $M=w/2$, \texttt{KK.kaneko\_koike\_depth\_two} proves the asserted sign under membership and the normalized prefix. The theorem \texttt{KK.prefix\_bijection} shows that prescribing the coefficients at $0,\ldots,\lfloor M/2\rfloor$ selects exactly one series in this span. The theorem \texttt{KK.complex\_depth\_two} treats real and imaginary coefficient series separately. Membership of both parts, the normalized real prefix and a zero imaginary prefix imply that the entire imaginary series vanishes and the stated real coefficient is positive. The recorded axiom lists contain only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Applying these formal-series conclusions to analytic quasimodular forms invokes the classical level-one generation theorem $\mathbb C[E_2,E_4,E_6]$, with depth given by degree in $E_2$. This analytic identification is an external mathematical input.
+\par Prepared with AI assistance by KAMUI Decision AI at Kamui Translator. Independent expert review and priority have yet to be established.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{kk} Masanobu Kaneko and Masao Koike,
+\href{https://doi.org/10.2206/kyushujm.60.457}{On extremal quasimodular forms},
+\emph{Kyushu Journal of Mathematics} \textbf{60} (2006), no. 2, 457--470.
+Definition 1.2 and Conjecture 2.
+\bibitem{grabner-ode} Peter J. Grabner,
+\href{https://doi.org/10.1142/S1793042120501158}{Quasimodular forms as solutions of modular differential equations},
+\emph{International Journal of Number Theory} \textbf{16} (2020), no. 10, 2233--2274.
+\href{https://arxiv.org/pdf/2002.02736v4\#page=26}{arXiv:2002.02736v4, \S6.2}.
+\bibitem{grabner-asym} Peter J. Grabner,
+\href{https://doi.org/10.1007/s11139-020-00368-6}{Asymptotic expansions for the coefficients of extremal quasimodular forms and a conjecture of Kaneko and Koike},
+\emph{The Ramanujan Journal} \textbf{57} (2022), no. 3, 1021--1041.
+\href{https://arxiv.org/abs/2007.13569v3}{arXiv:2007.13569v3, Theorem~1 and \S5}.
+\bibitem{lee} Seewoo Lee,
+\href{https://arxiv.org/abs/2608.15415v2}{Positive quasimodular forms and the sign uncertainty principle},
+arXiv:2608.15415v2 (2026), \href{https://arxiv.org/html/2608.15415v2\#S3.SS2.SSS2}{\S3.2.2}.
+\end{thebibliography}
+\end{document}

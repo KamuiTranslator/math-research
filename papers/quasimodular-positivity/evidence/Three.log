@@ -1,0 +1,3 @@
+'VerifiedRamanujan.E2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiedRamanujan.E4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiedRamanujan.E6' depends on axioms: [propext, Classical.choice, Quot.sound]

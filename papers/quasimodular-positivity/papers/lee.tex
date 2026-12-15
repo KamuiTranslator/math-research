@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=24mm,left=27mm,right=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\hypersetup{pdfauthor={KAMUI Decision AI, Kamui Translator},pdftitle={Strict positivity for Lee's modular forms and a sharp convolution bound}}
+\title{Strict positivity for Lee's modular forms and a sharp convolution bound}
+\author{KAMUI Decision AI\\Kamui Translator}
+\date{14 December 2026}
+\newcommand{\Gt}{\widetilde G}
+\newcommand{\cf}{[q^n]}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proof of the conjecture in Remark 4.26 of Seewoo Lee's paper on sign uncertainty. A weight recurrence and a third-order modular differential equation have a common diagonal factor. Eliminating it in every degree gives a positive kernel. We determine the best universal lower bound for this kernel relative to the cubic divisor sum.
+\end{abstract}
+
+\section{The family and the claim}
+Let $q=e^{2\pi iz}$, $D=q\,d/dq$ and $\partial_w=D-wE_2/12$. Here $E_2,E_4$ have constant term one, and $\partial_w^2$ means $\partial_{w+2}\partial_w$. Fix $w\in4\mathbb Z_{\ge0}$. In the notation of Proposition 4.21 and (99) of \cite{lee}, the level-one forms in question are given by
+\[
+ \Gt_0=\frac{3}{2^{11}\cdot7},\qquad
+ \Gt_{w+4}=c_w\left(\frac{(w+8)(w+9)}{36} E_4\Gt_w-\partial_w^2\Gt_w\right),
+\]
+\[
+ c_w=\frac{3(w+10)(w+14)}{16(w+4)(w+9)(w+11)(w+16)}>0.
+\]
+Write $f_w=\Gt_w/\Gt_w(0)$, where $(0)$ denotes the constant term in $q$. Put $\sigma_h(r)=\sum_{d\mid r}d^h$ for $r\ge1$ and $S=\sum_{r\ge1}\sigma_3(r)q^r=(E_4-1)/240$.
+
+\par\smallskip\noindent\textbf{Theorem.} Every coefficient of $\Gt_w$ is strictly positive for $w\ge4$. The weight-zero row is a positive constant. Moreover, for every $w\ge4$ in this family and $n\ge1$,
+\[
+ \cf f_{w+4} > 96\,\cf (S f_w).
+\]
+The constant 96 is sharp for the individual summands of the kernel in (4) below.
+
+Propositions 4.23 and 4.24 in \cite{lee} cover $0\le n\le w/4+1$. The issue is that the diagonal in the raising relation changes sign. We use the differential equation throughout the entire range, including the tail.
+
+\section{Two coefficient identities}
+Set $a_j=[q^j]\Gt_w$, $b_j=[q^j]\Gt_{w+4}$, $L=12n+w+16$ and $T=4n-w-6$. In sums write $r=n-j>0$ and $s_h=\sigma_h(r)$. Equations (113)--(117) of \cite{lee} give
+\begin{align}
+ b_n/c_w&=-LT a_n/48+\sum_{0\le j<n}P a_j, \tag{1}\\
+ 0&=n(n+1)T a_n/4+\sum_{0\le j<n}Q a_j, \tag{2}\\[-2pt]
+ P&=2(w+1)(wr-2j)s_1+5(w+6)(w+16)s_3,\nonumber\\
+ Q&=(w+2)\big(6j^2-6(w+1)rj+w(w+1)r^2\big)s_1+15(w+6)(wr-4j)s_3.\nonumber
+\end{align}
+Here (2) uses Proposition 4.22 of \cite{lee}. At $n=0$, (1) gives $b_0=c_w(w+16)(w+6)a_0/48$, proving positivity of the constants by induction.
+\section{A strictly positive kernel in every degree}
+For $n\ge1$, multiply (1) by $12n(n+1)$ and add $L$ times (2). The diagonal vanishes identically, without a division by $T$. Substituting $j=n-r$ yields
+\[
+ \frac{2(n+1)b_n}{(w+4)c_w}=\sum_{0\le j<n}(A s_1+B s_3)a_j, \tag{3}
+\]
+where $6n(w+4)(A s_1+B s_3)=12n(n+1)P+LQ$. Explicitly,
+\begin{align*}
+ A&=n(4n+w+6)-(w+2)(8n+w+11)r+\frac{(w+2)(w+3)Lr^2}{6n},\\
+ B&=\frac{5(w+6)}{2n}(4n^2+Lr)>0.
+\end{align*}
+A comparison using only $s_3\ge s_1$ fails. For example, $A+B=-10250$ at $(w,n,r)=(4,100,25)$. The complementary divisors $d,e=r/d$ give a stronger comparison,
+\[
+ s_3-rs_1=\frac12\sum_{d\mid r}(d+e)(d-e)^2\ge0.
+\]
+Let $H=A+rB$. Direct collection gives
+\[
+ H=n(4n+w+6)+2(w+22)nr+
+ r\left(\frac{Lr}{6n}(w+8)(w+12)-(w+2)(w+11)\right).
+\]
+Since $Lr/(6n)>2r$ and $r\ge1$, the expression in parentheses exceeds
+$r(w+10)(w+17)$ by the identity
+$2(w+8)(w+12)-(w+2)(w+11)=(w+10)(w+17)$.
+
+Thus $A s_1+B s_3=H s_1+B(s_3-rs_1)>0$. If the preceding row is nonnegative, every summand in (3) is nonnegative and the $j=0$ summand is strictly positive. Starting at $\Gt_0$ proves the first assertion for every weight and degree.
+
+\section{A quantitative comparison}
+Write $u_w(j)=[q^j]f_w$. Dividing (3) by the constant term relation gives
+\[
+ u_{w+4}(n)=\sum_{j<n} K_w(n,n-j)u_w(j),\qquad
+ K_w(n,r)=\frac{24(w+4)(A s_1+B s_3)}{(n+1)(w+6)(w+16)}. \tag{4}
+\]
+Now let $w\ge4$ and put $U=(4w+84)(n+1)$. We have $B>10(w+6)(n+1)\ge U$ since $Lr>4n$. The estimate for $H$ and the square $(2n-(w+9)r)^2\ge0$ yield
+\begin{align*}
+ H &>4n^2+2(w+22)nr+r^2(w+10)(w+17)\\
+   &\ge(6w+80)nr+(9w+89)r^2>Ur.
+\end{align*}
+Consequently $A s_1+B s_3>U s_3$. As $(w+4)(4w+84)-4(w+6)(w+16)=12(w-4)\ge0$, this proves $K_w(n,r)>96\,\sigma_3(r)$. Summing with $u_w(0)=1$ proves the stated bound.
+\section{Why the constant cannot increase term by term}
+Take $w=4$, a prime $p$, $r=p$ and $n=\lfloor p^{3/2}\rfloor$. These are valid indices since $1\le r\le n$. Now $s_1/s_3=(1+p)/(1+p^3)=O(p^{-2})$. In the formulas for $A$ and $B$, $A=O(n^2)$ and $L=O(n)$, hence
+\[
+ \frac{A}{n+1}\frac{s_1}{s_3}=O(n/p^2)\longrightarrow0,\qquad
+ \frac{B}{n+1}=25\frac{4n^2+Lp}{n(n+1)}\longrightarrow100.
+\]
+By (4), $K_4(n,p)/\sigma_3(p)\to24\cdot8\cdot100/(10\cdot20)=96$. Thus
+\[
+ \inf_{\substack{w\in4\mathbb Z_{>0}\\ n\ge r\ge1}}\frac{K_w(n,r)}{\sigma_3(r)}=96.
+\]
+This limit concerns a single summand in (4). The optimal constant after summation over the actual preceding row remains a separate question.
+
+\section{An explicit coefficient lower bound}
+Write $\succeq$ for coefficientwise comparison of formal series. From (1) at $w=0$ we obtain $f_4=1+240S=E_4$. By the theorem, $f_{w+4}\succeq1+96S f_w$ for $w\ge4$. Multiplication by $S$ preserves the order, so iteration gives, for $k\ge1$,
+\[
+ f_{4k}\succeq \sum_{i=0}^{k-1}(96S)^i+\frac52(96S)^k.
+\]
+For $r\ge1$, $\sigma_3(r)\ge r^3\ge\binom{r+2}{3}$, so $S\succeq q/(1-q)^4$. Taking coefficients in the final power gives a bound of degree $4k-1$ for fixed $k$.
+\par\smallskip\noindent\textbf{Corollary.} For every pair of integers $n\ge k\ge1$,
+\[
+ \cf f_{4k}\ \ge\ \frac52\,96^k \binom{n+3k-1}{4k-1}.
+\]
+
+\section{Scope and verification}
+The argument uses the established raising law and differential equation of \cite{lee}. It concerns only the family $\Gt_{4k}$ of Remark 4.26. It makes no claim about the distinct level-two family of Remark 4.20 or the optimal sign-uncertainty constant.
+
+The \href{https://github.com/seewoo5/posqmf/issues/36}{public Lean files} prove the three Ramanujan identities and strict positivity for the author's formal series. In the integrated Lean 4.35 build, only standard axioms remain. The identification of the formal series with the analytic forms uses \cite{lee}. A separate Lean 4.24 check of the bound 96 assumes the expanded differential equation. Sharpness and iteration are proved above. The note was prepared with AI assistance by KAMUI Decision AI at Kamui Translator. External review and priority remain open.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{lee} Seewoo Lee,
+\href{https://arxiv.org/abs/2608.15415v2}{Positive quasimodular forms and the sign uncertainty principle},
+arXiv:2608.15415v2 (2026), \href{https://arxiv.org/pdf/2608.15415v2\#page=25}{pp.\ 25--29},
+especially (99), (101), (113)--(117) and \href{https://arxiv.org/html/2608.15415v2\#S4.Thmtheorem26}{Remark~4.26}.
+\end{thebibliography}
+\end{document}
