@@ -1,0 +1,15 @@
+theorem KT84.Final.full : FullClaim :=
+JoinedEdge.full_of_edge Ray.edge_step
+'KT84.Final.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+def KT84.Actual.FullClaim : Prop :=
+∃ d,
+  ByteInput.parse ByteInput.bytes84 = some d ∧
+    (∃ P, Generic P ∧ Reads P d ∧ Unknot P) ∧ ∀ (P : Knot), Generic P → Reads P d → Barrier P
+def KT84.Actual.Barrier : Knot → Prop :=
+fun P => ∀ (Q : Knot) (k : Nat), H7.Raw.PeakPath Step count P Q k → count Q ≤ 83 → 88 ≤ k
+def KT84.Actual.Step : Knot → Knot → Prop :=
+fun P Q =>
+  Generic P ∧
+    Generic Q ∧ (Free P Q ∨ Free Q P ∨ Actual.One P Q ∨ Actual.One Q P ∨ Two P Q ∨ Two Q P ∨ Three P Q ∨ Three Q P)
+def KT84.Actual.Unknot : Knot → Prop :=
+fun P => ∃ a b c, Triangle a b c ∧ SpaceEq P [a, b, c]

@@ -1,0 +1,33 @@
+import Tab86T
+import Wide
+
+namespace KT84.Tab86
+open H7.Raw H7.Raw.Local KT84.Guarded KT84.Surface KT84.Height87 KT84.Cap86Join KT84.Cap86Fast KT84.Cap86Row KT84.RootII
+set_option maxRecDepth 40000
+set_option maxHeartbeats 40000000
+
+/- Root type II insertions with first gap 30 to 35, for Wide.wide.
+   Generated from P1, SHA-256 973720ab042065d6c873c676b79b8a9d729f7e70f5a1e5930d6e910f1f14554c. -/
+def keys30 : List Key := [(30,true,true,true),(30,false,true,true),(30,true,false,true),(30,false,false,true),(44,true,true,true),(44,false,false,true),(54,false,true,true),(54,true,false,true),(66,false,true,true),(66,true,false,true),(67,false,true,false),(67,true,false,false)]
+theorem known30 : ∀ k∈keys30, (k.1=30 ∧ k.2.2.2=true) ∨ Upper table (into 30 k) :=
+  all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inr (KT84.Cap86Row.literal (u733 sub10) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u734 sub10) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u735 sub10) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u736 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u737 sub11) (by decide +kernel))) (all_cons (Or.inr (reach (u727 sub10) (c:=0) (by decide +kernel) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u738 sub11) (by decide +kernel))) (all_cons (Or.inr (reach (u725 sub10) (c:=0) (by decide +kernel) (by decide +kernel))) (all_nil))))))))))))
+def keys31 : List Key := [(31,true,true,true),(31,false,true,true),(31,true,false,true),(31,false,false,true),(43,true,true,true),(43,false,false,true),(53,false,true,true),(53,true,false,true),(78,true,true,false),(78,false,false,false),(79,true,true,true),(79,false,false,true)]
+theorem known31 : ∀ k∈keys31, (k.1=31 ∧ k.2.2.2=true) ∨ Upper table (into 31 k) :=
+  all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inr (KT84.Cap86Row.literal (u743 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u744 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u745 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u746 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u747 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u748 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u749 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u750 sub11) (by decide +kernel))) (all_nil))))))))))))
+def keys32 : List Key := [(32,true,true,true),(32,false,true,true),(32,true,false,true),(32,false,false,true),(42,true,true,true),(42,false,false,true),(52,false,true,true),(52,true,false,true),(78,false,true,true),(78,true,false,true),(79,false,true,false),(79,true,false,false)]
+theorem known32 : ∀ k∈keys32, (k.1=32 ∧ k.2.2.2=true) ∨ Upper table (into 32 k) :=
+  all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inr (KT84.Cap86Row.literal (u755 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u756 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u757 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u758 sub11) (by decide +kernel))) (all_cons (Or.inr (reach (u750 sub11) (c:=0) (by decide +kernel) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u759 sub11) (by decide +kernel))) (all_cons (Or.inr (reach (u748 sub11) (c:=0) (by decide +kernel) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u760 sub11) (by decide +kernel))) (all_nil))))))))))))
+def keys33 : List Key := [(33,true,true,true),(33,false,true,true),(33,true,false,true),(33,false,false,true),(41,true,true,true),(41,false,false,true),(51,false,true,true),(51,true,false,true)]
+theorem known33 : ∀ k∈keys33, (k.1=33 ∧ k.2.2.2=true) ∨ Upper table (into 33 k) :=
+  all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inr (KT84.Cap86Row.literal (u765 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u766 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u767 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u768 sub11) (by decide +kernel))) (all_nil))))))))
+def keys34 : List Key := [(34,true,true,true),(34,false,true,true),(34,true,false,true),(34,false,false,true),(50,false,true,true),(50,true,false,true),(61,false,true,false),(61,true,false,false),(62,false,true,true),(62,true,false,true)]
+theorem known34 : ∀ k∈keys34, (k.1=34 ∧ k.2.2.2=true) ∨ Upper table (into 34 k) :=
+  all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inr (KT84.Cap86Row.literal (u773 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u774 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u775 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u776 sub11) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u777 sub12) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u778 sub12) (by decide +kernel))) (all_nil))))))))))
+def keys35 : List Key := [(35,true,true,true),(35,false,true,true),(35,true,false,true),(35,false,false,true),(49,false,true,true),(49,true,false,true),(61,true,true,true),(61,false,false,true),(62,true,true,false),(62,false,false,false)]
+theorem known35 : ∀ k∈keys35, (k.1=35 ∧ k.2.2.2=true) ∨ Upper table (into 35 k) :=
+  all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inl ⟨rfl,rfl⟩) (all_cons (Or.inr (KT84.Cap86Row.literal (u783 sub12) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u784 sub12) (by decide +kernel))) (all_cons (Or.inr (reach (u778 sub12) (c:=0) (by decide +kernel) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u785 sub12) (by decide +kernel))) (all_cons (Or.inr (reach (u776 sub11) (c:=0) (by decide +kernel) (by decide +kernel))) (all_cons (Or.inr (KT84.Cap86Row.literal (u786 sub12) (by decide +kernel))) (all_nil))))))))))
+def menu5 : List Block := [(30,keys30),(31,keys31),(32,keys32),(33,keys33),(34,keys34),(35,keys35)]
+theorem rootKnown5 : ∀ b∈menu5, ∀ k∈b.2, (k.1=b.1 ∧ k.2.2.2=true) ∨ Upper table (into b.1 k) :=
+  all_cons known30 (all_cons known31 (all_cons known32 (all_cons known33 (all_cons known34 (all_cons known35 (all_nil))))))
+#print axioms rootKnown5
+end KT84.Tab86

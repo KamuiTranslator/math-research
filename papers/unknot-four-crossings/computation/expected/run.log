@@ -1,0 +1,135 @@
+KT03-H7-R43-R1 full
+raw43.cpp: OK
+run43.sh: OK
+../H7/84.in: OK
+../H7/STATES_KT03_H7b.txt: OK
+KT03-H7-R43-R1 seed 84 1 2 3 4 -5 6 7 -8 -9 10 11 -12 -13 14 -4 -15 16 -17 -18 19 8 -20 -21 13 22 -23 -2 -24 -25 26 17 -27 -6 21 28 -11 -29 30 23 -31 -14 5 32 -16 -33 25 34 -35 -10 36 20 -7 -37 18 38 -34 -39 -1 -30 40 12 -28 -36 9 41 -38 -26 33 -42 -3 31 -22 -40 29 35 -41 -19 37 27 -32 15 42 24 39 43 44 45 46 -47 48 49 -50 -51 52 53 -54 -55 56 -46 -57 58 -59 -60 61 50 -62 -63 55 64 -65 -44 -66 -67 68 59 -69 -48 63 70 -53 -71 72 65 -73 -56 47 74 -58 -75 67 76 -77 -52 78 62 -49 -79 60 80 -76 -81 -43 -72 82 54 -70 -78 51 83 -80 -68 75 -84 -45 73 -64 -82 71 77 -83 -61 79 69 -74 57 84 66 81 1 -1 1 -1 1 1 -1 -1 1 1 -1 -1 1 1 1 -1 -1 1 1 -1 1 -1 -1 1 1 1 -1 -1 1 1 -1 -1 1 -1 -1 1 1 -1 -1 1 -1 -1 1 -1 1 -1 1 1 -1 -1 1 1 -1 -1 1 1 1 -1 -1 1 1 -1 1 -1 -1 1 1 1 -1 -1 1 1 -1 -1 1 -1 -1 1 1 -1 -1 1 -1 -1
+processed 0 kept 1 seconds 0
+processed 1 kept 1119 seconds 0
+processed 1000 kept 116327 seconds 55
+processed 2000 kept 116482 seconds 62
+processed 3000 kept 116482 seconds 68
+processed 4000 kept 116482 seconds 74
+processed 5000 kept 116482 seconds 79
+processed 6000 kept 116482 seconds 85
+processed 7000 kept 116482 seconds 91
+processed 8000 kept 116482 seconds 97
+processed 9000 kept 116482 seconds 103
+processed 10000 kept 116482 seconds 109
+processed 11000 kept 116482 seconds 115
+processed 12000 kept 116482 seconds 120
+processed 13000 kept 116482 seconds 126
+processed 14000 kept 116482 seconds 132
+processed 15000 kept 116482 seconds 138
+processed 16000 kept 116482 seconds 144
+processed 17000 kept 116482 seconds 150
+processed 18000 kept 116482 seconds 156
+processed 19000 kept 116482 seconds 162
+processed 20000 kept 116482 seconds 168
+processed 21000 kept 116482 seconds 173
+processed 22000 kept 116482 seconds 179
+processed 23000 kept 116482 seconds 185
+processed 24000 kept 116482 seconds 191
+processed 25000 kept 116482 seconds 197
+processed 26000 kept 116482 seconds 203
+processed 27000 kept 116482 seconds 209
+processed 28000 kept 116482 seconds 215
+processed 29000 kept 116482 seconds 221
+processed 30000 kept 116482 seconds 226
+processed 31000 kept 116482 seconds 232
+processed 32000 kept 116482 seconds 238
+processed 33000 kept 116482 seconds 244
+processed 34000 kept 116482 seconds 250
+processed 35000 kept 116482 seconds 256
+processed 36000 kept 116482 seconds 262
+processed 37000 kept 116482 seconds 267
+processed 38000 kept 116482 seconds 273
+processed 39000 kept 116482 seconds 279
+processed 40000 kept 116482 seconds 285
+processed 41000 kept 116482 seconds 291
+processed 42000 kept 116482 seconds 296
+processed 43000 kept 116482 seconds 302
+processed 44000 kept 116482 seconds 308
+processed 45000 kept 116482 seconds 314
+processed 46000 kept 116482 seconds 320
+processed 47000 kept 116482 seconds 326
+processed 48000 kept 116482 seconds 331
+processed 49000 kept 116482 seconds 337
+processed 50000 kept 116482 seconds 343
+processed 51000 kept 116482 seconds 349
+processed 52000 kept 116482 seconds 355
+processed 53000 kept 116482 seconds 361
+processed 54000 kept 116482 seconds 367
+processed 55000 kept 116482 seconds 373
+processed 56000 kept 116482 seconds 378
+processed 57000 kept 116482 seconds 384
+processed 58000 kept 116482 seconds 390
+processed 59000 kept 116482 seconds 396
+processed 60000 kept 116482 seconds 402
+processed 61000 kept 116482 seconds 408
+processed 62000 kept 116482 seconds 413
+processed 63000 kept 116482 seconds 419
+processed 64000 kept 116482 seconds 425
+processed 65000 kept 116482 seconds 431
+processed 66000 kept 116482 seconds 437
+processed 67000 kept 116482 seconds 443
+processed 68000 kept 116482 seconds 449
+processed 69000 kept 116482 seconds 454
+processed 70000 kept 116482 seconds 460
+processed 71000 kept 116482 seconds 466
+processed 72000 kept 116482 seconds 472
+processed 73000 kept 116482 seconds 478
+processed 74000 kept 116482 seconds 484
+processed 75000 kept 116482 seconds 490
+processed 76000 kept 116482 seconds 496
+processed 77000 kept 116482 seconds 501
+processed 78000 kept 116482 seconds 507
+processed 79000 kept 116482 seconds 513
+processed 80000 kept 116482 seconds 519
+processed 81000 kept 116482 seconds 524
+processed 82000 kept 116482 seconds 530
+processed 83000 kept 116482 seconds 536
+processed 84000 kept 116482 seconds 542
+processed 85000 kept 116482 seconds 548
+processed 86000 kept 116482 seconds 554
+processed 87000 kept 116482 seconds 559
+processed 88000 kept 116482 seconds 565
+processed 89000 kept 116482 seconds 571
+processed 90000 kept 116482 seconds 577
+processed 91000 kept 116482 seconds 583
+processed 92000 kept 116482 seconds 589
+processed 93000 kept 116482 seconds 595
+processed 94000 kept 116482 seconds 600
+processed 95000 kept 116482 seconds 606
+processed 96000 kept 116482 seconds 612
+processed 97000 kept 116482 seconds 618
+processed 98000 kept 116482 seconds 624
+processed 99000 kept 116482 seconds 630
+processed 100000 kept 116482 seconds 636
+processed 101000 kept 116482 seconds 642
+processed 102000 kept 116482 seconds 648
+processed 103000 kept 116482 seconds 654
+processed 104000 kept 116482 seconds 660
+processed 105000 kept 116482 seconds 666
+processed 106000 kept 116482 seconds 672
+processed 107000 kept 116482 seconds 677
+processed 108000 kept 116482 seconds 683
+processed 109000 kept 116482 seconds 689
+processed 110000 kept 116482 seconds 695
+processed 111000 kept 116482 seconds 701
+processed 112000 kept 116482 seconds 706
+processed 113000 kept 116482 seconds 712
+processed 114000 kept 116482 seconds 718
+processed 115000 kept 116482 seconds 724
+processed 116000 kept 116482 seconds 730
+processed 117000 kept 117076 seconds 737
+processed 118000 kept 118051 seconds 749
+processed 119000 kept 119022 seconds 760
+n kept irr altIrr triIrr upI upII sameGapII expansions downI downII III folded
+84 1 1 0 0 672 1732 672 1 0 0 0 0
+85 336 0 0 0 228480 593688 228480 336 336 0 0 0
+86 118403 2877 79 11168 81461264 0 0 118403 228816 866 11424 0
+87 503 503 531 1202 0 0 0 82055455 238788768 1525624 7904944 7903406
+RAW_CLOSED q=119243 core=3381
+REFERENCE_ONLY extra=0 missing=0
+CLOSED_AND_MATCHED
