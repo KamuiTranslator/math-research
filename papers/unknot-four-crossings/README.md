@@ -1,6 +1,6 @@
 # An unknot diagram requiring at least four extra crossings
 
-Kamui Translator · Paper 006 · Manuscript KT84-R3 · Archive KT84-R3 · Edition 2026-12-16.4
+Kamui Translator · Paper 006 · Manuscript KT84-R4 · Archive KT84-R4 · Edition 2026-12-16.5
 
 [Read the paper](unknot-four-crossings.pdf) · [LaTeX source](unknot-four-crossings.tex) · [Final theorem](lean/Full84.lean) · [Computation](computation/)
 
@@ -33,7 +33,7 @@ The paper does not determine whether 88 crossings are enough. It does not settle
 | Common face for type II | [edge_step](lean/KT84Edge_K110b.lean#L485), [turn_step](lean/TurnStep.lean#L728), [two_face](lean/LensFace.lean#L563) |
 | Lower bound for words | [WordBarrier](lean/KT84Actual_K72.lean#L238), proved by [KT84.Floor87.floor](lean/Floor87.lean#L11) |
 | The lists for the lower bound | [Tab86K](lean/Tab86K.lean), [Top87J](lean/Top87J.lean), [Edge87J](lean/Edge87J.lean), [Curl87J](lean/Curl87J.lean) |
-| The polygon with 330 vertices | [regular, spells](lean/Reads84.lean#L85), [chain](lean/Initial84.lean#L52) |
+| The polygon with 330 vertices | [regular, spells](lean/Reads84.lean#L85), [chain](lean/Initial84.lean#L52), [flat](lean/Initial84.lean#L61) |
 
 Some intermediate files state results under explicit assumptions. The final theorem has none.
 
@@ -56,6 +56,8 @@ python3 verify.py --jobs 4
 The script compares all files with [SHA256SUMS](SHA256SUMS), compiles the 934 files in the order of their imports and prints the final theorem with its axioms. Use `--files-only` to check only the digests. The recorded compilation times add up to about 41 hours on one core, and one file used 5.2 GiB of memory. Rebuild the PDF with pdfLaTeX in three passes.
 
 ## Record
+
+Manuscript R4 corrects two passages in the proofs of formula (2) and Proposition 5 and states the status of the Lean check in the paper. The theorems, the computation and the Lean files are the same as in R3.
 
 [Output of the final file](evidence/Full84.log) · [Lean version](evidence/lean.version) · [All files with digests, exit codes, times and memory](evidence/modules.tsv) · [Order of compilation](order.txt) · [Checksums](SHA256SUMS)
 

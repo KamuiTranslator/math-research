@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "edition": "2026-12-16.4",
+  "edition": "2026-12-16.5",
   "project": "KAMUI Decision AI",
   "organization": "Kamui Translator",
   "papers": [
@@ -246,8 +246,8 @@
       "author": "Kamui Translator",
       "field": "Knot theory",
       "date": "2026-12-16",
-      "manuscript": "KT84-R3 / 2026-12-16.4",
-      "archive": "KT84-R3 / 2026-12-16.4",
+      "manuscript": "KT84-R4 / 2026-12-16.5",
+      "archive": "KT84-R4 / 2026-12-16.5",
       "directory": "papers/unknot-four-crossings",
       "package": "archives/unknot-four-crossings-with-lean.zip",
       "visibility": "public",
@@ -269,11 +269,11 @@
         "scope": "Paths of steps between generic spherical polygons with integer coordinates, and the lower bound for words. The passage to arbitrary diagrams is proved in the paper. The existence of a path to fewer crossings is outside the formal claim."
       },
       "sha256": {
-        "papers/unknot-four-crossings/unknot-four-crossings.pdf": "6e24f1ef93dff8252b1342bcf042cb8554693a53ebc1c9348d43db77a0c7d798",
-        "papers/unknot-four-crossings/unknot-four-crossings.tex": "7b9859cf8f475ffa7bf07d4556319dd4463a6d73e1c473575f72a5db6d348a82",
-        "papers/unknot-four-crossings/README.md": "170403d9fa8b28229a406bd95654f032a599749ace66b3a1d89acede94143618",
-        "papers/unknot-four-crossings/SHA256SUMS": "4199d8adc02194c1c5bae1fb5986ffcd20807189f2313c8069cae19bc0960530",
-        "archives/unknot-four-crossings-with-lean.zip": "a7008a0fcd92b304660655e12d9b8cccc489723e8194aa55c34e44db63297aa2"
+        "papers/unknot-four-crossings/unknot-four-crossings.pdf": "8aa4a6fe8844f44d5a787bf68e45aca0c035362368e64fb846d103a0ec2c208a",
+        "papers/unknot-four-crossings/unknot-four-crossings.tex": "b192e4dcfdb738385e394a805562c1cb73a46a15e24e98cf02a406676f46f3dc",
+        "papers/unknot-four-crossings/README.md": "c6322f3f4ad381794d2f836119a861da2adc853066a614ea7bd2682589a90b9f",
+        "papers/unknot-four-crossings/SHA256SUMS": "3b21a8055323118da6c67d45458222562e09c8012e0f055a1dc0a19e0e1b74df",
+        "archives/unknot-four-crossings-with-lean.zip": "f7a43d66d39f4e06869467973d7f2f6cec76e9c64ecf2938cf5ceeb6a11a5bba"
       },
       "pdf": "papers/unknot-four-crossings/unknot-four-crossings.pdf",
       "tex": "papers/unknot-four-crossings/unknot-four-crossings.tex",
@@ -291,11 +291,13 @@
         "https://github.com/KamuiTranslator/math-research/blob/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings/lean/KT84Moves_K82.lean#L974",
         "https://github.com/KamuiTranslator/math-research/blob/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings/lean/KT84Three_K107b.lean#L961",
         "https://github.com/KamuiTranslator/math-research/blob/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings/lean/KT84Plane_K75b.lean#L163",
+        "https://github.com/KamuiTranslator/math-research/blob/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings/lean/KT84Edge_K110b.lean#L485",
         "https://github.com/KamuiTranslator/math-research/blob/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings/lean/LensFace.lean#L563",
         "https://github.com/KamuiTranslator/math-research/blob/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings/lean/Floor87.lean#L11",
         "https://github.com/KamuiTranslator/math-research/blob/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings/lean/Reads84.lean#L85",
         "https://github.com/KamuiTranslator/math-research/blob/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings/lean/Reads84.lean#L86",
-        "https://github.com/KamuiTranslator/math-research/blob/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings/lean/Initial84.lean#L52"
+        "https://github.com/KamuiTranslator/math-research/blob/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings/lean/Initial84.lean#L52",
+        "https://github.com/KamuiTranslator/math-research/blob/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings/lean/Initial84.lean#L61"
       ]
     }
   ],
