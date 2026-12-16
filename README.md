@@ -13,6 +13,7 @@ Research papers and proofs from **KAMUI Decision AI**. Open a paper for the argu
 | 003 | [Discriminant exponents for the minimal integral Mahler measure of quartic Galois fields](papers/mahler-quartic-fields/mahler-quartic-fields.pdf) | [Lean](papers/mahler-quartic-fields/Paper91.lean) | [ZIP](archives/mahler-quartic-fields-with-lean.zip) |
 | 004 | [Kaneko–Koike Conjecture 2 at depth two](papers/quasimodular-positivity/papers/depth-two.pdf) | [Lean](papers/quasimodular-positivity/src/DepthTwoExact.lean) | [ZIP](archives/quasimodular-positivity-with-lean.zip) |
 | 005 | [Strict positivity for Lee’s modular forms and a sharp convolution bound](papers/quasimodular-positivity/papers/lee.pdf) | [Lean](papers/quasimodular-positivity/src/StrictG.lean) | [ZIP](archives/quasimodular-positivity-with-lean.zip) |
+| 006 | [An unknot diagram requiring at least four extra crossings](papers/unknot-four-crossings/unknot-four-crossings.pdf) | [Lean](papers/unknot-four-crossings/lean/Full84.lean) | [ZIP](archives/unknot-four-crossings-with-lean.zip) |
 
 Papers 004 and 005 share one ZIP archive.
 
@@ -27,6 +28,8 @@ Papers 004 and 005 share one ZIP archive.
 **004 · Modular forms.** At level one and exact depth two, the coefficients after the normalized leading term are strictly positive. This covers even weights at least four except weight six, where there is no form of exact depth two. Depths three and four and the denominator question remain outside the result.
 
 **005 · Modular forms.** The series in [Lee’s Remark 4.26](https://arxiv.org/pdf/2608.15415v2#page=29) has strictly positive coefficients in every degree for positive $N$. The [proof guide](papers/quasimodular-positivity/) separates the formal power series results of Papers 004 and 005 from their analytic interpretation.
+
+**006 · Knot theory.** An 84-crossing diagram of the unknot cannot be simplified by Reidemeister moves without passing through a diagram with at least 88 crossings. The lower bound is proved by a computation and, for spherical polygons, by a [Lean proof without hypotheses](papers/unknot-four-crossings/#what-lean-checks). Whether 88 crossings are enough remains open, as does the conjecture that the number of extra crossings is unbounded.
 
 ## Research notes
 

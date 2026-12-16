@@ -1,0 +1,941 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{microtype}
+\usepackage[width=158mm,height=235mm,top=30mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={An unknot diagram requiring at least four extra crossings},
+pdfauthor={Kamui Translator},pdfsubject={Knot theory},pdfborder={0 0 0}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\itshape An unknot diagram requiring at least four extra crossings}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RI}{\mathrm{I}}
+\newcommand{\RII}{\mathrm{II}}
+\newcommand{\RIII}{\mathrm{III}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\htop}{\operatorname{Top}}
+\definecolor{leanlink}{rgb}{.05,.22,.55}
+\newcommand{\src}[2]{\href{https://github.com/KamuiTranslator/math-research/blob/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings/lean/#1}{\textcolor{leanlink}{\texttt{#2}}}}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.91}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.88}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries An unknot diagram requiring\\[3pt] at least four extra crossings\par}
+\vspace{12pt}
+{\large Kamui Translator\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+We give an 84-crossing diagram \(D\) of the unknot on the sphere with the following property. Every sequence of Reidemeister moves from \(D\) to a diagram with fewer than 84 crossings passes through a diagram with at least 88 crossings. Thus \(D\) cannot be untangled without at least four extra crossings. The largest lower bound previously proved for an unknot diagram was, to our knowledge, three. The diagram is a connected sum of two copies of a 42-crossing diagram cut from the diagram \(PZ_{78}\) of Burton et al. The lower bound is proved by an exhaustive computation in the Reidemeister graph up to 87 crossings. A second proof, for diagrams given by spherical polygons, has been checked in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+Let \(c(X)\) be the number of double points of a knot diagram \(X\) on \(S^2\). Diagrams are smooth or piecewise linear with finitely many transverse double points. A path \(\gamma=(X_0,\ldots,X_r)\) consists of standard Reidemeister moves in either direction, up to isotopy of the sphere. A move is supported in a closed disk whose boundary meets the diagram transversely away from double points, and inside the disk it is one of the three standard pictures, up to a homeomorphism of the disk. The height of \(\gamma\) is \(\max_i c(X_i)\). For a diagram of the unknot let
+\[
+  \htop(X)=\min_{\gamma:X\leadsto O}\max_{Y\in\gamma}c(Y),
+  \qquad m(X)=\htop(X)-c(X),
+\]
+where \(O\) is an embedded circle. Thus \(m(X)\) is the number of extra crossings needed to untangle \(X\).
+
+\begin{theorem}\label{thm:main}
+The diagram \(D\) in Figure~\ref{fig:plate} is a diagram of the unknot with \(c(D)=84\). Every path of Reidemeister moves on the sphere from \(D\) to a diagram with at most \(83\) crossings has height at least \(88\).
+\end{theorem}
+
+\begin{corollary}\label{cor:four}
+\(\htop(D)\ge 88\) and \(m(D)\ge4\). The same bounds hold for Reidemeister moves in the plane, for every planar drawing of \(D\).
+\end{corollary}
+\begin{proof}
+The circle has no crossings, and a path in the plane is also a path on the sphere.
+\end{proof}
+
+It is a folklore conjecture that \(m\) is unbounded on diagrams of the unknot. Lunel, de Mesmay and Spreer state it as Conjecture~1.1 in~\cite{LMS}, for diagrams in the plane. A proof was claimed by Kauffman and Lambropoulou~\cite{KL}, but the argument is questioned in~\cite[Section~2.2]{Burton}; see also~\cite{LMS}. Freedman, He and Wang~\cite{FHW} drew a 32-crossing diagram that was believed to need four extra crossings in the plane. Burton et al.\ showed that on the sphere it needs only one~\cite[Section~2.2]{Burton}. In Section~3 of the same paper they gave diagrams with \(m(D_{28})=3\), \(m(D_{43})\ge3\) and \(m(PZ_{78})\ge3\), also on the sphere. We know of no earlier proof that \(m(X)\ge4\) for some diagram \(X\) of the unknot.
+
+More is known for links. Theorem~1.2 of~\cite{LMS} gives diagrams of split links with three components for which the number of extra crossings needed to split them is unbounded. He and Lunel~\cite{HL} construct unknot diagrams that resist simplification even when strand pickups are allowed, and leave open how many extra crossings they need. Hass asks in~\cite[Problem~1.78]{K3} for the maximum \(h(n)\) of \(\htop(X)\) over all unknot diagrams \(X\) with \(n\) crossings, and records that \(h(n)\ge n+3\) for certain \(n\). Corollary~\ref{cor:four} gives \(h(84)\ge88\). We do not know whether \(\htop(D)=88\).
+
+Two proofs of the lower bound are given. Sections~\ref{sec:discs}--\ref{sec:compute} reduce it to a finite computation, which we carried out with a C++ program. Section~\ref{sec:lean} describes a proof for spherical polygons in which the finite part is also checked by the Lean~4 kernel~\cite{Lean}, and deduces the lower bound of Theorem~\ref{thm:main} from it without using the program.
+
+As a knot, \(D\) is a connected sum of two trivial knots. Reidemeister moves may, however, carry strands across the two points where the summands are joined, so the summands cannot be treated one at a time. The computation regards \(D\) as a single diagram and allows every move.
+
+\section{The diagram and its closed summand}
+Petronio and Zanellati~\cite{PZ} give a 138-crossing diagram of the unknot in their Figure~14. Burton et al.~\cite{Burton} simplified it, passing through 140 crossings, to the diagram \(PZ_{78}\) in their Figure~11, where its signed traversal is also given. In that traversal, numbered from zero, take visits 56 through 139 inclusive. The segment begins \(+37,+38,+35,+39\) and ends \(+50,+77,+61,+73\). Its 84 visits contain both branches of each of 42 crossings. Retain their cyclic orders and overpasses, and relabel the crossings \(1,\ldots,42\) in order of first appearance. In Figure~\ref{fig:plate} the lower portion is this arc. A half-turn in the drawing plane gives the other copy. The traversal continues through both, with the second copy's crossing labels increased by 42 in absolute value.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{.548\linewidth}\centering
+\begin{tikzpicture}[x=0.46cm,y=-0.46cm,line cap=round,line join=round]
+\draw[densely dashed,thin] (-2.6,10)--(15.6,10);
+\draw[rounded corners=1.3pt,line width=.68pt] (8,10)--(8,21)--(13,21)--(13,15)--(4,15)--(4,19)--(10,19)--(10,13)--(1,13)--(1,17)--(12,17)--(12,12)--(9,12)--(9,16)--(2,16)--(2,22)--(14,22)--(14,18)--(0,18)--(0,11)--(11,11)--(11,20)--(3,20)--(3,14)--(15,14)--(15,23)--(5,23)--(5,10)--(5,-1)--(0,-1)--(0,5)--(9,5)--(9,1)--(3,1)--(3,7)--(12,7)--(12,3)--(1,3)--(1,8)--(4,8)--(4,4)--(11,4)--(11,-2)--(-1,-2)--(-1,2)--(13,2)--(13,9)--(2,9)--(2,0)--(10,0)--(10,6)--(-2,6)--(-2,-3)--(8,-3)--(8,10)--cycle;
+\fill[white] (8,11) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,10.79)--(8,11.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,11) {1};
+\fill[white] (8,13) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,12.79)--(8,13.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,13) {2};
+\fill[white] (8,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,13.79)--(8,14.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,14) {3};
+\fill[white] (8,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,14.79)--(8,15.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,15) {4};
+\fill[white] (8,16) circle[radius=1.85pt];
+\draw[line width=.68pt] (8.21,16)--(7.79,16);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,16) {5};
+\fill[white] (8,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,16.79)--(8,17.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,17) {6};
+\fill[white] (8,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,17.79)--(8,18.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,18) {7};
+\fill[white] (8,19) circle[radius=1.85pt];
+\draw[line width=.68pt] (7.79,19)--(8.21,19);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,19) {8};
+\fill[white] (8,20) circle[radius=1.85pt];
+\draw[line width=.68pt] (8.21,20)--(7.79,20);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,20) {9};
+\fill[white] (13,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (13,18.21)--(13,17.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (13,18) {10};
+\fill[white] (12,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (12.21,15)--(11.79,15);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (12,15) {11};
+\fill[white] (11,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (11,14.79)--(11,15.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (11,15) {12};
+\fill[white] (10,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (10,15.21)--(10,14.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (10,15) {13};
+\fill[white] (9,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (9.21,15)--(8.79,15);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (9,15) {14};
+\fill[white] (5,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,15.21)--(5,14.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,15) {15};
+\fill[white] (4,16) circle[radius=1.85pt];
+\draw[line width=.68pt] (4,15.79)--(4,16.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (4,16) {16};
+\fill[white] (4,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (3.79,17)--(4.21,17);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (4,17) {17};
+\fill[white] (4,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (4.21,18)--(3.79,18);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (4,18) {18};
+\fill[white] (5,19) circle[radius=1.85pt];
+\draw[line width=.68pt] (4.79,19)--(5.21,19);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,19) {19};
+\fill[white] (10,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (10.21,18)--(9.79,18);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (10,18) {20};
+\fill[white] (10,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (9.79,17)--(10.21,17);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (10,17) {21};
+\fill[white] (10,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (10,14.21)--(10,13.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (10,14) {22};
+\fill[white] (9,13) circle[radius=1.85pt];
+\draw[line width=.68pt] (9,12.79)--(9,13.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (9,13) {23};
+\fill[white] (5,13) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,13.21)--(5,12.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,13) {24};
+\fill[white] (2,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (2,16.79)--(2,17.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (2,17) {25};
+\fill[white] (3,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (2.79,17)--(3.21,17);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (3,17) {26};
+\fill[white] (5,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,17.21)--(5,16.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,17) {27};
+\fill[white] (11,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (10.79,17)--(11.21,17);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (11,17) {28};
+\fill[white] (12,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (11.79,14)--(12.21,14);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (12,14) {29};
+\fill[white] (11,12) circle[radius=1.85pt];
+\draw[line width=.68pt] (11.21,12)--(10.79,12);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (11,12) {30};
+\fill[white] (9,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (8.79,14)--(9.21,14);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (9,14) {31};
+\fill[white] (5,16) circle[radius=1.85pt];
+\draw[line width=.68pt] (5.21,16)--(4.79,16);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,16) {32};
+\fill[white] (3,16) circle[radius=1.85pt];
+\draw[line width=.68pt] (3,16.21)--(3,15.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (3,16) {33};
+\fill[white] (2,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (2,17.79)--(2,18.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (2,18) {34};
+\fill[white] (5,22) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,22.21)--(5,21.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,22) {35};
+\fill[white] (11,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (11.21,18)--(10.79,18);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (11,18) {36};
+\fill[white] (5,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,18.21)--(5,17.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,18) {37};
+\fill[white] (3,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (3.21,18)--(2.79,18);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (3,18) {38};
+\fill[white] (5,11) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,11.21)--(5,10.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,11) {39};
+\fill[white] (11,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (11,13.79)--(11,14.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (11,14) {40};
+\fill[white] (5,20) circle[radius=1.85pt];
+\draw[line width=.68pt] (5.21,20)--(4.79,20);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,20) {41};
+\fill[white] (5,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,14.21)--(5,13.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,14) {42};
+\fill[white] (5,9) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,9.21)--(5,8.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,9) {43};
+\fill[white] (5,7) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,7.21)--(5,6.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,7) {44};
+\fill[white] (5,6) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,6.21)--(5,5.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,6) {45};
+\fill[white] (5,5) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,5.21)--(5,4.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,5) {46};
+\fill[white] (5,4) circle[radius=1.85pt];
+\draw[line width=.68pt] (4.79,4)--(5.21,4);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,4) {47};
+\fill[white] (5,3) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,3.21)--(5,2.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,3) {48};
+\fill[white] (5,2) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,2.21)--(5,1.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,2) {49};
+\fill[white] (5,1) circle[radius=1.85pt];
+\draw[line width=.68pt] (5.21,1)--(4.79,1);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,1) {50};
+\fill[white] (5,0) circle[radius=1.85pt];
+\draw[line width=.68pt] (4.79,0)--(5.21,0);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,0) {51};
+\fill[white] (0,2) circle[radius=1.85pt];
+\draw[line width=.68pt] (0,1.79)--(0,2.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (0,2) {52};
+\fill[white] (1,5) circle[radius=1.85pt];
+\draw[line width=.68pt] (0.79,5)--(1.21,5);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (1,5) {53};
+\fill[white] (2,5) circle[radius=1.85pt];
+\draw[line width=.68pt] (2,5.21)--(2,4.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (2,5) {54};
+\fill[white] (3,5) circle[radius=1.85pt];
+\draw[line width=.68pt] (3,4.79)--(3,5.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (3,5) {55};
+\fill[white] (4,5) circle[radius=1.85pt];
+\draw[line width=.68pt] (3.79,5)--(4.21,5);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (4,5) {56};
+\fill[white] (8,5) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,4.79)--(8,5.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,5) {57};
+\fill[white] (9,4) circle[radius=1.85pt];
+\draw[line width=.68pt] (9,4.21)--(9,3.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (9,4) {58};
+\fill[white] (9,3) circle[radius=1.85pt];
+\draw[line width=.68pt] (9.21,3)--(8.79,3);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (9,3) {59};
+\fill[white] (9,2) circle[radius=1.85pt];
+\draw[line width=.68pt] (8.79,2)--(9.21,2);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (9,2) {60};
+\fill[white] (8,1) circle[radius=1.85pt];
+\draw[line width=.68pt] (8.21,1)--(7.79,1);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,1) {61};
+\fill[white] (3,2) circle[radius=1.85pt];
+\draw[line width=.68pt] (2.79,2)--(3.21,2);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (3,2) {62};
+\fill[white] (3,3) circle[radius=1.85pt];
+\draw[line width=.68pt] (3.21,3)--(2.79,3);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (3,3) {63};
+\fill[white] (3,6) circle[radius=1.85pt];
+\draw[line width=.68pt] (3,5.79)--(3,6.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (3,6) {64};
+\fill[white] (4,7) circle[radius=1.85pt];
+\draw[line width=.68pt] (4,7.21)--(4,6.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (4,7) {65};
+\fill[white] (8,7) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,6.79)--(8,7.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,7) {66};
+\fill[white] (11,3) circle[radius=1.85pt];
+\draw[line width=.68pt] (11,3.21)--(11,2.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (11,3) {67};
+\fill[white] (10,3) circle[radius=1.85pt];
+\draw[line width=.68pt] (10.21,3)--(9.79,3);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (10,3) {68};
+\fill[white] (8,3) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,2.79)--(8,3.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,3) {69};
+\fill[white] (2,3) circle[radius=1.85pt];
+\draw[line width=.68pt] (2.21,3)--(1.79,3);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (2,3) {70};
+\fill[white] (1,6) circle[radius=1.85pt];
+\draw[line width=.68pt] (1.21,6)--(0.79,6);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (1,6) {71};
+\fill[white] (2,8) circle[radius=1.85pt];
+\draw[line width=.68pt] (1.79,8)--(2.21,8);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (2,8) {72};
+\fill[white] (4,6) circle[radius=1.85pt];
+\draw[line width=.68pt] (4.21,6)--(3.79,6);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (4,6) {73};
+\fill[white] (8,4) circle[radius=1.85pt];
+\draw[line width=.68pt] (7.79,4)--(8.21,4);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,4) {74};
+\fill[white] (10,4) circle[radius=1.85pt];
+\draw[line width=.68pt] (10,3.79)--(10,4.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (10,4) {75};
+\fill[white] (11,2) circle[radius=1.85pt];
+\draw[line width=.68pt] (11,2.21)--(11,1.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (11,2) {76};
+\fill[white] (8,-2) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,-2.21)--(8,-1.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,-2) {77};
+\fill[white] (2,2) circle[radius=1.85pt];
+\draw[line width=.68pt] (1.79,2)--(2.21,2);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (2,2) {78};
+\fill[white] (8,2) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,1.79)--(8,2.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,2) {79};
+\fill[white] (10,2) circle[radius=1.85pt];
+\draw[line width=.68pt] (9.79,2)--(10.21,2);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (10,2) {80};
+\fill[white] (8,9) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,8.79)--(8,9.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,9) {81};
+\fill[white] (2,6) circle[radius=1.85pt];
+\draw[line width=.68pt] (2,6.21)--(2,5.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (2,6) {82};
+\fill[white] (8,0) circle[radius=1.85pt];
+\draw[line width=.68pt] (7.79,0)--(8.21,0);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,0) {83};
+\fill[white] (8,6) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,5.79)--(8,6.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,6) {84};
+\draw[-{Stealth[length=3pt]},line width=.9pt] (8,9.62)--(8,10.43);
+\end{tikzpicture}\\[-1pt]
+{\small \(D\)}
+\end{minipage}\hfill
+\begin{minipage}[c]{.425\linewidth}\centering
+\begin{tikzpicture}[x=0.375cm,y=-0.375cm,line cap=round,line join=round]
+\draw[rounded corners=1.3pt,line width=.68pt] (8,10)--(8,21)--(13,21)--(13,15)--(4,15)--(4,19)--(10,19)--(10,13)--(1,13)--(1,17)--(12,17)--(12,12)--(9,12)--(9,16)--(2,16)--(2,22)--(14,22)--(14,18)--(0,18)--(0,11)--(11,11)--(11,20)--(3,20)--(3,14)--(15,14)--(15,23)--(5,23)--(5,10)--cycle;
+\fill[white] (8,11) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,10.79)--(8,11.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,11) {1};
+\fill[white] (8,13) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,12.79)--(8,13.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,13) {2};
+\fill[white] (8,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,13.79)--(8,14.21);
+\fill[white] (8,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,14.79)--(8,15.21);
+\fill[white] (8,16) circle[radius=1.85pt];
+\draw[line width=.68pt] (8.21,16)--(7.79,16);
+\fill[white] (8,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,16.79)--(8,17.21);
+\fill[white] (8,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,17.79)--(8,18.21);
+\fill[white] (8,19) circle[radius=1.85pt];
+\draw[line width=.68pt] (7.79,19)--(8.21,19);
+\fill[white] (8,20) circle[radius=1.85pt];
+\draw[line width=.68pt] (8.21,20)--(7.79,20);
+\fill[white] (13,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (13,18.21)--(13,17.79);
+\fill[white] (12,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (12.21,15)--(11.79,15);
+\fill[white] (11,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (11,14.79)--(11,15.21);
+\fill[white] (10,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (10,15.21)--(10,14.79);
+\fill[white] (9,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (9.21,15)--(8.79,15);
+\fill[white] (5,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,15.21)--(5,14.79);
+\fill[white] (4,16) circle[radius=1.85pt];
+\draw[line width=.68pt] (4,15.79)--(4,16.21);
+\fill[white] (4,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (3.79,17)--(4.21,17);
+\fill[white] (4,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (4.21,18)--(3.79,18);
+\fill[white] (5,19) circle[radius=1.85pt];
+\draw[line width=.68pt] (4.79,19)--(5.21,19);
+\fill[white] (10,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (10.21,18)--(9.79,18);
+\fill[white] (10,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (9.79,17)--(10.21,17);
+\fill[white] (10,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (10,14.21)--(10,13.79);
+\fill[white] (9,13) circle[radius=1.85pt];
+\draw[line width=.68pt] (9,12.79)--(9,13.21);
+\fill[white] (5,13) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,13.21)--(5,12.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,13) {24};
+\fill[white] (2,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (2,16.79)--(2,17.21);
+\fill[white] (3,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (2.79,17)--(3.21,17);
+\fill[white] (5,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,17.21)--(5,16.79);
+\fill[white] (11,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (10.79,17)--(11.21,17);
+\fill[white] (12,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (11.79,14)--(12.21,14);
+\fill[white] (11,12) circle[radius=1.85pt];
+\draw[line width=.68pt] (11.21,12)--(10.79,12);
+\fill[white] (9,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (8.79,14)--(9.21,14);
+\fill[white] (5,16) circle[radius=1.85pt];
+\draw[line width=.68pt] (5.21,16)--(4.79,16);
+\fill[white] (3,16) circle[radius=1.85pt];
+\draw[line width=.68pt] (3,16.21)--(3,15.79);
+\fill[white] (2,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (2,17.79)--(2,18.21);
+\fill[white] (5,22) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,22.21)--(5,21.79);
+\fill[white] (11,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (11.21,18)--(10.79,18);
+\fill[white] (5,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,18.21)--(5,17.79);
+\fill[white] (3,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (3.21,18)--(2.79,18);
+\fill[white] (5,11) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,11.21)--(5,10.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,11) {39};
+\fill[white] (11,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (11,13.79)--(11,14.21);
+\fill[white] (5,20) circle[radius=1.85pt];
+\draw[line width=.68pt] (5.21,20)--(4.79,20);
+\fill[white] (5,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,14.21)--(5,13.79);
+\end{tikzpicture}\\
+{\small Closed summand \(B\)}\\[9pt]
+\begin{tikzpicture}[x=0.375cm,y=-0.375cm,line cap=round,line join=round]
+\draw[rounded corners=1.3pt,line width=.68pt] (8,12)--(8,21)--(13,21)--(13,15)--(4,15)--(4,19)--(10,19)--(10,13)--(1,13)--(1,17)--(12,17)--(12,12)--(9,12)--(9,16)--(2,16)--(2,22)--(14,22)--(14,18)--(0,18)--(0,11)--(11,11)--(11,20)--(3,20)--(3,14)--(15,14)--(15,23)--(5,23)--(5,12)--cycle;
+\fill[white] (8,13) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,12.79)--(8,13.21);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (8,13) {2};
+\fill[white] (8,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,13.79)--(8,14.21);
+\fill[white] (8,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,14.79)--(8,15.21);
+\fill[white] (8,16) circle[radius=1.85pt];
+\draw[line width=.68pt] (8.21,16)--(7.79,16);
+\fill[white] (8,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,16.79)--(8,17.21);
+\fill[white] (8,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (8,17.79)--(8,18.21);
+\fill[white] (8,19) circle[radius=1.85pt];
+\draw[line width=.68pt] (7.79,19)--(8.21,19);
+\fill[white] (8,20) circle[radius=1.85pt];
+\draw[line width=.68pt] (8.21,20)--(7.79,20);
+\fill[white] (13,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (13,18.21)--(13,17.79);
+\fill[white] (12,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (12.21,15)--(11.79,15);
+\fill[white] (11,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (11,14.79)--(11,15.21);
+\fill[white] (10,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (10,15.21)--(10,14.79);
+\fill[white] (9,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (9.21,15)--(8.79,15);
+\fill[white] (5,15) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,15.21)--(5,14.79);
+\fill[white] (4,16) circle[radius=1.85pt];
+\draw[line width=.68pt] (4,15.79)--(4,16.21);
+\fill[white] (4,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (3.79,17)--(4.21,17);
+\fill[white] (4,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (4.21,18)--(3.79,18);
+\fill[white] (5,19) circle[radius=1.85pt];
+\draw[line width=.68pt] (4.79,19)--(5.21,19);
+\fill[white] (10,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (10.21,18)--(9.79,18);
+\fill[white] (10,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (9.79,17)--(10.21,17);
+\fill[white] (10,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (10,14.21)--(10,13.79);
+\fill[white] (9,13) circle[radius=1.85pt];
+\draw[line width=.68pt] (9,12.79)--(9,13.21);
+\fill[white] (5,13) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,13.21)--(5,12.79);
+\node[anchor=south west,inner sep=.75pt,font=\fontsize{5.4}{6}\selectfont] at (5,13) {24};
+\fill[white] (2,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (2,16.79)--(2,17.21);
+\fill[white] (3,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (2.79,17)--(3.21,17);
+\fill[white] (5,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,17.21)--(5,16.79);
+\fill[white] (11,17) circle[radius=1.85pt];
+\draw[line width=.68pt] (10.79,17)--(11.21,17);
+\fill[white] (12,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (11.79,14)--(12.21,14);
+\fill[white] (11,12) circle[radius=1.85pt];
+\draw[line width=.68pt] (11.21,12)--(10.79,12);
+\fill[white] (9,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (8.79,14)--(9.21,14);
+\fill[white] (5,16) circle[radius=1.85pt];
+\draw[line width=.68pt] (5.21,16)--(4.79,16);
+\fill[white] (3,16) circle[radius=1.85pt];
+\draw[line width=.68pt] (3,16.21)--(3,15.79);
+\fill[white] (2,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (2,17.79)--(2,18.21);
+\fill[white] (5,22) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,22.21)--(5,21.79);
+\fill[white] (11,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (11.21,18)--(10.79,18);
+\fill[white] (5,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,18.21)--(5,17.79);
+\fill[white] (3,18) circle[radius=1.85pt];
+\draw[line width=.68pt] (3.21,18)--(2.79,18);
+\fill[white] (11,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (11,13.79)--(11,14.21);
+\fill[white] (5,20) circle[radius=1.85pt];
+\draw[line width=.68pt] (5.21,20)--(4.79,20);
+\fill[white] (5,14) circle[radius=1.85pt];
+\draw[line width=.68pt] (5,14.21)--(5,13.79);
+\end{tikzpicture}\\
+{\small \(B\) after deleting \(1,39\)}
+\end{minipage}
+\caption{Left, the two copies joined across the dashed line. Together with the point at infinity this line is a circle that separates the copies and meets the diagram in two points. The arrow gives the traversal into crossing~1. Right, capping the lower arc makes \(+39,+1\) consecutive. Pushing that cap across the horizontal strand cancels the two crossings. The labels in the lower right retain the original numbering.}\label{fig:plate}
+\end{figure}
+
+The diagram is also determined by the following data. A positive visit passes over and a negative visit passes under. Write \(O_i^-,O_i^+\) for the incoming and outgoing overpassing half-edges at crossing \(i\), and \(U_i^-,U_i^+\) for the corresponding underpassing half-edges. For \(\epsilon_i=+1\) the counterclockwise order is
+\begin{equation}
+       (U_i^-,O_i^+,U_i^+,O_i^-).
+       \label{eq:rotation}
+\end{equation}
+For \(\epsilon_i=-1\) reverse the cyclic order. The traversal of one block, \(A\), is given row by row below.
+\[
+\begin{array}{rrrrrrrrrrrrrr}
+ 1&2&3&4&-5&6&7&-8&-9&10&11&-12&-13&14\\
+ -4&-15&16&-17&-18&19&8&-20&-21&13&22&-23&-2&-24\\
+ -25&26&17&-27&-6&21&28&-11&-29&30&23&-31&-14&5\\
+ 32&-16&-33&25&34&-35&-10&36&20&-7&-37&18&38&-34\\
+ -39&-1&-30&40&12&-28&-36&9&41&-38&-26&33&-42&-3\\
+ 31&-22&-40&29&35&-41&-19&37&27&-32&15&42&24&39
+\end{array}
+\]
+The signs \(\epsilon_1,\ldots,\epsilon_{42}\), in three successive groups of fourteen, are
+\[
+\begin{array}{*{14}{c}}
+ +&-&+&-&+&+&-&-&+&+&-&-&+&+\\
+ +&-&-&+&+&-&+&-&-&+&+&+&-&-\\
+ +&+&-&-&+&-&-&+&+&-&-&+&-&-
+\end{array}
+\]
+Put \(A^{+42}_j=A_j+42\sgn(A_j)\). The word of \(D\) is \(A A^{+42}\), with sign list \((\epsilon,\epsilon)\). The closure \(B\) of the single arc has cyclic word \(A\) with signs \(\epsilon\). In \(B\) the two ends of the arc are joined by an edge from \(+39\) to \(+1\).
+
+\begin{lemma}\label{lem:unknot}
+The closed summand \(B\) reduces to \(O\) by 21 moves of type~\(\RII\). The doubled diagram \(D\) represents the unknot.
+\end{lemma}
+\begin{proof}
+In \(B\), the edge \(+39,+1\) and the edge \(-39,-1\) bound an empty bigon. The former is over at both ends. After deleting these two crossings, renumber the remaining crossings \(1,2,\ldots\) in increasing order. Repeating the same operation, the pairs to delete, in the labels current at each step, are
+\[
+\begin{array}{rrrrrrr}
+ (1,39)&(1,23)&(1,38)&(1,12)&(1,26)&(9,10)&(1,18)\\
+ (20,21)&(14,15)&(13,14)&(7,8)&(13,14)&(12,13)&(4,5)\\
+ (9,10)&(3,4)&(5,6)&(1,5)&(1,2)&(2,3)&(1,2).
+\end{array}
+\]
+For each pair the two edges give a face of length two under the rotation~\eqref{eq:rotation}, with two overpasses on one edge and two underpasses on the other. The crossing count decreases from 42 to zero on a single traversed component.
+
+Remove a short open subarc of the closing edge in each of two copies of \(B\). Join the two cut spheres along small boundary circles so that the two remaining arcs are traversed in succession. The connecting strands have no crossings, and the words and signs concatenate to give exactly \(D\). The separating sphere for the connected sum meets the knot twice. Thus its knot type is the sum of two unknots. In \(D\) the two edges at the cut run between the blocks, so the first bigon deletion of the single closure is unavailable there.
+\end{proof}
+
+\section{Encoding spherical diagrams}
+Orient the source circle of a connected diagram. For \(n>0\) write its \(2n\) visits as \(w_j\) with \(j\in\mathbb Z/(2n)\). Crossing \(i\) occurs once as \(+i\) and once as \(-i\). Write \(\mu(j)\) for the other visit to the crossing at \(j\). An edge runs from visit \(j\) to visit \(j+1\). We identify words under a cyclic change of starting visit and a simultaneous renaming of crossings and their signs.
+
+\begin{lemma}\label{lem:transport}
+Equivalent decorated words for spherical diagrams determine an orientation-preserving homeomorphism of their projection spheres carrying the oriented immersed circle, each overpassing branch and every incident face to its counterpart. Every move disk and its result can be transported between the two representatives.
+\end{lemma}
+\begin{proof}
+Thicken the graph by taking a disk at each crossing and a band along each edge. The word determines the edge attachments and opposite half-edges, and~\eqref{eq:rotation} determines each vertex disk with its oriented cyclic order. The equivalence hence extends to an orientation-preserving homeomorphism of the thickenings. Every boundary circle of the connected thickening in \(S^2\) bounds an exterior disk: the interior of the thickening is connected and lies wholly to one side of that circle. These exterior disks are exactly the complementary components. Extend the boundary maps over them. This also works when the boundary walk of a face passes through the same vertex more than once. The extension and its inverse carry disk moves to disk moves and agree with the diagram correspondence off their supports.
+\end{proof}
+
+Orientations can be carried along a path of diagrams: choose an orientation of \(D\) and continue it across each move. We do not identify a diagram with its mirror image or with its reverse.
+
+To decide whether two words are equivalent, attach to visit \(j\) the token
+\[
+  4\big((\mu(j)-j)\bmod 2n\big)+2[\,w_j>0\,]+[\,\epsilon_{|w_j|}>0\,].
+\]
+Use the lexicographically least cyclic rotation of this token sequence. From any rotation of the sequence one recovers \(\mu\), the heights and the crossing signs. Giving a name to each pair \(\{j,\mu(j)\}\) reconstructs the word up to renaming. Hence two words are equivalent if and only if these sequences are equal. This includes words with a nontrivial period.
+
+\section{Faces and moves}\label{sec:discs}
+To trace a face, follow an edge to a crossing and leave along the next half-edge in counterclockwise order. More explicitly, if a side arrives at \(j\) with direction \(q=+1\) along the traversal or \(q=-1\) against it, the departure is at \(\mu(j)\) in direction
+\begin{equation}
+               -q\,\sgn(w_j)\,\epsilon_{|w_j|}.
+               \label{eq:turn}
+\end{equation}
+For example, a forward overpassing arrival at a positive crossing turns onto the incoming underpassing half-edge, which it follows backwards. Reversing the arrival exchanges the two departures, and reversing the rotation exchanges them again. This proves~\eqref{eq:turn} for both branches and both signs. The permutation on the \(4n\) directed edge sides has \(F\) cycles. Capping them gives a closed orientable surface of Euler characteristic \(n-2n+F\); it is a sphere precisely when \(F=n+2\). The empty word is the separate zero-crossing circle.
+
+We now translate the Reidemeister moves into operations on words. Let \(w\) be a word with \(n\ge1\) crossings and \(F=n+2\). Call the place before visit \(i\) the gap \(i\). The \emph{operations} on \(w\) are the following.
+\begin{enumerate}
+\item[(\(\RI^-\))] If the two visits to a crossing are adjacent, delete them.
+\item[(\(\RII^-\))] Let \(f\) be a face of length two with distinct corners. If one edge of \(f\) is over at both ends and the other is under at both ends, delete the four visits to the two corners.
+\item[(\(\RIII\))] Let \(f\) be a face of length three with distinct corners. The rank of an edge of \(f\) is the number of its ends that are overpasses. If the three ranks are \(0,1,2\), exchange the two visits at the ends of each of the three edges.
+\item[(\(\RI^+\))] Insert \(px,-px\) in a gap, where \(x=n+1\) is a new crossing, \(p=\pm1\) and \(\epsilon_x=\pm1\).
+\item[(\(\RII^+\))] Let \(x=n+1\) and \(y=n+2\) be new crossings with \(\epsilon_x=h\) and \(\epsilon_y=-h\), and let \(p,h=\pm1\). Choose gaps \(i\le j\). Insert \(px,py\) in gap \(i\) and either \(-px,-py\) or \(-py,-px\) in gap \(j\), after the first pair if \(i=j\). This is allowed if the new word satisfies \(F=(n+2)+2\).
+\end{enumerate}
+All other visits keep their order and all other crossings keep their signs.
+
+The condition on the ranks in (\(\RIII\)) is necessary. In Figure~\ref{fig:cyclic} the strands at the corners \(4,5,14\) of a face of \(D\) satisfy \(a>b\), \(b>c\) and \(c>a\), where \(>\) means that the first strand passes over the second. All ranks are~1, and no strand can slide across the crossing of the other two.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.3cm,y=-1.3cm,line width=.85pt,line cap=round]
+\draw[-{Stealth[length=4pt]}] (0,-.4)--(0,1.43);
+\draw[-{Stealth[length=4pt]}] (1.42,0)--(-.44,0);
+\draw[rounded corners=3pt,-{Stealth[length=4pt]}] (1,-.4)--(1,1)--(-.44,1);
+\foreach \x/\y/\dx/\dy in {0/0/0/.15,0/1/.15/0,1/0/.15/0}{
+ \fill[white] (\x,\y) circle[radius=2.7pt];
+ \draw (\x-\dx,\y-\dy)--(\x+\dx,\y+\dy);}
+\node[above left,font=\small] at (0,0){4};
+\node[below left,font=\small] at (0,1){5};
+\node[above right,font=\small] at (1,0){14};
+\node[below] at (0,1.43){\(a\)};
+\node[left] at (-.44,0){\(b\)};
+\node[left] at (-.44,1){\(c\)};
+\end{tikzpicture}
+\qquad
+\(\begin{array}{c@{\quad}cc}
+ \text{strand}&\text{first visit}&\text{second visit}\\
+ a&+4&-5\\ b&+14&-4\\ c&-14&+5
+\end{array}\)
+\caption{A triangular face of \(D\). The bend on \(c\) is a regular point. Every strand goes over once and under once at the corners of this face.}\label{fig:cyclic}
+\end{figure}
+
+\begin{proposition}\label{prop:moves}
+Let \(X\) and \(Y\) be knot diagrams on \(S^2\) with at least one crossing each, and let \(w\) be a word of \(X\). If \(Y\) is obtained from \(X\) by a Reidemeister move, then some operation on \(w\) gives a word of \(Y\), up to equivalence. Conversely, each operation \(\RI^-\), \(\RII^-\) or \(\RIII\) on \(w\) gives a word of a diagram obtained from \(X\) by a move of the same type.
+\end{proposition}
+\begin{proof}
+Let \(\Delta\) be the disk of a Reidemeister move. Each arc of the diagram in \(\Delta\) is the image of an interval of the source circle, and distinct arcs come from disjoint intervals. No other strand enters \(\Delta\), so the visits on one arc are consecutive in \(w\).
+
+If the move deletes a loop, these are the two visits to one crossing, and the move is (\(\RI^-\)). If it deletes a bigon, there are two arcs with two visits each, and one of them is over at both. The bigon is a face, so the move is (\(\RII^-\)). The two crossings have opposite signs, because one arc enters and leaves on the same side of the other.
+
+In a move of type~\(\RIII\) there are three arcs with two visits each, hence three distinct crossings and six distinct visits. The triangle between the arcs is a face, and the ranks are \(2,1,0\) on the top, middle and bottom arc. The move reverses the order of the two visits on each arc. Any two of the arcs cross once before and once after the move and keep their ends on \(\partial\Delta\), so the heights and signs do not change. This is (\(\RIII\)).
+
+A move that creates crossings is the inverse of a deletion. A new loop lies on one edge, and its two heights and two turning directions are the four choices in (\(\RI^+\)). For a new bigon, name the crossings \(x,y\) in the order in which they occur on the first of the two arcs. The second arc is on the other level and meets them in one of the two orders, and the signs are opposite. If both arcs lie on the same edge, their pairs of visits follow each other in the order of traversal. If one of them lies on the edge that contains the starting point, we move the starting point to the end of the inserted pair, so that no pair is divided. The result is a diagram on the sphere, so it satisfies the face count. This is (\(\RII^+\)).
+
+For the converse, two adjacent visits to one crossing bound a face of length one. A face as in (\(\RII^-\)) is an empty bigon with one strand above the other, and a face as in (\(\RIII\)) is an empty triangle. In the triangle the three comparisons of height are consistent exactly when the ranks are \(0,1,2\), since a cyclic triple has ranks \(1,1,1\). Each corner of these faces belongs to two different visits, so the edges of the triangle involve six distinct visits. A small neighborhood of the closed face is then the disk of a Reidemeister move of the required type. How the strands are connected outside this disk does not matter, and any face of the sphere may be used.
+\end{proof}
+
+\section{Diagrams reachable with at most 87 crossings}\label{sec:closure}
+Consider the graph whose vertices are the equivalence classes of words of diagrams on the sphere and whose edges are the Reidemeister moves. A \emph{birth} is a move of type~\(\RI\) or~\(\RII\) that creates crossings, and a \emph{deletion} is the inverse of a birth. We write \(X\uparrow Y\) for a birth and \(Y\downarrow X\) for a deletion. A diagram is \emph{reducible} if it admits a deletion. The following observation makes it unnecessary to store all diagrams with the largest number of crossings.
+
+\begin{lemma}\label{lem:cap}
+Let \(H\) be an integer, let \(K\) be a set of classes with at most \(H\) crossings, and set
+\[
+ T=\{Y:c(Y)=H,\ X\uparrow Y\text{ for some }X\in K\},\qquad C=K\cup T .
+\]
+Suppose the following conditions hold.
+\begin{enumerate}
+\item Every birth from \(K\) whose result has fewer than \(H\) crossings leads to \(K\).
+\item Every deletion from \(C\) leads to \(K\).
+\item For every type~\(\RIII\) move from \(C\) with result \(Y\), either \(Y\in K\), or \(c(Y)=H\) and there exists a deletion \(Y\downarrow Z\) with \(Z\in K\).
+\end{enumerate}
+Then every path of height at most \(H\) starting in \(K\) lies in \(C\).
+\end{lemma}
+\begin{proof}
+A birth whose result has at most \(H\) crossings starts at a class with fewer than \(H\) crossings. If the starting point is in \(C\), it is therefore in \(K\), and the result is in \(K\) or in \(T\). Deletions are covered by the second condition. For a move of type~\(\RIII\) with result \(Y\notin K\), the third condition gives \(Z\in K\) with \(Z\uparrow Y\), so \(Y\in T\). Hence no move within the height bound leaves \(C\), and the claim follows by induction on the length of the path.
+\end{proof}
+
+We apply the lemma with \(H=87\). The set \(K\) is built up one class at a time, starting with the class of \(D\). To \emph{submit} a diagram means to stop if it has fewer than 84 crossings, and otherwise to add its class to \(K\) if it is not there yet. For each class in \(K\), take a representative \(X\) and do the following.
+\begin{enumerate}
+\item Examine \(X\) as described in the next item. Then form every birth from \(X\) with at most 87 crossings. Submit the result if it has fewer than 87 crossings. If it has 87, examine it at once.
+\item To examine a diagram, submit the result of each of its deletions. Then perform each of its type~\(\RIII\) moves. Submit the result \(Y\) if \(c(Y)<87\) or if \(Y\) admits no deletion. Otherwise choose one deletion \(Y\downarrow Z\) and submit \(Z\).
+\end{enumerate}
+The algorithm ends when every class in \(K\) has been treated. If it ends without reaching a diagram with fewer than 84 crossings, then \(K\) satisfies the conditions of Lemma~\ref{lem:cap}. By Lemma~\ref{lem:transport} and Proposition~\ref{prop:moves} it does not matter which representative is used. Note that all deletions of an examined diagram are followed, whereas a single deletion is enough after a type~\(\RIII\) move. The set \(T\) is examined but not stored.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.16cm,y=.84cm,>=Stealth,every node/.style={font=\small}]
+\node (x) at (0,1.55) {\(X\)};
+\node (y) at (3.1,1.55) {\(Y\)};
+\node (z) at (4.9,0) {\(Z\in K\)};
+\draw[->] (x)--node[above]{type \(\RIII\)}(y);
+\draw[->] (y)--node[above right]{deletion}(z);
+\draw[->,dashed] (z) to[bend left=33] node[below left]{inverse birth} (y);
+\node[anchor=east] at (-.65,1.55) {\(87\)};
+\node[anchor=east] at (-.65,0) {\(85\) or \(86\)};
+\end{tikzpicture}
+\caption{A type~\(\RIII\) move to a reducible diagram with 87 crossings. The algorithm submits the lower diagram \(Z\). By the dashed arrow \(Y\) is a birth from \(K\), so it is examined even though it is not stored.}\label{fig:fold}
+\end{figure}
+
+\subsection*{A type III move across the starting visit}
+An example from the computation illustrates the last step. Insert the positive loop \(+85,-85\) before visit zero of \(D\), with \(\epsilon_{85}=+1\). In the resulting 170-visit word insert \((-86,-87)\) before visit 0 and \((+87,+86)\) before visit 86, with signs \((+,-)\) on the fresh crossings. Relative to the original two blocks the result reads
+\[
+       (-86,-87,+85,-85)\ A\ (+87,+86)\ A^{+42}.
+\]
+In this 174-visit word let \(e_j\) join visits \(j,j+1\) modulo 174. The face traversed along \(e_{89}\) forward, \(e_{146}\) backward and \(e_{173}\) forward is a triangle. Indeed its corner labels in succession are \(43,81,86\); applying~\eqref{eq:turn} returns to the starting side. The pairs of visits in the order of traversal on these edges are
+\[
+  \begin{array}{c|ccc}
+     & e_{89}&e_{146}&e_{173}\\ \hline
+     \text{before}&(+86,+43)&(-81,-43)&(+81,-86)\\
+     \text{after}&(+43,+86)&(-43,-81)&(-86,+81)
+  \end{array}
+\]
+Their ranks are 2, 0 and 1. The last exchange swaps positions \(173\) and \(0\). Crossing 85 is untouched, with its two visits still adjacent on a monogon. Deleting that loop after the triangle move reaches a stored class of height 86.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.08cm,y=.74cm,line cap=round]
+\draw[rounded corners=2pt,line width=.8pt] (-0.45,0)--(0,0)--(1,1)--(2,2)--(3,2)--(3.45,2);
+\draw[-{Stealth[length=3pt]},line width=.8pt] (-0.4,0)--(-0.05,0);
+\node[left,font=\scriptsize] at (-0.45,0) {$T$};
+\draw[rounded corners=2pt,line width=.8pt] (-0.45,1)--(0,1)--(1,0)--(2,0)--(3,1)--(3.45,1);
+\draw[-{Stealth[length=3pt]},line width=.8pt] (-0.05,1)--(-0.4,1);
+\node[left,font=\scriptsize] at (-0.45,1) {$M$};
+\draw[rounded corners=2pt,line width=.8pt] (-0.45,2)--(0,2)--(1,2)--(2,1)--(3,0)--(3.45,0);
+\draw[-{Stealth[length=3pt]},line width=.8pt] (-0.05,2)--(-0.4,2);
+\node[left,font=\scriptsize] at (-0.45,2) {$B$};
+\fill[white] (0.5,0.5) circle[radius=2.6pt];
+\draw[line width=.8pt] (0.37,0.37)--(0.63,0.63);
+\node[above,inner sep=2.1pt,font=\scriptsize] at (0.5,0.5) {86};
+\fill[white] (1.5,1.5) circle[radius=2.6pt];
+\draw[line width=.8pt] (1.37,1.37)--(1.63,1.63);
+\node[above,inner sep=2.1pt,font=\scriptsize] at (1.5,1.5) {43};
+\fill[white] (2.5,0.5) circle[radius=2.6pt];
+\draw[line width=.8pt] (2.37,0.37)--(2.63,0.63);
+\node[above,inner sep=2.1pt,font=\scriptsize] at (2.5,0.5) {81};
+\end{tikzpicture}
+\hspace{4pt}\(\longleftrightarrow\)\hspace{4pt}
+\begin{tikzpicture}[x=1.08cm,y=.74cm,line cap=round]
+\draw[rounded corners=2pt,line width=.8pt] (-0.45,0)--(0,0)--(1,0)--(2,1)--(3,2)--(3.45,2);
+\draw[-{Stealth[length=3pt]},line width=.8pt] (-0.4,0)--(-0.05,0);
+\node[left,font=\scriptsize] at (-0.45,0) {$T$};
+\draw[rounded corners=2pt,line width=.8pt] (-0.45,1)--(0,1)--(1,2)--(2,2)--(3,1)--(3.45,1);
+\draw[-{Stealth[length=3pt]},line width=.8pt] (-0.05,1)--(-0.4,1);
+\node[left,font=\scriptsize] at (-0.45,1) {$M$};
+\draw[rounded corners=2pt,line width=.8pt] (-0.45,2)--(0,2)--(1,1)--(2,0)--(3,0)--(3.45,0);
+\draw[-{Stealth[length=3pt]},line width=.8pt] (-0.05,2)--(-0.4,2);
+\node[left,font=\scriptsize] at (-0.45,2) {$B$};
+\fill[white] (0.5,1.5) circle[radius=2.6pt];
+\draw[line width=.8pt] (0.37,1.37)--(0.63,1.63);
+\node[above,inner sep=2.1pt,font=\scriptsize] at (0.5,1.5) {81};
+\fill[white] (1.5,0.5) circle[radius=2.6pt];
+\draw[line width=.8pt] (1.37,0.37)--(1.63,0.63);
+\node[above,inner sep=2.1pt,font=\scriptsize] at (1.5,0.5) {43};
+\fill[white] (2.5,1.5) circle[radius=2.6pt];
+\draw[line width=.8pt] (2.37,1.37)--(2.63,1.63);
+\node[above,inner sep=2.1pt,font=\scriptsize] at (2.5,1.5) {86};
+\end{tikzpicture}
+\caption{The three-strand disk in the 87-crossing example, straightened relative to its boundary. The top, middle and bottom strands \(T,M,B\) are ordered by height above the projection surface. Their arrows give the traversal directions. Crossing \(86\) is the \(T,M\) intersection. Following \(M\) encounters \(81,86\) before the move and \(86,81\) after it.}\label{fig:triangle}
+\end{figure}
+
+\section{The finite computation}\label{sec:compute}
+We ran the algorithm of Section~\ref{sec:closure} from \(D\). It stopped after storing 119,243 classes, and no diagram with fewer than 84 crossings was reached. Table~\ref{tab:stored} lists the stored classes by height, and Table~\ref{tab:edges} lists the deletions and type~\(\RIII\) moves that were examined. At height 87 each birth from a stored class was examined separately, even if the same diagram had occurred before, as was each of the 503 stored classes. This gives
+\[
+     81\,461\,264+593\,688+503=82\,055\,455
+\]
+examinations at that height.
+
+\begin{table}[htbp]\centering\small
+\caption{Stored classes and births. \(K_n\) is the set of stored classes with \(n\) crossings. A class is irreducible if it admits no deletion. Births are counted with multiplicity.}\label{tab:stored}
+\begin{tabular}{@{}r r r r r r@{}}
+\toprule
+\(n\) & \(|K_n|\) & Irreducible & \(\RI\) births & \(\RII\) births & Examinations\\
+\midrule
+84 & 1 & 1 & 672 & 1,732 & 1\\
+85 & 336 & 0 & 228,480 & 593,688 & 336\\
+86 & 118,403 & 2,877 & 81,461,264 & 0 & 118,403\\
+87 & 503 & 503 & 0 & 0 & 82,055,455\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Deletions and type~\(\RIII\) moves from the examined diagrams. The last column counts the type~\(\RIII\) moves whose result was replaced by one of its deletions, as in the second step of the algorithm.}\label{tab:edges}
+\begin{tabular}{@{}r r r r r@{}}
+\toprule
+\(n\)&\(\RI\) deletions&\(\RII\) deletions&\(\RIII\) moves& Followed by a deletion\\
+\midrule
+84 & 0 & 0 & 0 & 0\\
+85 & 336 & 0 & 0 & 0\\
+86 & 228,816 & 866 & 11,424 & 0\\
+87 & 238,788,768 & 1,525,624 & 7,904,944 & 7,903,406\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The numbers of births can be found independently. A diagram with \(n\) crossings has \(2n\) edges, and each admits four loops, so there are \(8n\) births of type~\(\RI\). For type~\(\RII\), let \(\ell_f\) be the length of the face \(f\). An edge of \(D\), or of any connected immersed circle, has different faces on its two sides. Two distinct sides of a face \(f\) can be joined across \(f\) by an arc that is unique up to isotopy, and either strand may go over. A single edge can be folded over itself on either side, again with two choices of the upper strand. In all there are
+\begin{equation}\label{eq:births}
+  8n+2\sum_f\binom{\ell_f}{2}
+\end{equation}
+births of type~\(\RII\). For \(D\) this is \(672+1060=1732\). The sum over the 336 diagrams with one loop attached to \(D\) is \(593\,688\), in agreement with the table.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:unknot}, \(D\) is a diagram of the unknot. Let \(K\) be the set of stored classes. When the algorithm stops, Proposition~\ref{prop:moves} shows that \(K\) satisfies the conditions of Lemma~\ref{lem:cap} with \(H=87\). Every path from \(D\) of height at most 87 therefore stays in \(C=K\cup T\). Every diagram in \(K\) has at least 84 crossings, and every diagram in \(T\) has exactly 87. Hence no such path reaches a diagram with at most 83 crossings. This includes the case in which the last move deletes two crossings from a diagram with 84.
+\end{proof}
+
+The program and its input are in the directory \texttt{computation} of the accompanying files, with instructions for running it. The run reported here used GCC~13.3.0 and took 13 minutes. After the search had finished, its \(1+2877+503=3381\) irreducible classes were compared with a list obtained earlier by a different program, which stored only irreducible diagrams. The two lists agree. This comparison is not part of the proof.
+
+\section{A formal proof for spherical polygons}\label{sec:lean}
+The proof above depends on the correctness of a program. In this section we describe a second proof of the lower bound that does not. It concerns diagrams given by polygons with integer coordinates, where the moves can be described exactly, and has been checked in Lean~4.
+
+\subsection*{Polygons, words and steps}
+A \emph{polygon} is a cyclic list \(P=(v_0,\ldots,v_{n-1})\) of vectors in \(\mathbb Z^3\), joined in space by the segments \(v_iv_{i+1}\). We project it from the origin to the sphere of rays. Since the vertices may be scaled by a common positive integer, this includes all polygons with rational vertices. We call \(P\) \emph{generic} if
+\begin{enumerate}
+\item \(n\ge3\) and consecutive vertices are linearly independent;
+\item the projections of two edges meet only at a common vertex or at a transverse crossing of their interiors;
+\item the two points of \(P\) over a crossing are distinct, and distinct crossings on one edge have distinct projections.
+\end{enumerate}
+At a crossing, the point farther from the origin is the overpass. Let \(c(P)\) be the number of crossings. Traversing \(P\) from \(v_0\) and recording the crossings, with their heights and signs, gives a signed word as in Section~3. We say that \(P\) \emph{reads} this word.
+
+A \emph{step} joins two generic polygons, in either direction, in one of the following ways.
+\begin{enumerate}
+\item[(0)] The starting vertex changes, all vertices are scaled by a positive integer, an edge is subdivided, or one vertex moves along a segment so that the polygon is generic at every rational time.
+\item[(\(\RI\))] An edge \(ab\) is replaced by \(ac,cb\), where the spherical triangle \(acb\) is nondegenerate. Apart from contacts at \(a\) and \(b\), the only other edge meeting the triangle is the edge preceding \(ab\), and it crosses \(cb\).
+\item[(\(\RII\))] The same replacement, where the only other edge meeting the triangle crosses \(ac\) and \(cb\), at the same relative height, and does not cross \(ab\).
+\item[(\(\RIII\))] The same replacement, where exactly two other edges meet the triangle. They cross each other inside it, and each of them crosses \(ab\) and one of \(ac,cb\), at the same relative height. One of the three strands is above both others and one is below both others.
+\end{enumerate}
+Finally, a polygon is \emph{unknotted} if it can be changed into a nondegenerate triangle by replacing two sides of a triangle in space by the third, or conversely, where the solid triangle is otherwise disjoint from the polygon. Subdivision of an edge and a change of starting vertex are also allowed. This definition does not involve projections.
+
+\begin{theorem}\label{thm:lean}
+Let \(d=A\,A^{+42}\) be the word of \(D\) given in Section~2, with signs \((\epsilon,\epsilon)\).
+\begin{enumerate}
+\item[(a)] Some generic polygon that reads \(d\) is unknotted.
+\item[(b)] Let \(P_0,P_1,\ldots,P_r\) be generic polygons such that \(P_0\) reads \(d\) and \(P_{i-1},P_i\) are related by a step for \(1\le i\le r\). If \(c(P_r)\le83\), then \(c(P_i)\ge88\) for some \(i\).
+\end{enumerate}
+\end{theorem}
+
+This is the theorem \src{Full84.lean\#L8}{KT84.Final.full} in the accompanying Lean files. It has been proved in Lean~4.35.0 with the standard library and the three usual axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. We outline the proof. Table~\ref{tab:lean} links each step to its declaration.
+
+\subsection*{From polygons to words}
+Every generic polygon reads a word, and the word is unique up to the equivalence of Section~3. Along a path that starts at a polygon reading \(d\), every word satisfies the face count \(F=n+2\), because \(d\) does and each step preserves it. Steps of type~(0) do not change the class of the word. The other steps change it by the corresponding operation of Section~\ref{sec:discs}.
+
+Only type~\(\RII\) needs an argument beyond the local picture. There one has to show that the two edges that are about to cross lie on a common face of the word. Give each side of each edge of the word a bit, so that the bit is constant along the boundary of each face. Call an edge a \emph{wall} if its two sides have different bits. Fix a base point in general position. For a point \(x\) of the polygon that is not a crossing, and a side of the polygon at \(x\), add the bit of that side to the parity of the number of walls crossed by an arc from the base point to it. The sum does not depend on \(x\) or on the side. To see this, one compares two points on the same edge, and then the two edges at a vertex. In a type~\(\RII\) step the two sides that face each other can be joined by an arc that crosses nothing, so they have equal bits. Applying this to the bits that mark a single face shows that both sides belong to the same face.
+
+\subsection*{The lower bound for words}
+The main step is the following statement. Let \(w_0=d,w_1,\ldots,w_r\) be words with \(F=n+2\), each obtained from the previous one, up to equivalence, by an operation of Section~\ref{sec:discs}. If \(w_r\) has at most 83 crossings, then some \(w_i\) has at least 88.
+
+The proof follows Lemma~\ref{lem:cap}, but fewer diagrams have to be listed. Consider the diagrams obtained from \(d\) by inserting crossings whose two visits lie on the same edge of \(d\). They include all diagrams obtained by attaching loops, and their deletions and births are handled by general lemmas. What remains is a finite list of 3,323 diagrams with 86 crossings and 503 diagrams with 87. For these the following is verified.
+\begin{enumerate}
+\item Every type~\(\RII\) birth from \(d\) leads to a listed diagram or to one covered by the lemmas.
+\item Every deletion from a diagram in the first list leads to \(d\), and every type~\(\RIII\) move leads to a diagram in the list or one covered by the lemmas.
+\item No diagram in the second list admits a deletion. Every type~\(\RIII\) move leads to a diagram in the second list or to a birth from a diagram with at most 86 crossings that has already been treated.
+\item The type~\(\RIII\) moves between diagrams with 87 crossings that involve a newly attached loop also lead to such diagrams. There are 6,232 cases in which the loop is attached to a diagram in the first list, and 6,928 cases in which a bigon is added to \(d\) with one loop attached and one of its arcs lies inside the loop.
+\end{enumerate}
+Each verification includes the completeness of the list of moves. The lists were produced by scripts, but the scripts are not trusted. Every entry is evaluated by the Lean kernel.
+
+\subsection*{The unknotted polygon}
+For part~(a) we give a polygon with 330 vertices that reads \(d\) and a sequence of 2,259 triangle moves that takes it to a triangle. Each move inserts or removes one vertex. That the triangle is disjoint from the rest of the polygon is checked with a separating plane in integer arithmetic. By Lemma~\ref{lem:transport} the projection of this polygon is equivalent to \(D\), so this is also a second proof that \(D\) is a diagram of the unknot.
+
+\begin{table}[htbp]\centering\small
+\caption{Statements in this section and their declarations in Lean. All names begin with \texttt{KT84}.}\label{tab:lean}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Statement & Declaration & File\\
+\midrule
+Polygons, words and steps & \src{KT84Actual_K72.lean\#L51}{Actual.Generic}, \src{KT84Actual_K72.lean\#L91}{Reads}, \src{KT84Actual_K72.lean\#L171}{Step}, \src{KT84Actual_K72.lean\#L202}{Unknot} & \texttt{KT84Actual\_K72}\\
+Theorem~\ref{thm:lean} & \src{Full84.lean\#L8}{Final.full} & \texttt{Full84}\\
+Every polygon reads a word & \src{KT84Read_K98.lean\#L296}{Actual.reading\_exists} & \texttt{KT84Read\_K98}\\
+Uniqueness of the word & \src{KT84Words_K80b.lean\#L411}{Actual.reading\_unique} & \texttt{KT84Words\_K80b}\\
+Steps of type (0) & \src{KT84Free_K104.lean\#L780}{Actual.free\_same} & \texttt{KT84Free\_K104}\\
+Steps of types \(\RI\) and \(\RII\) & \src{KT84Moves_K82.lean\#L597}{Actual.one\_loop}, \src{KT84Moves_K82.lean\#L974}{two\_down} & \texttt{KT84Moves\_K82}\\
+Steps of type \(\RIII\) & \src{KT84Three_K107b.lean\#L961}{Actual.three\_turn} & \texttt{KT84Three\_K107b}\\
+Face count along a path & \src{KT84Plane_K75b.lean\#L163}{Actual.step\_planar} & \texttt{KT84Plane\_K75b}\\
+Common face for type \(\RII\) & \src{LensFace.lean\#L563}{FaceII.two\_face} & \texttt{LensFace}\\
+Lower bound for words & \src{Floor87.lean\#L11}{Floor87.floor} & \texttt{Floor87}\\
+Polygon that reads \(d\) & \src{Reads84.lean\#L85}{Unknot84.regular}, \src{Reads84.lean\#L86}{spells} & \texttt{Reads84}\\
+Reduction to a triangle & \src{Initial84.lean\#L52}{Unknot84.chain} & \texttt{Initial84}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{Arbitrary diagrams}
+Theorem~\ref{thm:lean} is about polygons, while Theorem~\ref{thm:main} is about arbitrary diagrams. It is not necessary to approximate a path of diagrams by a path of polygons. The lower bound for words applies directly.
+
+\begin{proof}[Second proof of the lower bound in Theorem~\ref{thm:main}]
+Let \(X_0=D,X_1,\ldots,X_r\) be a path of Reidemeister moves with \(c(X_r)\le83\), and suppose that its height is at most~87. We may assume that \(X_r\) is the first diagram with at most 83 crossings. Orient \(D\), carry the orientation along the path, and let \(w_i\) be a word of \(X_i\), with \(w_0=d\). Since \(X_i\) is a connected 4-valent graph on \(S^2\), its word satisfies \(F=n+2\). An isotopy does not change the class of the word. For \(i<r\) the diagram \(X_i\) has between 84 and 87 crossings, so Proposition~\ref{prop:moves} shows that \(w_{i+1}\) is obtained from \(w_i\), up to equivalence, by one of the operations. The lower bound for words now gives an index \(i\) with \(c(X_i)\ge88\), a contradiction.
+\end{proof}
+
+Besides the theorem for words, this argument uses that \(D\) has the word \(d\), that the word of a diagram on the sphere satisfies the face count, and that a Reidemeister move changes the word by one of the operations, as stated in Proposition~\ref{prop:moves}. These three facts are proved above in the usual way and are not part of the formal proof. In the Lean files faces are traced clockwise. This reverses the cycles of~\eqref{eq:turn} and changes neither their number nor their lengths.
+
+\subsection*{The Lean files}
+The proof consists of 934 files with about 135,000 lines. Of these, 785 files with about 100,000 lines contain the lists described above and were generated by scripts. The recorded compilation times add up to about 41 hours on one processor core. The files, their checksums and instructions for checking them are available at
+\begin{center}
+\href{https://github.com/KamuiTranslator/math-research/tree/7dd65717aacfef0e8fb121ab867ce0764124e368/papers/unknot-four-crossings}{\textcolor{leanlink}{\texttt{github.com/KamuiTranslator/math-research}}}, directory \texttt{papers/unknot-four-crossings}.
+\end{center}
+In the source, the word \(d\) is read from the same input file that the C++ program uses, so both proofs start from the same data. Neither the proof nor the formal definitions have been reviewed by anyone outside the project.
+
+\pdfbookmark[1]{References}{bibliography}
+\begin{thebibliography}{9}
+\bibitem{K3}
+R.~\.{I}nan\c{c} Baykur, Robion Kirby and Daniel Ruberman (eds.),
+\emph{K3: A New Problem List in Low-Dimensional Topology},
+Mathematical Surveys and Monographs \textbf{295}, American Mathematical Society, 2026.
+\href{https://doi.org/10.1090/surv/295}{doi:10.1090/surv/295}.
+Problem~1.78 is cited from the
+\href{https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf\#page=72}{preliminary version}, pp.~72--73.
+
+\bibitem{Burton}
+Benjamin~A. Burton, Hsien-Chih Chang, Maarten L\"offler, Cl\'ement Maria, Arnaud de Mesmay, Saul Schleimer, Eric Sedgwick and Jonathan Spreer,
+\emph{Hard diagrams of the unknot},
+Experimental Mathematics \textbf{33} (2024), no.~3, 482--500.
+\href{https://doi.org/10.1080/10586458.2022.2161676}{doi:10.1080/10586458.2022.2161676}.
+
+\bibitem{FHW}
+Michael~H. Freedman, Zheng-Xu He and Zhenghan Wang,
+\emph{M\"obius energy of knots and unknots},
+Annals of Mathematics \textbf{139} (1994), no.~1, 1--50.
+\href{https://doi.org/10.2307/2946626}{doi:10.2307/2946626}.
+
+\bibitem{HL}
+Alexander He and Corentin Lunel,
+\emph{Hard knot diagrams and hard triangulations},
+\href{https://arxiv.org/abs/2612.08508v1}{arXiv:2612.08508v1} (2026).
+
+\bibitem{KL}
+Louis~H. Kauffman and Sofia Lambropoulou,
+\emph{Hard unknots and collapsing tangles},
+in: Introductory Lectures on Knot Theory, Series on Knots and Everything \textbf{46}, World Scientific, 2012, 187--247.
+\href{https://doi.org/10.1142/9789814313001_0009}{doi:10.1142/9789814313001\_0009}.
+
+\bibitem{LMS}
+Corentin Lunel, Arnaud de Mesmay and Jonathan Spreer,
+\emph{Hard diagrams of split links},
+Discrete \& Computational Geometry \textbf{76} (2026), no.~3, 1335--1360.
+\href{https://doi.org/10.1007/s00454-026-00827-9}{doi:10.1007/s00454-026-00827-9}.
+Numbering follows \href{https://arxiv.org/abs/2412.03372v3}{arXiv:2412.03372v3}.
+
+\bibitem{Lean}
+Leonardo de Moura and Sebastian Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in: Automated Deduction -- CADE 28, Lecture Notes in Computer Science \textbf{12699}, Springer, 2021, 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{PZ}
+Carlo Petronio and Adolfo Zanellati,
+\emph{Algorithmic simplification of knot diagrams: new moves and experiments},
+Journal of Knot Theory and Its Ramifications \textbf{25} (2016), no.~10, 1650059.
+\href{https://doi.org/10.1142/S0218216516500590}{doi:10.1142/S0218216516500590}.
+Figure numbers follow \href{https://arxiv.org/abs/1508.03226v3}{arXiv:1508.03226v3}.
+\end{thebibliography}
+
+\pdfbookmark[1]{Acknowledgments}{acknowledgments}
+\section*{Acknowledgments}
+
+This work is part of the KAMUI Decision AI project at
+\href{https://kamuitranslator.com/}{Kamui Translator}. Kamui Translator's founder developed KAMUI Decision AI and directed the choice of problems and the research. AI systems developed the mathematical arguments, prepared the text and carried out the computation and the verification, including the Lean proof described here.
+
+\end{document}
