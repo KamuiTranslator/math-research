@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "edition": "2026-12-16.5",
+  "edition": "2026-12-22.1",
   "project": "KAMUI Decision AI",
   "organization": "Kamui Translator",
   "papers": [
@@ -306,19 +306,19 @@
       "title": "Four convex polyiamonds cannot have defect one",
       "directory": "notes/four-polyiamonds",
       "lean_modules": 10,
-      "checksum_manifest_sha256": "ba7fbaee73322bb5f4215c1622a15c10da32084cf20262fc65da03f6ca81d75f",
+      "checksum_manifest_sha256": "786b855dc9d87c3614ea7b061f446b114cb8cd4887cad350376b757ded629b3d",
       "number": "HEX4",
       "pdf": "notes/four-polyiamonds/four-polyiamonds.pdf",
       "tex": "notes/four-polyiamonds/four-polyiamonds.tex",
       "package": "archives/four-polyiamonds-source.zip",
-      "manuscript": "HEX4-R1 / 2026-12-16.3",
+      "manuscript": "HEX4-R2 / 2026-12-22.1",
       "proof_source_commit": "dfe566d6b639ab92b32605493ce2067854deb996",
       "sha256": {
-        "notes/four-polyiamonds/four-polyiamonds.pdf": "37c904ca91c0d1e51abc16bfbd1291ce66cbbb9b98164c500a5258ca359fc9f3",
-        "notes/four-polyiamonds/four-polyiamonds.tex": "869ef4b0171f7e5e9644befcd36c2b8db3920b94a1e0d3bc0ae45020b4ae2102",
-        "notes/four-polyiamonds/README.md": "9da454c71a8b6d2980deeb000c02622d050b30fb383efc0fca0cdc0ece855c33",
-        "notes/four-polyiamonds/SHA256SUMS": "ba7fbaee73322bb5f4215c1622a15c10da32084cf20262fc65da03f6ca81d75f",
-        "archives/four-polyiamonds-source.zip": "11493c8f77592119f0a4befa34eddaafebac490669fe5aae984389aeb7d30e7f"
+        "notes/four-polyiamonds/four-polyiamonds.pdf": "6e1a5e564500ac068d60797d3b6a477bf4462dfb0eaa8bb04c9a9d92d6d91c31",
+        "notes/four-polyiamonds/four-polyiamonds.tex": "d7348192a0dcf49511c831c7d9e83c44c1fe9008705219a6a59ebe16a76e0f20",
+        "notes/four-polyiamonds/README.md": "ca9d5bc3b06d64f48c85aa3f210ac26712e0b2544837c13521d061b5d5b3dd4e",
+        "notes/four-polyiamonds/SHA256SUMS": "786b855dc9d87c3614ea7b061f446b114cb8cd4887cad350376b757ded629b3d",
+        "archives/four-polyiamonds-source.zip": "76b6e7196a84cf7ae36c2b9e1d5d39944cc1eaa3045767ad93e93bcf1257f1e9"
       },
       "proof_links": [
         "https://github.com/KamuiTranslator/math-research/blob/dfe566d6b639ab92b32605493ce2067854deb996/notes/four-polyiamonds/Combined.lean#L7",
